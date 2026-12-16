@@ -31,6 +31,7 @@ Do not build a universal generator. A product may combine archetypes; the factor
 - `packages/` — shared design system/SDKs/utilities.
 - `tools/` — generators/validators/local tooling.
 - `docs/` — factory/product documentation.
+- `docs/domain/` — DDD-lite scope, discovery brief, provisional context map, canonical glossary, and generated language.
 
 Use workspace/package boundaries, affected builds, path-based CI, CODEOWNERS, and independent release streams where possible. The factory core, templates, shared packages, and products can have different release cadences. A template change should be versioned, tested, and delivered as an upgrade path — not silently applied to every product.
 
@@ -42,7 +43,9 @@ Human checkpoints by risk: production/public launch, auth/payments/privacy/secur
 
 ## Language and modeling
 
-Use a factory-level register for factory terms (product, template, build, release, acceptance, gate, etc.) and per-product registers for product domains. Do not impose one global product glossary across all products. Use DDD-lite for the factory; per-product DDD only where the product domain is complex. Significant context/term/model changes need an ADR or register update.
+Use DDD-lite. The current bounded context is `factory-operations` for the team workspace and factory lifecycle. Future product contexts are one per product when a real use case and domain owner exist. `docs/domain/glossary.yaml` is the canonical domain/ubiquitous language register; `docs/domain/ubiquitous-language.md` is generated. `docs/factory/language.yaml` remains the factory/team term register and is scoped differently. Do not impose one global product glossary across all products, and do not define product terms before a use case.
+
+Run `make check-domain` to validate the register and generated file. Significant context/term/model changes need an ADR or register update.
 
 ## Metrics
 
@@ -50,4 +53,4 @@ Cycle time from spec to validated release; first-pass acceptance; rework/handoff
 
 ## First pilot
 
-Choose one product archetype and one real use case. Create a product spec, select a template/version, define acceptance and risk gates, run the path end-to-end in a non-production environment, review, and document what the factory should change next. Do not build all archetypes at once.
+The web use case is intentionally later. Maintain the factory skeleton and DDD-lite foundation until a real use case is chosen. Then choose one product archetype and one real use case. Create a product spec, select a template/version, define acceptance and risk gates, run the path end-to-end in a non-production environment, review, and document what the factory should change next. Do not build all archetypes at once.

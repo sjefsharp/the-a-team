@@ -150,6 +150,32 @@
       "notes": "ADR-0001: monorepo factory shape and boundaries."
     },
     {
+      "path": "docs/domain/README.md",
+      "owner": "factory-owner",
+      "mode": "review",
+      "freshness": "on change",
+      "triggers": [
+        "docs/domain/**",
+        "docs/factory/adr/0002-ddd-and-ubiquitous-language-scope.md",
+        "docs/factory/OPERATING-MODEL.md",
+        "docs/factory/CHARTER.md",
+        "scripts/domain_docs.py",
+        "scripts/test_domain_docs.py",
+        "Makefile",
+        ".github/workflows/domain-check.yml"
+      ],
+      "sources": [
+        "docs/domain/glossary.yaml",
+        "docs/domain/discovery.md",
+        "docs/domain/context-map.md",
+        "docs/domain/ubiquitous-language.md",
+        "docs/factory/adr/0002-ddd-and-ubiquitous-language-scope.md",
+        "scripts/domain_docs.py",
+        "scripts/test_domain_docs.py"
+      ],
+      "notes": "DDD-lite scope for the team workspace and future product domains; canonical glossary, discovery brief, provisional context map, and generated language file."
+    },
+    {
       "path": "docs/factory/agents-map.md",
       "owner": "factory-owner",
       "mode": "review",

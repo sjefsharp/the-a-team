@@ -10,7 +10,7 @@ This repository is the source workspace for a software factory that produces dig
 
 ## Status
 
-Initial skeleton, approved by the human principal on 2026-12-16. No product code yet; pilot intake is blocked pending a real use case. The factory owner, operating model, ownership, ADR, and language seed are in place. A first product archetype and use case will be selected next.
+Initial skeleton, approved by the human principal on 2026-12-16. No product code yet. A DDD-lite foundation is in place under `docs/domain/` for the team workspace and future product domains. Pilot intake is deferred pending a real use case; the web use case is intentionally later. The factory owner, operating model, ownership, ADR, and language seed are in place.
 
 ## Authority / reading order
 
@@ -18,11 +18,12 @@ Initial skeleton, approved by the human principal on 2026-12-16. No product code
 2. `OWNERSHIP.md` — roles, decision rights, edit rights, high-risk rules, escalation.
 3. `OPERATING-MODEL.md` — stages, gates, monorepo boundaries, template/release strategy.
 4. `adr/0001-monorepo-factory.md` — the architectural decision and consequences.
-5. `agents-map.md` and `agents-md-authoring.md` — AGENTS.md hierarchy and authoring/review rules.
-6. `language.yaml` — factory-level terms.
-7. `communication.md` — clear-language, AI-slop, and structured next-action defaults.
-8. `docs/products/` — product-spec and per-product language templates.
-9. `docs-manifest.json` and `skills/doc-drift-steward/SKILL.md` — read-only documentation-drift phase 1.
+5. `../domain/README.md` — DDD-lite scope, discovery brief, provisional context map, and canonical term register.
+6. `agents-map.md` and `agents-md-authoring.md` — AGENTS.md hierarchy and authoring/review rules.
+7. `language.yaml` — factory-level terms.
+8. `communication.md` — clear-language, AI-slop, and structured next-action defaults.
+9. `docs/products/` — product-spec and per-product language templates.
+10. `docs-manifest.json` and `skills/doc-drift-steward/SKILL.md` — read-only documentation-drift phase 1.
 
 Do not treat generated docs as canonical; edit the source and regenerate.
 
@@ -63,7 +64,7 @@ make text-lint
 
 ## Next steps
 
-1. Human/factory-owner review and approve this charter/ownership/ADR.
-2. Select one product archetype and one real use case.
-3. Create a product-spec card and pilot the factory path.
-4. Add only the tooling/CI needed for that path.
+1. Review and approve ADR-0002 and the `docs/domain/` foundation.
+2. When a real use case is chosen, select one product archetype and write the product brief.
+3. Create a product-spec card and pilot the factory path in non-production.
+4. Add only the tooling/CI needed for that path. The web use case is intentionally later.

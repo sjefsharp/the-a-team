@@ -1,4 +1,4 @@
-.PHONY: check-agents install-agents-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication
+.PHONY: check-agents install-agents-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication domain-docs domain-check test-domain-docs check-domain
 
 check-agents:
 	python3 scripts/check_agents_md.py --repo .
@@ -25,3 +25,14 @@ test-plain-language-hook:
 	python3 -m unittest discover -s scripts -p 'test_plain_language_hook.py' -v
 
 test-communication: test-text-lint test-plain-language-hook
+
+domain-docs:
+	python3 scripts/domain_docs.py generate --repo .
+
+domain-check:
+	python3 scripts/domain_docs.py validate --repo .
+
+test-domain-docs:
+	python3 -m unittest discover -s scripts -p 'test_domain_docs.py' -v
+
+check-domain: domain-check test-domain-docs

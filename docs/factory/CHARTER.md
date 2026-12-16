@@ -4,7 +4,7 @@
 
 Build a repeatable software factory that turns a product/use-case specification into a maintained digital product. The factory may produce websites, mobile apps, APIs/backend services, data/AI systems, integrations, and internal tools, depending on the use case.
 
-The factory is a system, not a single prompt: intake, discovery/design, scaffolding/generation, build/test, release, operations/learning, and factory improvement.
+The factory is a system, not a single prompt: intake, discovery/design, scaffolding/generation, build/test, release, operations/learning, and factory improvement. The repository is a workspace for this team and for future products, not a product repository yet.
 
 ## Principles
 
@@ -17,6 +17,8 @@ The factory is a system, not a single prompt: intake, discovery/design, scaffold
 - **Accountable agent ownership.** A factory-owner agent owns the factory/portfolio direction within a written charter; it does not self-implement or self-certify.
 - **Canonical content.** Docs, ADRs, schemas, and language are edited through reviewed changes; no silent canonical rewrites.
 - **No overreach.** Start with one archetype/use case; expand after the factory proves itself.
+- **Workspace first, product later.** The team workspace and factory operations are the current domain. Product contexts and product terms wait for a real use case and domain owner.
+- **DDD-lite.** Use strategic boundaries and only the tactical patterns a real workflow needs. Do not force a full model before discovery.
 
 ## Factory lifecycle
 
@@ -37,6 +39,7 @@ See `OWNERSHIP.md`. Short version: human principal has final authority; factory-
 - A single universal app generator.
 - Building every platform at once.
 - A separate wiki/RAG as the source of truth.
+- Defining product terms or a full model before a real use case.
 - Autonomous deploy/publish/spend/delete/external communication/production-data access.
 - Treating generated code as verified without specs/tests/review.
 
