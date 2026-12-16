@@ -29,7 +29,7 @@ Routine low-risk releases may be pre-approved by the factory-owner under a writt
 | Reviewer | Findings only; no implementation edits unless separately assigned | — |
 | CoS | Board/plan/coordination records | Human/owner for scope/priority changes |
 
-All edits go through a worktree/PR with branch protection and required review. No direct pushes to main. Significant changes need an ADR. Domain/terminology changes update the relevant register and affected artifacts in the same change set.
+All edits go through a worktree/PR with branch protection and required review. No direct pushes to main. Significant changes need an ADR. Domain/terminology changes update the relevant register and affected artifacts in the same change set. Documentation drift phase 1 is read-only: reports are advisory; `review`-mode docs require owner/architect review; there is no auto-edit/auto-merge; session-data curation stays in its separate privacy-gated lane.
 
 `AGENTS.md`/map changes: root baseline changes need factory-owner/architect review; high-risk baseline changes need human approval. Child `AGENTS.md` changes need the directory owner and reviewer. Add/update `docs/factory/agents-map.md` when adding/removing a file.
 

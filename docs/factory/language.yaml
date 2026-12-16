@@ -109,6 +109,84 @@ terms:
       bad: "A lint warning blocks production."
     artifacts: [docs/factory/OPERATING-MODEL.md]
 
+  - term: Documentation Drift
+    definition: The condition where documentation no longer matches its source of truth (code, schema, config, ADR, approved decision) or durable, de-identified session knowledge. A drift candidate is a prompt for review, not proof that an edit is needed.
+    context: factory-operations
+    status: canonical
+    owner: factory-owner
+    aliases: [doc drift]
+    avoid: [stale documentation]
+    related: [Source of Truth, Change Attribution, Doc Manifest]
+    examples:
+      good: "A README command no longer matches the CLI after a flag rename."
+      bad: "A drift report alone proves an edit is needed."
+    artifacts: [docs/factory/docs-manifest.json, docs/factory/README.md]
+
+  - term: Source of Truth
+    definition: The canonical artifact for a fact, such as code, a schema, a config, an ADR, an approved decision, or a controlled register. When sources conflict, the owner resolves precedence; a diff is evidence, not a verdict.
+    context: factory-operations
+    status: canonical
+    owner: factory-owner / domain owner
+    aliases: [canonical source, authority]
+    avoid: [latest file]
+    related: [Documentation Drift, Change Attribution, Quality Gate]
+    examples:
+      good: "The CLI source defines the flag; the README is updated to match."
+      bad: "The newest timestamped file wins."
+    artifacts: [docs/factory/docs-manifest.json]
+
+  - term: Change Attribution
+    definition: Mapping a git or durable session change to the documents and claims it can affect, with a reason and confidence. Path matching is a starting point, not a complete impact analysis.
+    context: factory-operations
+    status: canonical
+    owner: factory-owner / CoS
+    aliases: [drift mapping, impact mapping]
+    avoid: [path-only certainty]
+    related: [Documentation Drift, Change Attribution, Doc Manifest]
+    examples:
+      good: "A CLI flag rename maps to README, reference docs, and the changelog."
+      bad: "Every changed file maps to every document."
+    artifacts: [scripts/doc_drift.py, docs/factory/docs-manifest.json]
+
+  - term: Doc Manifest
+    definition: The machine-readable map of documents to owners, modes, sources, and triggers used by the read-only detector. It makes drift candidates auditable and review-mode explicit.
+    context: factory-operations
+    status: canonical
+    owner: factory-owner
+    aliases: [documentation manifest]
+    avoid: [implicit mapping]
+    related: [Documentation Drift, Change Attribution, Doc Drift Steward]
+    examples:
+      good: "A manifest entry names sources, triggers, owner, and review mode."
+      bad: "A doc is mapped only by memory."
+    artifacts: [docs/factory/docs-manifest.json]
+
+  - term: Doc Drift Steward
+    definition: The thin orchestration skill/role that consumes a read-only drift report, routes findings to specialist skills, and proposes reviewable documentation updates. In phase 1 it does not edit or merge documentation.
+    context: factory-operations
+    status: canonical
+    owner: factory-owner / CoS
+    aliases: [doc drift orchestrator]
+    avoid: [auto-merge]
+    related: [Documentation Drift, Doc Manifest, Audit Event]
+    examples:
+      good: "It produces candidates, evidence, proposed diffs, verification, and an owner decision."
+      bad: "It writes docs or merges them without review."
+    artifacts: [skills/doc-drift-steward/SKILL.md]
+
+  - term: Session Data Lane
+    definition: A separate, privacy-gated process for durable, de-identified session-derived facts. Raw transcripts, secrets, and private data are not documentation inputs.
+    context: factory-operations
+    status: proposed
+    owner: factory-owner / privacy owner
+    aliases: [session curation lane]
+    avoid: [raw transcript sync]
+    related: [Documentation Drift, Audit Event, Tool Grant]
+    examples:
+      good: "Extract one approved constraint and its source; redact the rest."
+      bad: "Copy a chat transcript into a README."
+    artifacts: [docs/factory/README.md]
+
   - term: Release
     definition: A deliberate, recorded deployment/publication of a product/version to an environment, with rollout/rollback expectations.
     context: factory-operations
