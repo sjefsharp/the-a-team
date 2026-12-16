@@ -1,0 +1,201 @@
+version: 1
+contexts:
+  - id: factory-operations
+    name: Factory operations
+    description: How the factory receives, designs, generates, validates, releases, and improves digital products.
+
+terms:
+  - term: Product
+    definition: A digital deliverable with users, a problem/outcome, a scope, a platform/archetype, and a lifecycle. A product is not the same as a template, workspace, or release.
+    context: factory-operations
+    status: canonical
+    owner: human principal / factory-owner
+    aliases: [deliverable]
+    avoid: [template, build]
+    related: [Product Archetype, Product Workspace, Release]
+    examples:
+      good: "A customer-facing booking website."
+      bad: "A template directory."
+    artifacts: [docs/factory/CHARTER.md]
+
+  - term: Product Archetype
+    definition: A broad product shape/capability pattern, such as web, mobile, API/backend, data/AI, or internal tool, that guides template and platform choices.
+    context: factory-operations
+    status: canonical
+    owner: factory-owner
+    aliases: [product type]
+    avoid: [specific framework]
+    related: [Template, Product]
+    examples:
+      good: "Web archetype for a customer-facing site."
+      bad: "React archetype for every product."
+    artifacts: [docs/factory/OPERATING-MODEL.md]
+
+  - term: Template
+    definition: A versioned, reusable starting structure and set of factory conventions/configuration for a product archetype or capability pack.
+    context: factory-operations
+    status: canonical
+    owner: factory-owner
+    aliases: [starter, scaffold]
+    avoid: [product]
+    related: [Template Version, Product Workspace]
+    examples:
+      good: "A web template with CI, accessibility checks, and a deploy stub."
+      bad: "A specific generated product."
+    artifacts: [docs/factory/OPERATING-MODEL.md]
+
+  - term: Template Version
+    definition: An immutable/identified version of a template or capability pack, used for reproducibility and upgrades.
+    context: factory-operations
+    status: canonical
+    owner: factory-owner
+    aliases: [template release]
+    avoid: [latest]
+    related: [Template, Upgrade Path]
+    examples:
+      good: "Product spec pins template/web@2.3.0."
+      bad: "Use whatever is latest."
+    artifacts: [docs/factory/adr/0001-monorepo-factory.md]
+
+  - term: Product Workspace
+    definition: The per-product directory/workspace containing its spec, app/workspace code, tests, deploy configuration, and product docs.
+    context: factory-operations
+    status: canonical
+    owner: factory-owner / product owner
+    aliases: [product repo, product directory]
+    avoid: [template]
+    related: [Product, Template]
+    examples:
+      good: "products/booking-site/."
+      bad: "factory/templates/web/."
+    artifacts: [docs/factory/adr/0001-monorepo-factory.md]
+
+  - term: Build
+    definition: The reproducible process/configuration that turns product sources and dependencies into verified artifacts/checks, not a guarantee of correctness.
+    context: factory-operations
+    status: canonical
+    owner: platform / SWE
+    aliases: [compile, package]
+    avoid: [acceptance]
+    related: [Quality Gate, Artifact]
+    examples:
+      good: "Build plus tests pass for the product workspace."
+      bad: "Build passing means the product is accepted."
+    artifacts: [docs/factory/OPERATING-MODEL.md]
+
+  - term: Acceptance
+    definition: The agreed, evidence-based confirmation that a product/change meets its specification and quality gates.
+    context: factory-operations
+    status: canonical
+    owner: product owner / factory-owner
+    aliases: [done, approved]
+    avoid: [build passing]
+    related: [Quality Gate, Review, Specification]
+    examples:
+      good: "Acceptance criteria and review evidence are recorded."
+      bad: "The last commit was merged."
+    artifacts: [docs/factory/CHARTER.md]
+
+  - term: Quality Gate
+    definition: A required check or approval that must pass before a defined transition (e.g., merge, deploy, public launch), with risk-appropriate human involvement.
+    context: factory-operations
+    status: canonical
+    owner: factory-owner / platform
+    aliases: [gate, check]
+    avoid: [optional lint]
+    related: [Acceptance, Release, Human Checkpoint]
+    examples:
+      good: "Security scan and tests must pass before deploy."
+      bad: "A lint warning blocks production."
+    artifacts: [docs/factory/OPERATING-MODEL.md]
+
+  - term: Release
+    definition: A deliberate, recorded deployment/publication of a product/version to an environment, with rollout/rollback expectations.
+    context: factory-operations
+    status: canonical
+    owner: platform / product owner
+    aliases: [ship, deploy]
+    avoid: [build]
+    related: [Rollout, Rollback, Quality Gate]
+    examples:
+      good: "Release 1.4.0 to staging, then production with rollout plan."
+      bad: "Merge to main is a production release."
+    artifacts: [docs/factory/OPERATING-MODEL.md]
+
+  - term: Rollout
+    definition: The planned exposure of a release to users/traffic, including stages, observability, and stop conditions.
+    context: factory-operations
+    status: canonical
+    owner: platform / product owner
+    aliases: [canary, staged release]
+    avoid: [rollback]
+    related: [Release, Rollback]
+    examples:
+      good: "5% -> 25% -> 100% with stop conditions."
+      bad: "Big-bang with no monitoring."
+    artifacts: [docs/factory/OPERATING-MODEL.md]
+
+  - term: Rollback
+    definition: The planned, tested recovery to a prior known-good state when a release/rollout fails or violates stop conditions.
+    context: factory-operations
+    status: canonical
+    owner: platform / product owner
+    aliases: [revert, recovery]
+    avoid: [hotfix]
+    related: [Rollout, Release]
+    examples:
+      good: "Roll back the migration/feature flag and verify."
+      bad: "Manually edit production without a plan."
+    artifacts: [docs/factory/OPERATING-MODEL.md]
+
+  - term: Work Item
+    definition: A unit of factory work (intake, design, implementation, review, release, improvement) with an owner, acceptance, and status.
+    context: factory-operations
+    status: canonical
+    owner: CoS / factory-owner
+    aliases: [task, card]
+    avoid: [product]
+    related: [Product, Acceptance]
+    examples:
+      good: "A Kanban card to write the product spec."
+      bad: "The entire product."
+    artifacts: [docs/factory/OPERATING-MODEL.md]
+
+  - term: Autonomy Level
+    definition: The approved scope for an agent to act without further human confirmation, bounded by risk, action type, and environment.
+    context: factory-operations
+    status: proposed
+    owner: human principal / factory-owner
+    aliases: [autonomy, authority level]
+    avoid: [unlimited]
+    related: [Tool Grant, Human Checkpoint]
+    examples:
+      good: "Read-only analysis and draft docs; no deploy."
+      bad: "Full production autonomy."
+    artifacts: [docs/factory/OWNERSHIP.md]
+
+  - term: Tool Grant
+    definition: The explicit set of tools/data/environment permissions an agent or task may use, scoped to the work and risk level.
+    context: factory-operations
+    status: proposed
+    owner: human principal / factory-owner
+    aliases: [permissions, scope]
+    avoid: [admin]
+    related: [Autonomy Level, Audit Event]
+    examples:
+      good: "Read repo + write assigned worktree; no production credentials."
+      bad: "Unrestricted terminal/admin."
+    artifacts: [docs/factory/OWNERSHIP.md]
+
+  - term: Audit Event
+    definition: A recorded, attributable record of a consequential factory action or decision (who/what/when/scope/evidence/outcome).
+    context: factory-operations
+    status: proposed
+    owner: factory-owner / platform
+    aliases: [audit record, log]
+    avoid: [debug log]
+    related: [Tool Grant, Release]
+    examples:
+      good: "Release approval, actor, scope, rollout, rollback outcome."
+      bad: "An unstructured console line."
+    artifacts: [docs/factory/OWNERSHIP.md]
