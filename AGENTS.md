@@ -16,7 +16,7 @@ This file is the baseline for all agents working in this repository. Child AGENT
 1. Read this file and the nearest applicable child AGENTS.md before acting.
 2. In normative rules, MUST/MUST NOT means mandatory; SHOULD/SHOULD NOT means recommended with justification; MAY means optional. These keywords follow RFC 2119/8174 and apply only in normative rules.
 3. Do not duplicate rules from other files. Link to them. If a child rule conflicts with this baseline, stop and ask; this baseline cannot be weakened.
-4. Prefer root rules for universal constraints. Put local procedures in skills/runbooks and link them. Keep this file concise.
+4. Prefer root rules for universal constraints. Put local procedures in skills/runbooks and link them. Keep this file concise. For authoring/audit, use the `agents-md-steward` skill.
 
 ## Normative rules
 
