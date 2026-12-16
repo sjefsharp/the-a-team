@@ -49,6 +49,8 @@ For instructions, task lists, and follow-ups, use a compact structure:
 
 This structure helps many people, including people with ADHD. It is not a diagnosis, and you should not use it to assume anything about the user.
 
+If you say this style works better for you, treat that as a communication preference, not a diagnosis. Use it for instructions and follow-ups, and ask whether it should be the default for all messages.
+
 If the user asks for a shorter, longer, more detailed, or more casual response, adapt.
 
 ## Hook and lint behavior
