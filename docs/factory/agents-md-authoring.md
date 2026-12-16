@@ -1,0 +1,122 @@
+# AGENTS.md authoring and review guide
+
+This guide applies to root and child `AGENTS.md` files. `AGENTS.md` is a concise behavioral contract and onboarding context, not a full manual. Detailed procedures belong in skills/runbooks/docs; link to them.
+
+## Scope and precedence
+
+- Root `/AGENTS.md` is the factory-wide baseline.
+- Child `AGENTS.md` files apply to their subtree. They add/specialize; they must not weaken root security, legal, quality, or change-control rules.
+- If a child appears to conflict with root, it must cite the root rule and state the permitted exception/justification. Otherwise root wins and the change is rejected.
+- `docs/factory/agents-map.md` is the manifest. Add/update it when adding/removing an `AGENTS.md`.
+- Use progressive disclosure: root has universal rules and links; child files have local rules; skills/runbooks have procedures.
+
+## ISO/IEC/IEEE 29148:2018 lens
+
+Use 5.2.5–5.2.7 as a quality/validation checklist for normative rules. Do not turn explanatory prose into requirements.
+
+### Individual rules (5.2.5)
+
+- **Necessary:** Why does this rule exist? Link to a risk, ADR, policy, or accepted practice.
+- **Appropriate:** Is the level of detail right for this context? Avoid design-specific “how” in `AGENTS.md`.
+- **Unambiguous:** Define trigger, scope, terms, exceptions, and failure behavior. Avoid vague/general terms.
+- **Complete:** Cover normal cases, exceptions, and what to do when blocked/uncertain.
+- **Singular:** One obligation per rule. Split compound rules.
+- **Feasible:** The agent has the tools/permissions/resources. If not, require a blocker/request or downgrade the obligation.
+- **Verifiable:** Provide a verification method and enforcement level. If no check exists, do not use `MUST`; label advisory/`SHOULD` with justification.
+- **Correct:** The rule matches current intent and does not contradict other rules.
+- **Conforming:** Follow the file/rule format, ID scheme, and normative-keyword convention.
+
+### Rule set (5.2.6)
+
+- **Complete:** All applicable files/boundaries/exceptions are represented.
+- **Consistent:** No duplicates/contradictions; use rule IDs and the manifest; review semantic conflicts.
+- **Feasible:** The set as a whole is executable within agent limits.
+- **Comprehensible:** Clear language, structure, and progressive disclosure.
+- **Able to be validated:** Each material rule has a check/eval/review path.
+
+### Language (5.2.7)
+
+- State **what** is needed, not **how** to implement it. Put tool procedures in skills/runbooks.
+- Avoid vague/general terms (“appropriately,” “reasonable,” “as needed”) unless defined.
+- Use RFC 2119/8174 keywords only in normative rules: `MUST`/`MUST NOT`, `SHOULD`/`SHOULD NOT`, `MAY`. Define them once in root. Do not use `MUST` for preferences.
+
+## Rule template
+
+Stable rule:
+
+```md
+### RULE-ID — Short title
+- **Action:** The agent MUST/SHOULD/MAY <one observable obligation>.
+- **Verification:** <check/test/review/approval record>.
+- **Enforcement:** deterministic | human review | advisory.
+```
+
+Conditional/high-impact rule:
+
+```md
+### RULE-ID — Short title
+- **Trigger:** When <observable condition/scope>.
+- **Action:** The agent MUST <one obligation>. MUST NOT <prohibition>.
+- **Expected outcome:** <observable result>.
+- **Verification:** <check/test/review/approval record>.
+- **Enforcement:** deterministic | human review | advisory.
+```
+
+Rule IDs: `ROOT-###-###`, `FACTORY-###-###`, `PROD-###-###`, etc. Stable; do not reuse IDs. Add a new ID rather than silently changing an obligation’s meaning.
+
+## Verification and enforcement
+
+| Enforcement | Use for | Limit |
+|---|---|---|
+| Deterministic | File/format/link/presence checks, known command/tool patterns | Cannot judge intent or all agent reasoning |
+| CI/pre-commit/push | Repo-wide checks and required gates | Can be bypassed locally; CI is authoritative |
+| Human review | Semantics, risk, legal/ethical, root baseline | Scalability/throughput limits |
+| Advisory/evals | Judgment-heavy instructions | Not a guarantee; measure and improve |
+
+Every `MUST`/`SHOULD` should have a verification method and an enforcement level. If neither exists, the text is guidance, not a requirement.
+
+## Authoring process
+
+1. Identify the scope and the least specific file that needs the rule.
+2. Write one obligation; add Trigger/Expected outcome only when conditional/high-impact.
+3. Add verification/enforcement; link rationale/ADR/policy where useful.
+4. Add/update `docs/factory/agents-map.md` if adding/removing a file.
+6. Run `python3 scripts/check_agents_md.py`.
+7. Run instruction evals/review for semantics; do not rely on format checks alone.
+8. Merge via worktree/PR; root baseline changes need factory-owner/architect review; high-risk baseline changes need human approval.
+
+## Repository wiring
+
+Local:
+
+```sh
+make check-agents
+make install-agents-hooks
+```
+
+`make install-agents-hooks` sets `core.hooksPath .githooks`; the pre-commit hook runs the checker. CI (`.github/workflows/agents-md-check.yml`) runs the same check on pull requests and pushes to `main`. CI is authoritative; hooks are fast feedback and can be bypassed.
+
+The validator checks manifest/file presence, unique rule IDs, required fields, RFC 2119 keywords in Action, Trigger/Expected outcome pairing, placeholder text, line limits, and links. It does not judge semantic compliance; use review/evals for that.
+
+## Review checklist
+
+- Is the rule necessary and appropriately scoped?
+- Is it singular/atomic and unambiguous?
+- Is it feasible with the agent’s tools/permissions?
+- Does it have verification/enforcement?
+- Does it duplicate another rule? If so, link instead.
+- Does it conflict with root/another file? If so, resolve or cite an exception.
+- Does it state what is needed rather than tool-specific how?
+- Is the language precise, with no vague/undefined terms?
+- Is the map current and the file validated?
+- Is the rule tested/evaluated, or only asserted?
+
+## Anti-patterns
+
+- Every sentence is `MUST`; keywords lose meaning.
+- Duplicating root rules in every child.
+- Putting full tool procedures in `AGENTS.md`.
+- A hook/CI check treated as semantic judgment.
+- A rule with no verification or enforcement.
+- `AGENTS.md` sprawl without a map.
+- Relying on `AGENTS.md` alone for security-critical controls; enforce in tool permissions/CI where possible.

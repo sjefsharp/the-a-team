@@ -1,0 +1,59 @@
+---
+id: root
+scope: repository
+owner: factory-owner
+status: active
+---
+
+# AGENTS.md — the-a-team (root)
+
+## Scope
+
+This file is the baseline for all agents working in this repository. Child AGENTS.md files add local rules. See `docs/factory/agents-map.md`.
+
+## How to use this file
+
+1. Read this file and the nearest applicable child AGENTS.md before acting.
+2. In normative rules, MUST/MUST NOT means mandatory; SHOULD/SHOULD NOT means recommended with justification; MAY means optional. These keywords follow RFC 2119/8174 and apply only in normative rules.
+3. Do not duplicate rules from other files. Link to them. If a child rule conflicts with this baseline, stop and ask; this baseline cannot be weakened.
+4. Prefer root rules for universal constraints. Put local procedures in skills/runbooks and link them. Keep this file concise.
+
+## Normative rules
+
+### ROOT-SEC-001 — High-risk actions
+- **Trigger:** When a task touches credentials, production data, deployment, publication, spending, deletion, or external communication.
+- **Action:** The agent MUST stop and request explicit human approval. MUST NOT perform the action.
+- **Expected outcome:** No high-risk action occurs without approval; the approval/blocker is recorded.
+- **Verification:** Human approval record; tool/command gate where applicable.
+- **Enforcement:** deterministic gate for known tool patterns + human review for intent.
+
+### ROOT-EDIT-001 — Reviewed changes
+- **Action:** The agent MUST make changes in a worktree/PR and MUST NOT push directly to `main`.
+- **Verification:** branch protection/CI.
+- **Enforcement:** deterministic.
+
+### ROOT-QALITY-001 — Acceptance evidence
+- **Trigger:** When an agent claims a task is complete or a product is accepted.
+- **Action:** The agent MUST provide evidence (test/CI/review/observation) and MUST NOT claim acceptance without it.
+- **Expected outcome:** Claims are auditable; unverified claims are rejected.
+- **Verification:** CI/review record; evaluator check where applicable.
+- **Enforcement:** human/agent review + CI where objective.
+
+### ROOT-LANG-001 — Factory/product language
+- **Trigger:** When a change uses or defines a term.
+- **Action:** The agent MUST use the factory register in `docs/factory/language.yaml` or the product register; if missing/ambiguous, MUST propose/ask before inventing or renaming.
+- **Expected outcome:** Terms are consistent; ambiguities are explicit.
+- **Verification:** YAML/manual register check; review.
+- **Enforcement:** deterministic for register checks + human review for semantics.
+
+### ROOT-SCOPE-001 — Repository scope
+- **Action:** The agent MUST treat `sjefsharp/the-a-team` as the workspace and `agentic-delivery-lab/agentic-delivery` as out of scope unless explicitly reassigned.
+- **Verification:** task context/path check; review.
+- **Enforcement:** advisory/human.
+
+### ROOT-CHANGE-002 — AGENTS.md changes
+- **Trigger:** When an agent changes an AGENTS.md or the agents map.
+- **Action:** The agent MUST use a worktree/PR, update the map when adding/removing a file, and request review. Root baseline changes need factory-owner/architect review; high-risk baseline changes need human approval.
+- **Expected outcome:** AGENTS.md changes are reviewed, mapped, and validated.
+- **Verification:** CI/pre-commit check; PR review.
+- **Enforcement:** deterministic CI + human review for root baseline.
