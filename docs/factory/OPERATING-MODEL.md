@@ -36,7 +36,7 @@ Use workspace/package boundaries, affected builds, path-based CI, CODEOWNERS, an
 
 ## Quality gates and human checkpoints
 
-Minimum: build, relevant tests, lint/format, security/dependency/secret scanning, and review. Add contract tests, accessibility/performance, data/privacy checks, migration/rollback tests, and environment-specific checks as relevant. Documentation drift is phase 1 read-only: generate a report, route `review`-mode docs to owner/architect review, and do not auto-edit or auto-merge.
+Minimum: build, relevant tests, lint/format, security/dependency/secret scanning, and review. Add contract tests, accessibility/performance, data/privacy checks, migration/rollback tests, and environment-specific checks as relevant. Communication and AI-slop checks use `scripts/text_lint.py` and `make test-communication` as triage aids; they are not an AI detector or a quality guarantee. Documentation drift is phase 1 read-only: generate a report, route `review`-mode docs to owner/architect review, and do not auto-edit or auto-merge.
 
 Human checkpoints by risk: production/public launch, auth/payments/privacy/security-critical changes, production data/migrations, spend/vendor commitments, deletion, external communication, legal/ethical commitments, public contract/API changes. Routine low-risk releases may be pre-approved by the factory-owner under a written policy.
 

@@ -201,6 +201,45 @@
       "notes": "Factory/product language register and terminology rules."
     },
     {
+      "path": "docs/factory/communication.md",
+      "owner": "factory-owner",
+      "mode": "review",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/communication.md",
+        "skills/plain-language-guardian/**",
+        "scripts/text_lint.py",
+        "scripts/plain_language_hook.py",
+        "scripts/test_text_lint.py",
+        "scripts/test_plain_language_hook.py",
+        "Makefile",
+        "AGENTS.md",
+        "**/AGENTS.md"
+      ],
+      "sources": [
+        "docs/factory/communication.md",
+        "skills/plain-language-guardian/SKILL.md",
+        "scripts/text_lint.py"
+      ],
+      "notes": "Communication contract, AI-slop prevention, structured next-action defaults, hook/lint behavior, and limitations."
+    },
+    {
+      "path": "skills/plain-language-guardian/SKILL.md",
+      "owner": "factory-owner",
+      "mode": "review",
+      "freshness": "on change",
+      "triggers": [
+        "skills/plain-language-guardian/**",
+        "docs/factory/communication.md",
+        "scripts/text_lint.py"
+      ],
+      "sources": [
+        "skills/plain-language-guardian/SKILL.md",
+        "docs/factory/communication.md"
+      ],
+      "notes": "Skill for clarity, AI-slop review, structured next-action communication, and verification."
+    },
+    {
       "path": "docs/products/README.md",
       "owner": "factory-owner",
       "mode": "propose",
