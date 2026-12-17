@@ -56,6 +56,17 @@ class CapabilityHookTests(unittest.TestCase):
         self.state = self.root / "state"
         self.factory = self.repo / "docs" / "factory"
         self.factory.mkdir(parents=True)
+        self.bin = self.root / "bin"
+        self.bin.mkdir()
+        hermes = self.bin / "hermes"
+        hermes.write_text(
+            "#!/usr/bin/env python3\n"
+            "import sys\n"
+            "if sys.argv[1:3] == ['profile', 'list']:\n"
+            "    print('swe')\n",
+            encoding="utf-8",
+        )
+        hermes.chmod(0o755)
         (self.repo / "scripts").mkdir()
         (self.repo / "scripts" / "capability_map.py").write_text(
             (SCRIPTS / "capability_map.py").read_text(encoding="utf-8"),
@@ -77,6 +88,7 @@ class CapabilityHookTests(unittest.TestCase):
         env = os.environ.copy()
         env["CAPABILITY_STATE_DIR"] = str(self.state)
         env["CAPABILITY_SCAN_TTL_SECONDS"] = "0"
+        env["PATH"] = f"{self.bin}{os.pathsep}{env.get('PATH', '')}"
         result = subprocess.run(
             [sys.executable, str(HOOK), mode, "--repo", str(self.repo)],
             input=json.dumps(payload),
