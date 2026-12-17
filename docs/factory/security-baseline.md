@@ -1,0 +1,38 @@
+# Security baseline
+
+Repository: `sjefsharp/the-a-team` (private). Date: 2026-12-17.
+
+## Applied with `gh-secure`
+
+- Secret scanning push protection: enabled.
+- Dependabot alerts: enabled.
+- Dependabot security updates: enabled.
+
+Result: 2/6 features enabled.
+
+## Could not be enabled
+
+- Branch protection on `main`.
+- Private vulnerability reporting.
+- Code Scanning / CodeQL default setup.
+
+`gh-secure` reported failures for these on this private repository. Dry-run said they would be enabled, but the apply step failed. Treat them as not enabled. Do not claim otherwise.
+
+Likely causes to verify with the repository/org administrator:
+
+- Private repository plan/features for branch protection and private vulnerability reporting.
+- GitHub Secret Protection / Code Security entitlements for secret scanning and Code Scanning on a private/internal repository.
+- Organization/enterprise policy or enforced configuration.
+- Ambiguous permission or API errors, which `gh-secure` treats as blocking writes.
+
+## Manual next steps
+
+1. Open Settings → Rulesets / Branches for `main` and require pull requests, status checks, no force-push, and no branch deletion. Use a ruleset if available; avoid overlapping legacy branch protection.
+2. Open Security → Code scanning and set up CodeQL/default setup if the plan/entitlement allows it.
+3. Open Security → Private vulnerability reporting and enable a `SECURITY.md`/security policy if supported.
+4. Re-run `gh secure status --repo sjefsharp/the-a-team` after any manual change.
+5. Keep secret scanning push protection and Dependabot enabled; review alerts regularly.
+
+## Guardrail
+
+`gh secure --dry-run` is the default review path. Do not use `--yes` for all features on a private repository until the failed features are understood. Record before/after status and the reason for any manual change.

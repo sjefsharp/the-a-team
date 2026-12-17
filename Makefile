@@ -1,10 +1,29 @@
-.PHONY: check-agents install-agents-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication domain-docs domain-check test-domain-docs check-domain capability-check test-capability check-capability
+.PHONY: check-agents install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication domain-docs domain-check test-domain-docs check-domain capability-check test-capability check-capability git-check git-check-pr git-start test-git-workflow secure-audit
 
 check-agents:
 	python3 scripts/check_agents_md.py --repo .
 
 install-agents-hooks:
 	git config core.hooksPath .githooks
+
+install-git-hooks:
+	git config core.hooksPath .githooks
+
+git-check:
+	python3 scripts/git_workflow.py check --repo .
+
+git-check-pr:
+	python3 scripts/git_workflow.py check-pr --repo .
+
+test-git-workflow:
+	python3 -m unittest discover -s scripts -p 'test_git_workflow.py' -v
+
+git-start:
+	@test -n "$(BRANCH)" || (echo "BRANCH is required, e.g. make git-start BRANCH=feat/git-workflow" >&2; exit 2)
+	python3 scripts/git_workflow.py start --repo . --branch "$(BRANCH)" --apply
+
+secure-audit:
+	gh secure status --repo sjefsharp/the-a-team
 
 doc-drift:
 	python3 scripts/doc_drift.py --repo . --scope worktree --format md

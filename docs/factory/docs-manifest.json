@@ -78,6 +78,42 @@
       "notes": "Product-workspace rules for briefs, risk gates, and language handling."
     },
     {
+      "path": "docs/factory/git-workflow.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/git-workflow.md",
+        "factory/**",
+        "scripts/git_workflow.py",
+        ".githooks/**",
+        ".github/workflows/git-workflow-check.yml"
+      ],
+      "sources": [
+        "docs/factory/git-workflow.md",
+        "skills/git-workflow-steward/SKILL.md",
+        "scripts/git_workflow.py"
+      ],
+      "notes": "Trunk-based workflow, stacked PRs, gh-stack, chronological merges, worktree cleanup, and guardrails."
+    },
+    {
+      "path": "docs/factory/security-baseline.md",
+      "owner": "factory-owner",
+      "mode": "review",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/security-baseline.md",
+        "gh-secure",
+        "branch protection",
+        "code scanning"
+      ],
+      "sources": [
+        "docs/factory/security-baseline.md",
+        "docs/factory/OPERATING-MODEL.md"
+      ],
+      "notes": "Applied and blocked security features, plan/entitlement limits, and manual next steps."
+    },
+    {
       "path": "docs/factory/README.md",
       "owner": "factory-owner",
       "mode": "propose",
@@ -287,6 +323,24 @@
         "docs/factory/communication.md"
       ],
       "notes": "Skill for clarity, AI-slop review, structured next-action communication, and verification."
+    },
+    {
+      "path": "skills/git-workflow-steward/SKILL.md",
+      "owner": "factory-owner",
+      "mode": "review",
+      "freshness": "on change",
+      "triggers": [
+        "skills/git-workflow-steward/**",
+        "docs/factory/git-workflow.md",
+        "scripts/git_workflow.py",
+        ".githooks/**"
+      ],
+      "sources": [
+        "skills/git-workflow-steward/SKILL.md",
+        "docs/factory/git-workflow.md",
+        "scripts/git_workflow.py"
+      ],
+      "notes": "Skill for trunk-based workflow, stacked PRs, chronological merges, clean worktrees, and cleanup."
     },
     {
       "path": "docs/products/README.md",
