@@ -24,8 +24,10 @@ Initial skeleton, approved by the human principal on 2026-12-16. No product code
 8. `agents-map.md` and `agents-md-authoring.md` — AGENTS.md hierarchy and authoring/review rules.
 9. `language.yaml` — factory-level terms.
 10. `communication.md` — clear-language, AI-slop, and structured next-action defaults.
-11. `docs/products/` — product-spec and per-product language templates.
-12. `docs-manifest.json` and `skills/doc-drift-steward/SKILL.md` — read-only documentation-drift phase 1.
+11. `git-workflow.md` — trunk-based flow, stacked PRs, `gh-stack`, chronological merges, worktree cleanup, and guardrails.
+12. `security-baseline.md` — applied and blocked `gh-secure` features, plan limits, and manual next steps.
+13. `docs/products/` — product-spec and per-product language templates.
+14. `docs-manifest.json` and `skills/doc-drift-steward/SKILL.md` — read-only documentation-drift phase 1.
 
 Do not treat generated docs as canonical; edit the source and regenerate.
 
@@ -72,6 +74,20 @@ make check-capability
 ```
 
 `make check-capability` validates the registry and generated map, runs the offline scan, and runs the scanner/hook tests. The steward does not create profiles under T0. Registering a proposal records the decision; applying it writes a backup and updates the registry.
+
+## Git workflow and security baseline
+
+The factory uses trunk-based development with short-lived branches, `gh-stack` for stacked PRs, squash merges, chronological merges, and clean start/end worktrees. Task worktrees live at `../the-a-team.worktrees/<branch>`. The workflow skill and `docs/factory/git-workflow.md` define the rules; `scripts/git_workflow.py check` enforces the primary clean state, `main` checkout, branch names, and expected worktree paths. Repo hooks and CI guard commits, pushes, and PR checkouts.
+
+`gh-secure` was applied with a dry run and explicit approval. Secret scanning push protection and Dependabot are enabled. Branch protection, private vulnerability reporting, and Code Scanning failed on this private repository; they are not enabled. See `docs/factory/security-baseline.md` for the exact result and manual next steps.
+
+Run:
+
+```sh
+make git-check
+make git-check-pr
+make secure-audit
+```
 
 ## Non-goals
 

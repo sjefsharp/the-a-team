@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+import re
+import sys
+
+path = sys.argv[1]
+first = open(path, encoding="utf-8").readline().rstrip("\n")
+pattern = r"^(feat|fix|docs|refactor|test|ci|perf|build|chore|revert)!?: .{1,72}$"
+if not re.match(pattern, first):
+    print("Commit message must start with a conventional type and gitmoji, e.g. 'feat: ✨ add profile page'.", file=sys.stderr)
+    raise SystemExit(1)
+if not any(char in first for char in "✨🐛📝♻️✅⚡️📦🚀🚧↩️"):
+    print("Commit message must include a gitmoji after the type, e.g. 'feat: ✨ add profile page'.", file=sys.stderr)
+    raise SystemExit(1)

@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+
+branch_pattern='^(feat|fix|docs|refactor|test|ci|perf|build|chore|revert)/[a-z0-9][a-z0-9.-]*$'
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/tags/*) continue ;;
+    refs/heads/main|refs/heads/master)
+      echo "Direct trunk pushes are blocked; open a pull request." >&2
+      exit 1
+      ;;
+  esac
+
+  branch=${remote_ref#refs/heads/}
+  if ! printf '%s\n' "$branch" | grep -Eq "$branch_pattern"; then
+    echo "Non-standard branch name: $branch" >&2
+    exit 1
+  fi
+done
