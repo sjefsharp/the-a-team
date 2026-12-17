@@ -22,6 +22,8 @@ class DocDriftTests(unittest.TestCase):
         self.repo = Path(self.tmp.name)
         self.git("init", "-q")
         self.git("checkout", "-q", "-b", "main")
+        self.git("config", "user.email", "test@example.com")
+        self.git("config", "user.name", "Test User")
         (self.repo / "docs/factory").mkdir(parents=True)
         (self.repo / "factory").mkdir()
         shutil.copy(MANIFEST, self.repo / "docs/factory/docs-manifest.json")
