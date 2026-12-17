@@ -4,11 +4,11 @@ Repository: `sjefsharp/the-a-team` (private). Date: 2026-12-17.
 
 ## Applied with `gh-secure`
 
-- Secret scanning push protection: enabled.
-- Dependabot alerts: enabled.
-- Dependabot security updates: enabled.
+- Secret scanning push protection: `gh-secure` reported enabled on apply, but `gh secure status` still reports it as not enabled. Treat it as **unconfirmed** until the repository settings page shows it.
+- Dependabot alerts: confirmed enabled.
+- Dependabot security updates: confirmed enabled.
 
-Result: 2/6 features enabled.
+Result: 2/6 features confirmed by status; 1 additional feature reported enabled by `gh-secure` but not reflected in status.
 
 ## Could not be enabled
 
