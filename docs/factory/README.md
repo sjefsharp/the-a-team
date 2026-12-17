@@ -79,7 +79,7 @@ make check-capability
 
 The factory uses trunk-based development with short-lived branches, `gh-stack` for stacked PRs, squash merges, chronological merges, and clean start/end worktrees. Task worktrees live at `../the-a-team.worktrees/<branch>`. The workflow skill and `docs/factory/git-workflow.md` define the rules; `scripts/git_workflow.py check` enforces the primary clean state, `main` checkout, branch names, and expected worktree paths. Repo hooks and CI guard commits, pushes, and PR checkouts.
 
-`gh-secure` was applied with a dry run and explicit approval. Secret scanning push protection and Dependabot are enabled. Branch protection, private vulnerability reporting, and Code Scanning failed on this private repository; they are not enabled. See `docs/factory/security-baseline.md` for the exact result and manual next steps.
+`gh-secure` was applied with a dry run and explicit approval. Dependabot is confirmed enabled. `gh-secure` reported secret scanning push protection enabled, but `gh secure status` still shows it as not enabled; treat that one as unconfirmed. Branch protection, private vulnerability reporting, and Code Scanning failed on this private repository; they are not enabled. See `docs/factory/security-baseline.md` for the exact result and manual next steps.
 
 Run:
 
