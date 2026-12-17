@@ -66,6 +66,13 @@ class GitWorkflowTests(unittest.TestCase):
         self.assertFalse(result["ok"])
         self.assertTrue(any("non-standard PR branch" in error for error in result["errors"]))
 
+    def test_check_pr_detached_with_head_branch(self) -> None:
+        self.git("checkout", "-q", "-b", "feat/git-workflow")
+        self.git("checkout", "-q", "--detach")
+        result = git_workflow.check_pr(self.repo, head_branch="feat/git-workflow")
+        self.assertTrue(result["ok"], result["errors"])
+        self.assertTrue(any("detached" in warning for warning in result["warnings"]))
+
     def test_start_dry_run(self) -> None:
         result = git_workflow.start(self.repo, "feat/git-workflow", apply=False)
         self.assertTrue(result["ok"])

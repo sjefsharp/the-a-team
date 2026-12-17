@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -117,16 +118,22 @@ def check_local(repo: Path) -> dict[str, Any]:
     )
 
 
-def check_pr(repo: Path) -> dict[str, Any]:
+def check_pr(repo: Path, head_branch: str | None = None) -> dict[str, Any]:
     errors: list[str] = []
     warnings: list[str] = []
     current = _current_branch(repo)
     dirty = _status(repo).strip()
+    detached = False
 
+    if not current:
+        current = head_branch or os.environ.get("GITHUB_HEAD_REF", "")
+        detached = bool(current)
     if dirty:
         errors.append("PR checkout is dirty")
     if not current:
         errors.append("PR checkout is detached")
+    elif detached:
+        warnings.append("detached PR checkout; using the pull request head branch")
     elif not BRANCH_RE.match(current):
         errors.append(f"non-standard PR branch: {current}")
 
