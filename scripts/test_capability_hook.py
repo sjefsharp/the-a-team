@@ -11,8 +11,40 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import yaml
+
+SCRIPTS = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPTS))
+import capability_map  # noqa: E402
+
 
 HOOK = Path(__file__).resolve().parent / "capability_hook.py"
+
+
+MINIMAL_REGISTRY = {
+    "version": 1,
+    "autonomy": "T0",
+    "owner": "factory-owner",
+    "last_scan": "2026-12-17",
+    "next_review": "2026-12-24",
+    "profiles": [{"name": "swe", "role": "implementation", "status": "present"}],
+    "skills": [],
+    "hooks": [],
+    "capabilities": [
+        {
+            "id": "software-engineering",
+            "name": "Software engineering",
+            "status": "covered",
+            "demand": ["implementation tasks"],
+            "assets": [],
+            "gap_type": "none",
+            "minimal_fix": "none",
+            "owner": "swe",
+        }
+    ],
+    "gaps": [],
+    "decisions": [],
+}
 
 
 class CapabilityHookTests(unittest.TestCase):
@@ -22,6 +54,21 @@ class CapabilityHookTests(unittest.TestCase):
         self.repo = self.root / "repo"
         self.repo.mkdir()
         self.state = self.root / "state"
+        self.factory = self.repo / "docs" / "factory"
+        self.factory.mkdir(parents=True)
+        (self.repo / "scripts").mkdir()
+        (self.repo / "scripts" / "capability_map.py").write_text(
+            (SCRIPTS / "capability_map.py").read_text(encoding="utf-8"),
+            encoding="utf-8",
+        )
+        (self.factory / "capability-map.yaml").write_text(
+            yaml.safe_dump(MINIMAL_REGISTRY, sort_keys=False),
+            encoding="utf-8",
+        )
+        (self.factory / "capability-map.md").write_text(
+            capability_map.generate_markdown(MINIMAL_REGISTRY),
+            encoding="utf-8",
+        )
 
     def tearDown(self) -> None:
         self.temp.cleanup()
@@ -29,6 +76,7 @@ class CapabilityHookTests(unittest.TestCase):
     def run_hook(self, mode: str, payload: dict) -> dict:
         env = os.environ.copy()
         env["CAPABILITY_STATE_DIR"] = str(self.state)
+        env["CAPABILITY_SCAN_TTL_SECONDS"] = "0"
         result = subprocess.run(
             [sys.executable, str(HOOK), mode, "--repo", str(self.repo)],
             input=json.dumps(payload),
@@ -50,6 +98,10 @@ class CapabilityHookTests(unittest.TestCase):
         second = self.run_hook("prompt", payload)
         self.assertIn("Capability check", first.get("context", ""))
         self.assertEqual(second, {})
+
+    def test_remind_scans_with_yaml_capable_interpreter(self) -> None:
+        result = self.run_hook("remind", {})
+        self.assertEqual(result, {})
 
     def test_gap_writes_candidate(self) -> None:
         self.run_hook("gap", {"extra": {"tool_name": "gh", "error": "permission denied"}})

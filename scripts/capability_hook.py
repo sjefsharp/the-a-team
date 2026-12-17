@@ -12,6 +12,7 @@ Modes:
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import os
@@ -79,11 +80,33 @@ def _payload_text(data: dict[str, Any]) -> str:
     return "\n".join(pieces).lower()
 
 
+@functools.lru_cache(maxsize=1)
+def _python_with_yaml() -> str:
+    candidates = ["/usr/bin/python3", "/usr/local/bin/python3", sys.executable, "python3"]
+    for candidate in candidates:
+        if not candidate:
+            continue
+        try:
+            result = subprocess.run(
+                [candidate, "-c", "import yaml"],
+                text=True,
+                capture_output=True,
+                check=False,
+                timeout=5,
+            )
+        except (OSError, subprocess.SubprocessError):
+            continue
+        if result.returncode == 0:
+            return candidate
+    return sys.executable
+
+
 def _scan(repo: str) -> tuple[list[dict[str, Any]], str | None]:
     script = Path(repo) / "scripts" / "capability_map.py"
+    python = _python_with_yaml()
     try:
         result = subprocess.run(
-            [sys.executable, str(script), "scan", "--repo", repo, "--live", "--format", "json"],
+            [python, str(script), "scan", "--repo", repo, "--live", "--format", "json"],
             text=True,
             capture_output=True,
             check=False,
