@@ -1,4 +1,4 @@
-.PHONY: check-agents install-agents-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication domain-docs domain-check test-domain-docs check-domain
+.PHONY: check-agents install-agents-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication domain-docs domain-check test-domain-docs check-domain capability-check test-capability check-capability
 
 check-agents:
 	python3 scripts/check_agents_md.py --repo .
@@ -36,3 +36,12 @@ test-domain-docs:
 	python3 -m unittest discover -s scripts -p 'test_domain_docs.py' -v
 
 check-domain: domain-check test-domain-docs
+
+capability-check:
+	python3 scripts/capability_map.py validate --repo .
+	python3 scripts/capability_map.py scan --repo . --offline --format md
+
+test-capability:
+	python3 -m unittest discover -s scripts -p 'test_capability_*.py' -v
+
+check-capability: capability-check test-capability

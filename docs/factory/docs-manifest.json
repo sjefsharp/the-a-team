@@ -137,6 +137,29 @@
       "notes": "Roles, edit rights, review, and escalation."
     },
     {
+      "path": "docs/factory/capability-map.md",
+      "owner": "factory-owner",
+      "mode": "review",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/capability-map.*",
+        "scripts/capability_map.py",
+        "scripts/test_capability_map.py",
+        "scripts/capability_hook.py",
+        "scripts/test_capability_hook.py",
+        "skills/capability-mapping-steward/SKILL.md",
+        "Makefile",
+        ".github/workflows/capability-check.yml"
+      ],
+      "sources": [
+        "docs/factory/capability-map.yaml",
+        "scripts/capability_map.py",
+        "scripts/capability_hook.py",
+        "skills/capability-mapping-steward/SKILL.md"
+      ],
+      "notes": "Capability registry scanner, proposal/register workflow, and generated readable map."
+    },
+    {
       "path": "docs/factory/adr/0001-monorepo-factory.md",
       "owner": "factory-owner",
       "mode": "review",

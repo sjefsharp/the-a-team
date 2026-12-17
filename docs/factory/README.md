@@ -10,7 +10,7 @@ This repository is the source workspace for a software factory that produces dig
 
 ## Status
 
-Initial skeleton, approved by the human principal on 2026-12-16. No product code yet. A DDD-lite foundation is in place under `docs/domain/` for the team workspace and future product domains. Pilot intake is deferred pending a real use case; the web use case is intentionally later. The factory owner, operating model, ownership, ADR, and language seed are in place.
+Initial skeleton, approved by the human principal on 2026-12-16. No product code yet. A DDD-lite foundation is in place under `docs/domain/` for the team workspace and future product domains. A capability-mapping steward is in place with T0 propose-only autonomy; T1/T2 are defined for bounded or approval-gated creation. Pilot intake is deferred pending a real use case; the web use case is intentionally later. The factory owner, operating model, ownership, ADRs, and language seed are in place.
 
 ## Authority / reading order
 
@@ -18,12 +18,14 @@ Initial skeleton, approved by the human principal on 2026-12-16. No product code
 2. `OWNERSHIP.md` — roles, decision rights, edit rights, high-risk rules, escalation.
 3. `OPERATING-MODEL.md` — stages, gates, monorepo boundaries, template/release strategy.
 4. `adr/0001-monorepo-factory.md` — the architectural decision and consequences.
-5. `../domain/README.md` — DDD-lite scope, discovery brief, provisional context map, and canonical term register.
-6. `agents-map.md` and `agents-md-authoring.md` — AGENTS.md hierarchy and authoring/review rules.
-7. `language.yaml` — factory-level terms.
-8. `communication.md` — clear-language, AI-slop, and structured next-action defaults.
-9. `docs/products/` — product-spec and per-product language templates.
-10. `docs-manifest.json` and `skills/doc-drift-steward/SKILL.md` — read-only documentation-drift phase 1.
+5. `adr/0003-capability-mapping-and-profile-autonomy.md` — capability mapping, T0/T1/T2, and creation policy.
+6. `capability-map.md` — generated capability registry, scanner, proposal, and register workflow.
+7. `../domain/README.md` — DDD-lite scope, discovery brief, provisional context map, and canonical term register.
+8. `agents-map.md` and `agents-md-authoring.md` — AGENTS.md hierarchy and authoring/review rules.
+9. `language.yaml` — factory-level terms.
+10. `communication.md` — clear-language, AI-slop, and structured next-action defaults.
+11. `docs/products/` — product-spec and per-product language templates.
+12. `docs-manifest.json` and `skills/doc-drift-steward/SKILL.md` — read-only documentation-drift phase 1.
 
 Do not treat generated docs as canonical; edit the source and regenerate.
 
@@ -54,6 +56,23 @@ make text-lint
 
 `make test-communication` runs the linter and hook tests. `make text-lint` prints a report for `docs/factory/communication.md`. High-severity findings block publication by default in CI; warnings are review signals. Hook corrections happen on the next turn and are capped at two; shell hooks do not reliably rewrite the current answer.
 
+## Capability mapping and profile autonomy
+
+The capability steward maps work and demand to profiles, skills, hooks, tools, and processes; proposes a minimal fix when a gap exists; and creates profiles only within an autonomy tier. Default is T0 propose-only. T1 allows bounded low-risk internal creation after a dry run. T2 and high-risk cases, including credentials, external access, production tools, and meaningful cost, require explicit human approval.
+
+The canonical registry is `docs/factory/capability-map.yaml`; `docs/factory/capability-map.md` is generated. The scanner reports `unknown` when evidence is incomplete. The hook injects a mapping prompt for delegation/new-agent requests, records tool-gap candidates, and logs metadata only.
+
+Run:
+
+```sh
+python3 scripts/capability_map.py validate --repo .
+python3 scripts/capability_map.py scan --repo . --live --format md
+python3 scripts/capability_map.py propose --repo . --demand "add a web deployment bot"
+make check-capability
+```
+
+`make check-capability` validates the registry and generated map, runs the offline scan, and runs the scanner/hook tests. The steward does not create profiles under T0. Registering a proposal records the decision; applying it writes a backup and updates the registry.
+
 ## Non-goals
 
 - A single universal app generator for every possible product.
@@ -61,10 +80,13 @@ make text-lint
 - A separate wiki or RAG as the source of truth.
 - Autonomous high-risk actions (deploy, publish, spend, delete, production-data access, external communication) without human approval.
 - Importing the old repository’s domain register as canonical.
+- Autonomous profile creation outside the approved T0/T1/T2 policy.
+- Creating profiles for one-off tasks or style preferences without a capability gap.
 
 ## Next steps
 
-1. Review and approve ADR-0002 and the `docs/domain/` foundation.
-2. When a real use case is chosen, select one product archetype and write the product brief.
-3. Create a product-spec card and pilot the factory path in non-production.
-4. Add only the tooling/CI needed for that path. The web use case is intentionally later.
+1. Review and approve ADR-0003 and the capability registry.
+2. Run `make check-capability`; keep T0 propose-only unless the human principal explicitly authorizes T1.
+3. When a real use case is chosen, select one product archetype and write the product brief.
+4. Create a product-spec card and pilot the factory path in non-production.
+5. Add only the tooling/CI needed for that path. The web use case is intentionally later.

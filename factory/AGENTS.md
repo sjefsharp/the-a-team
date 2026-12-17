@@ -31,3 +31,10 @@ Root `AGENTS.md` rules apply. This file applies to `factory/**`.
 - **Expected outcome:** Products can be upgraded without forced synchronized releases; impact is explicit.
 - **Verification:** Release/upgrade plan; tests; review.
 - **Enforcement:** human/agent review + CI where objective.
+
+### FACTORY-CAP-001 — Capability mapping and profile creation
+- **Trigger:** When adding/removing profiles, bots, agents, skills, hooks, tools, or capability decisions; or when a request needs a capability not currently mapped.
+- **Action:** The agent MUST update `docs/factory/capability-map.yaml`, run `make check-capability`, and record a decision with demand/evidence, assets checked, gap type, minimal fix, risk, autonomy tier, approval, owner, and rollback. MUST reuse existing assets before creating a profile. MUST NOT create or modify a profile with credentials, external access, production tools, or meaningful cost without explicit human approval. Under T0, MUST NOT create; under T1, only a low-risk internal profile after a dry run and notification.
+- **Expected outcome:** Capability changes are auditable, minimal, and within the approved autonomy policy.
+- **Verification:** `make check-capability`; registry/generated-map freshness; tests; review; approval record where required.
+- **Enforcement:** deterministic CI + human review for T2/high-risk creation.
