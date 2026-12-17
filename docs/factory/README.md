@@ -10,7 +10,7 @@ This repository is the source workspace for a software factory that produces dig
 
 ## Status
 
-Initial skeleton, approved by the human principal on 2026-12-16. No product code yet; pilot intake is blocked pending a real use case. The factory owner, operating model, ownership, ADR, and language seed are in place. A first product archetype and use case will be selected next.
+Initial skeleton, approved by the human principal on 2026-12-16. No product code yet. A DDD-lite foundation is in place under `docs/domain/` for the team workspace and future product domains. Pilot intake is deferred pending a real use case; the web use case is intentionally later. The factory owner, operating model, ownership, ADR, and language seed are in place.
 
 ## Authority / reading order
 
@@ -18,10 +18,12 @@ Initial skeleton, approved by the human principal on 2026-12-16. No product code
 2. `OWNERSHIP.md` — roles, decision rights, edit rights, high-risk rules, escalation.
 3. `OPERATING-MODEL.md` — stages, gates, monorepo boundaries, template/release strategy.
 4. `adr/0001-monorepo-factory.md` — the architectural decision and consequences.
-5. `agents-map.md` and `agents-md-authoring.md` — AGENTS.md hierarchy and authoring/review rules.
-6. `language.yaml` — factory-level terms.
-7. `docs/products/` — product-spec and per-product language templates.
-8. `docs-manifest.json` and `skills/doc-drift-steward/SKILL.md` — read-only documentation-drift phase 1.
+5. `../domain/README.md` — DDD-lite scope, discovery brief, provisional context map, and canonical term register.
+6. `agents-map.md` and `agents-md-authoring.md` — AGENTS.md hierarchy and authoring/review rules.
+7. `language.yaml` — factory-level terms.
+8. `communication.md` — clear-language, AI-slop, and structured next-action defaults.
+9. `docs/products/` — product-spec and per-product language templates.
+10. `docs-manifest.json` and `skills/doc-drift-steward/SKILL.md` — read-only documentation-drift phase 1.
 
 Do not treat generated docs as canonical; edit the source and regenerate.
 
@@ -39,6 +41,19 @@ CI runs the unit tests and prints a read-only report; it does not fail on candid
 
 Do not auto-edit or auto-merge from phase 1. Session-data curation is a separate privacy-gated lane.
 
+## Communication and AI-slop guardrails
+
+Human-facing answers, docs, and artifacts use the contract in `communication.md`: bottom line first, plain language, one main ask or next step, short structured next-action lists for instructions/follow-ups, and no fabricated citations. The linter is a triage aid, not an AI detector or quality guarantee. Structured next-action communication is a clarity default for instructions/follow-ups; do not label or infer ADHD.
+
+Run:
+
+```sh
+make test-communication
+make text-lint
+```
+
+`make test-communication` runs the linter and hook tests. `make text-lint` prints a report for `docs/factory/communication.md`. High-severity findings block publication by default in CI; warnings are review signals. Hook corrections happen on the next turn and are capped at two; shell hooks do not reliably rewrite the current answer.
+
 ## Non-goals
 
 - A single universal app generator for every possible product.
@@ -49,7 +64,7 @@ Do not auto-edit or auto-merge from phase 1. Session-data curation is a separate
 
 ## Next steps
 
-1. Human/factory-owner review and approve this charter/ownership/ADR.
-2. Select one product archetype and one real use case.
-3. Create a product-spec card and pilot the factory path.
-4. Add only the tooling/CI needed for that path.
+1. Review and approve ADR-0002 and the `docs/domain/` foundation.
+2. When a real use case is chosen, select one product archetype and write the product brief.
+3. Create a product-spec card and pilot the factory path in non-production.
+4. Add only the tooling/CI needed for that path. The web use case is intentionally later.

@@ -187,6 +187,110 @@ terms:
       bad: "Copy a chat transcript into a README."
     artifacts: [docs/factory/README.md]
 
+  - term: Communication Contract
+    definition: The factory default for human-facing text. It requires bottom line first, plain language, concrete terms, one main ask or next step, explicit uncertainty, and no fabricated citations. It is a default, not a diagnosis or a fixed mode for every message.
+    context: factory-operations
+    status: canonical
+    owner: factory-owner / CoS
+    aliases: [communication default, clear-language contract]
+    avoid: [one-size-fits-all style]
+    related: [Plain Language, Structured Next-Action Communication]
+    examples:
+      good: "Bottom line: update the hook. Next: run the tests, then report the result."
+      bad: "A long answer with no main ask or next step."
+    artifacts: [docs/factory/communication.md]
+
+  - term: AI Slop
+    definition: Low-effort, high-volume content perceived as lacking quality or meaning. It is not the same as all AI-generated content; human-written low-quality content can also be called slop. Use it as a quality or effort question, not an authorship verdict.
+    context: factory-operations
+    status: canonical
+    owner: factory-owner / CoS
+    aliases: [slop]
+    avoid: [AI detector as proof]
+    related: [Quality Gate, Review, Audit Event]
+    examples:
+      good: "A generated memo with a plausible summary but no source or decision owner."
+      bad: "Treating every AI-assisted draft as slop or every human draft as clean."
+    artifacts: [docs/factory/communication.md]
+
+  - term: Plain Language
+    definition: Clear wording that a specific audience can act on, using concrete terms, short paragraphs, active voice where it helps, and an explicit next step. It is not the same as vague, oversimplified, or technically inaccurate text.
+    context: factory-operations
+    status: canonical
+    owner: factory-owner / CoS
+    aliases: [clear language, accessible writing]
+    avoid: [dumbing down]
+    related: [Communication Contract, Structured Next-Action Communication]
+    examples:
+      good: "Run the test with `make test-communication`; fix the failing linter rule."
+      bad: "Complex output without a clear next action."
+    artifacts: [docs/factory/communication.md]
+
+  - term: Structured Next-Action Communication
+    definition: A compact response pattern for instructions and tasks. It has a bottom line, what is needed or next, a short numbered list, and timing or a checkpoint when relevant. It is a clarity default, not a diagnosis or a label.
+    context: factory-operations
+    status: canonical
+    owner: factory-owner / CoS
+    aliases: [one-next-step format, action list]
+    avoid: [ADHD label, fixed mode for every message]
+    related: [Plain Language, Wait Time, Teach-Back]
+    examples:
+      good: "Bottom line: update the hook. Next: edit the contract, run tests, then report the result."
+      bad: "A long answer with no clear next action."
+    artifacts: [docs/factory/communication.md, skills/plain-language-guardian/SKILL.md]
+
+  - term: Wait Time
+    definition: A deliberate pause after an instruction or question to allow comprehension and response. It is a communication support, not a measure of the person's ability.
+    context: factory-operations
+    status: canonical
+    owner: factory-owner / CoS
+    aliases: [processing time, response pause]
+    avoid: [impatience]
+    related: [One Thing at a Time, Teach-Back]
+    examples:
+      good: "Ask one question, then pause before the next step."
+      bad: "Filling every pause with a second instruction."
+    artifacts: [docs/factory/communication.md]
+
+  - term: One Thing at a Time
+    definition: Present one topic, ask, or instruction at a time. Number steps when a sequence is needed. Chunking reduces cognitive load without assuming a limitation.
+    context: factory-operations
+    status: canonical
+    owner: factory-owner / CoS
+    aliases: [chunking, single ask]
+    avoid: [hidden multi-part requests]
+    related: [Wait Time, Teach-Back]
+    examples:
+      good: "First update the hook. Then run the hook tests."
+      bad: "Five independent questions in one message."
+    artifacts: [docs/factory/communication.md]
+
+  - term: Teach-Back
+    definition: Asking the person to repeat, summarize, or demonstrate understanding so the sender can check whether the message landed. It is a verification step, not a test of the person.
+    context: factory-operations
+    status: canonical
+    owner: factory-owner / CoS
+    aliases: [check understanding, summarize back]
+    avoid: [quiz or humiliation]
+    related: [Written Recap, Wait Time]
+    examples:
+      good: "Can you summarize the next step in your own words?"
+      bad: "Assuming the instruction was understood because there was no objection."
+    artifacts: [docs/factory/communication.md]
+
+  - term: Written Recap
+    definition: A short written summary of the ask, decisions, and next step so the person can revisit the message later. It supports external memory without replacing conversation.
+    context: factory-operations
+    status: canonical
+    owner: factory-owner / CoS
+    aliases: [follow-up note, summary]
+    avoid: [transcript dump]
+    related: [Teach-Back, Plain Language]
+    examples:
+      good: "Next step: run `make test-communication`; then report any failures."
+      bad: "A long transcript with no action summary."
+    artifacts: [docs/factory/communication.md]
+
   - term: Release
     definition: A deliberate, recorded deployment/publication of a product/version to an environment, with rollout/rollback expectations.
     context: factory-operations

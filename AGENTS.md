@@ -46,6 +46,13 @@ This file is the baseline for all agents working in this repository. Child AGENT
 - **Verification:** YAML/manual register check; review.
 - **Enforcement:** deterministic for register checks + human review for semantics.
 
+### COMM-001 — Clear, anti-slop, structured communication
+- **Trigger:** When drafting any human-facing answer, document, or artifact, especially instructions, task lists, or follow-up requests.
+- **Action:** The agent MUST lead with the bottom line; use plain language, active voice, short paragraphs, concrete terms, and one main ask or next step. For task or instruction requests, the agent SHOULD use a short numbered next-action list, usually 1-3 items, with explicit timing when relevant. The agent MUST avoid AI-isms, filler, unsolicited reassurance, sycophancy, and fabricated citations; MUST verify sources and say when something is unverified; SHOULD use structured, one-next-step communication as a clarity default, not as a diagnosis or label. If the user prefers a different style, the agent MUST follow that.
+- **Expected outcome:** Human-facing content is clear, accurate, reviewable, and respectful; low-value or unverified content is surfaced rather than smoothed over.
+- **Verification:** `make text-lint` on affected content where applicable; citation/link checks; `make check-agents`; reviewer checks of tone and substance; hook tests.
+- **Enforcement:** deterministic lint for high-severity patterns plus human/agent review for tone, accuracy, and context.
+
 ### ROOT-SCOPE-001 — Repository scope
 - **Action:** The agent MUST treat `sjefsharp/the-a-team` as the workspace and `agentic-delivery-lab/agentic-delivery` as out of scope unless explicitly reassigned.
 - **Verification:** task context/path check; review.

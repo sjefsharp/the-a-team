@@ -4,7 +4,7 @@ Source workspace for a software factory that turns a product/use-case specificat
 
 ## Status
 
-Skeleton: factory operating documentation is in place under `docs/factory/`; no product code yet. ADR-0001 (monorepo with independent product deployables) is accepted, and the charter/ownership package was approved by the human principal on 2026-12-16. Pilot intake is blocked pending a real use case.
+Skeleton: factory operating documentation is in place under `docs/factory/`; no product code yet. ADR-0001 (monorepo with independent product deployables) is accepted, and the charter/ownership package was approved by the human principal on 2026-12-16. A DDD-lite foundation is in place under `docs/domain/` for the team workspace and future product domains. Pilot intake is deferred pending a real use case; the web use case is intentionally later.
 
 ## Agent governance
 
@@ -16,12 +16,13 @@ Root/child `AGENTS.md` files define agent behavior; `docs/factory/agents-map.md`
 2. `docs/factory/OWNERSHIP.md`
 3. `docs/factory/OPERATING-MODEL.md`
 4. `docs/factory/adr/0001-monorepo-factory.md`
-5. `docs/factory/language.yaml`
-6. `docs/products/README.md`
+5. `docs/domain/` — DDD-lite scope, discovery brief, provisional context map, and canonical term register.
+6. `docs/factory/language.yaml`
+7. `docs/products/README.md`
 
 ## Current focus
 
-Select one product archetype and one real use case, write the product brief with acceptance criteria and risk gates, then run one pilot end-to-end in a non-production environment. Expand only after the factory proves the path.
+Maintain the DDD-lite foundation and the factory skeleton. When a real use case is chosen, select one product archetype and write the product brief with acceptance criteria and risk gates, then run one pilot end-to-end in a non-production environment. The web use case is intentionally later.
 
 ## Working rules
 
