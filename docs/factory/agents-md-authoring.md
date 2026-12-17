@@ -78,9 +78,10 @@ Every `MUST`/`SHOULD` should have a verification method and an enforcement level
 ## Authoring process
 
 1. Identify the scope and the least specific file that needs the rule.
-2. Write one obligation; add Trigger/Expected outcome only when conditional/high-impact.
-3. Add verification/enforcement; link rationale/ADR/policy where useful.
-4. Add/update `docs/factory/agents-map.md` if adding/removing a file.
+2. Use the `agents-md-steward` skill for authoring/audit.
+3. Write one obligation; add Trigger/Expected outcome only when conditional/high-impact.
+4. Add verification/enforcement; link rationale/ADR/policy where useful.
+5. Add/update `docs/factory/agents-map.md` if adding/removing a file.
 6. Run `python3 scripts/check_agents_md.py`.
 7. Run instruction evals/review for semantics; do not rely on format checks alone.
 8. Merge via worktree/PR; root baseline changes need factory-owner/architect review; high-risk baseline changes need human approval.
