@@ -19,6 +19,7 @@ The factory is a system, not a single prompt: intake, discovery/design, scaffold
 - **No overreach.** Start with one archetype/use case; expand after the factory proves itself.
 - **Workspace first, product later.** The team workspace and factory operations are the current domain. Product contexts and product terms wait for a real use case and domain owner.
 - **DDD-lite.** Use strategic boundaries and only the tactical patterns a real workflow needs. Do not force a full model before discovery.
+- **Reuse before create.** Map demand to existing profiles, skills, hooks, tools, and processes before adding a profile. Create only when a capability gap is real and a profile is the minimal fix.
 
 ## Factory lifecycle
 
@@ -40,6 +41,7 @@ See `OWNERSHIP.md`. Short version: human principal has final authority; factory-
 - Building every platform at once.
 - A separate wiki/RAG as the source of truth.
 - Defining product terms or a full model before a real use case.
+- Creating profiles for one-off tasks, style preferences, or every new request.
 - Autonomous deploy/publish/spend/delete/external communication/production-data access.
 - Treating generated code as verified without specs/tests/review.
 

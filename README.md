@@ -16,13 +16,15 @@ Root/child `AGENTS.md` files define agent behavior; `docs/factory/agents-map.md`
 2. `docs/factory/OWNERSHIP.md`
 3. `docs/factory/OPERATING-MODEL.md`
 4. `docs/factory/adr/0001-monorepo-factory.md`
-5. `docs/domain/` — DDD-lite scope, discovery brief, provisional context map, and canonical term register.
-6. `docs/factory/language.yaml`
-7. `docs/products/README.md`
+5. `docs/factory/adr/0003-capability-mapping-and-profile-autonomy.md`
+6. `docs/factory/capability-map.md` — capability registry, scanner, proposal, and T0/T1/T2 policy.
+7. `docs/domain/` — DDD-lite scope, discovery brief, provisional context map, and canonical term register.
+8. `docs/factory/language.yaml`
+9. `docs/products/README.md`
 
 ## Current focus
 
-Maintain the DDD-lite foundation and the factory skeleton. When a real use case is chosen, select one product archetype and write the product brief with acceptance criteria and risk gates, then run one pilot end-to-end in a non-production environment. The web use case is intentionally later.
+Maintain the DDD-lite foundation, the capability registry, and the factory skeleton. The capability steward is T0 propose-only; no profile is created automatically. When a real use case is chosen, select one product archetype and write the product brief with acceptance criteria and risk gates, then run one pilot end-to-end in a non-production environment. The web use case is intentionally later.
 
 ## Working rules
 

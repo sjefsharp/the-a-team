@@ -37,7 +37,7 @@ Use workspace/package boundaries, affected builds, path-based CI, CODEOWNERS, an
 
 ## Quality gates and human checkpoints
 
-Minimum: build, relevant tests, lint/format, security/dependency/secret scanning, and review. Add contract tests, accessibility/performance, data/privacy checks, migration/rollback tests, and environment-specific checks as relevant. Communication and AI-slop checks use `scripts/text_lint.py` and `make test-communication` as triage aids; they are not an AI detector or a quality guarantee. Documentation drift is phase 1 read-only: generate a report, route `review`-mode docs to owner/architect review, and do not auto-edit or auto-merge.
+Minimum: build, relevant tests, lint/format, security/dependency/secret scanning, and review. Add contract tests, accessibility/performance, data/privacy checks, migration/rollback tests, and environment-specific checks as relevant. Communication and AI-slop checks use `scripts/text_lint.py` and `make test-communication` as triage aids; they are not an AI detector or a quality guarantee. Documentation drift is phase 1 read-only: generate a report, route `review`-mode docs to owner/architect review, and do not auto-edit or auto-merge. Capability changes require a registry/ADR update and review; profile creation must follow the T0/T1/T2 policy and approval tier.
 
 Human checkpoints by risk: production/public launch, auth/payments/privacy/security-critical changes, production data/migrations, spend/vendor commitments, deletion, external communication, legal/ethical commitments, public contract/API changes. Routine low-risk releases may be pre-approved by the factory-owner under a written policy.
 
@@ -47,9 +47,15 @@ Use DDD-lite. The current bounded context is `factory-operations` for the team w
 
 Run `make check-domain` to validate the register and generated file. Significant context/term/model changes need an ADR or register update.
 
+## Capability mapping and profile autonomy
+
+Use the capability steward for continuous mapping: capture demand/evidence, inventory profiles/skills/hooks/tools/processes, classify the gap, choose the minimal fix, and record a decision. The canonical registry is `docs/factory/capability-map.yaml`; `capability-map.md` is generated. Default autonomy is T0 propose-only. T1 permits bounded low-risk internal creation after a dry run; T2 and high-risk creation require explicit human approval. Reuse existing assets first; do not create a profile for a one-off task or style preference.
+
+Run `make check-capability` to validate the registry, generated map, offline scan, and tests. The hook injects a mapping prompt for delegation/new-agent requests, records tool-gap candidates, and logs metadata only. No profile is created under T0.
+
 ## Metrics
 
-Cycle time from spec to validated release; first-pass acceptance; rework/handoff defects; cost per verified outcome; change failure/rollback rate; security/privacy findings; factory/template upgrade effort; human touch rate by risk. Use these to improve the factory, not to optimize a single number.
+Cycle time from spec to validated release; first-pass acceptance; rework/handoff defects; cost per verified outcome; change failure/rollback rate; security/privacy findings; factory/template upgrade effort; human touch rate by risk; capability gap count, reuse rate, profile creations, and cost per capability. Use these to improve the factory, not to optimize a single number.
 
 ## First pilot
 

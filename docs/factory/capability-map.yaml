@@ -1,0 +1,181 @@
+version: 1
+autonomy: T0
+owner: factory-owner
+last_scan: "2026-12-16"
+next_review: "2026-12-24"
+
+profiles:
+  - name: default
+    role: default/coordinator
+    status: present
+  - name: cos
+    role: coordination/planning
+    status: present
+  - name: architect
+    role: architecture/domain design
+    status: present
+  - name: swe
+    role: implementation/build/test
+    status: present
+  - name: platform
+    role: CI/infrastructure/operations
+    status: present
+  - name: reviewer
+    role: independent review
+    status: present
+  - name: factory-owner
+    role: factory/portfolio direction
+    status: present
+
+skills:
+  - name: agents-md-steward
+    status: present
+  - name: reframe-expert
+    status: present
+  - name: doc-drift-steward
+    status: present
+  - name: plain-language-guardian
+    status: present
+  - name: domain-language-guardian
+    status: present
+  - name: ddd-modeling
+    status: present
+  - name: capability-mapping-steward
+    status: present
+
+hooks:
+  - name: reframe_hook.py
+    status: present
+  - name: doc_drift_hook.py
+    status: present
+  - name: plain_language_hook.py
+    status: present
+  - name: capability_hook.py
+    status: present
+
+capabilities:
+  - id: software-engineering
+    name: Software engineering
+    status: covered
+    demand: [pilot product work, implementation tasks]
+    assets:
+      - profile:swe
+      - skill:ddd-modeling
+    gap_type: none
+    minimal_fix: none
+    owner: swe
+    notes: Implementation, build, and test work reuse the swe profile and existing skills.
+  - id: architecture
+    name: Architecture and domain design
+    status: covered
+    demand: [design, contracts, ADRs, domain boundaries]
+    assets:
+      - profile:architect
+      - skill:ddd-modeling
+    gap_type: none
+    minimal_fix: none
+    owner: architect
+    notes: Architecture and domain design reuse the architect profile and existing skills.
+  - id: independent-review
+    name: Independent review
+    status: covered
+    demand: [acceptance review, risk review]
+    assets:
+      - profile:reviewer
+    gap_type: none
+    minimal_fix: none
+    owner: reviewer
+    notes: Independent review uses the reviewer profile.
+  - id: platform-cicd
+    name: Platform, CI, and operations
+    status: covered
+    demand: [CI, infrastructure, deployment/operations]
+    assets:
+      - profile:platform
+    gap_type: none
+    minimal_fix: none
+    owner: platform
+    notes: Platform work uses the platform profile; production access remains approval-gated.
+  - id: factory-governance
+    name: Factory governance
+    status: covered
+    demand: [AGENTS rules, templates, ownership, ADRs]
+    assets:
+      - profile:factory-owner
+      - skill:agents-md-steward
+    gap_type: none
+    minimal_fix: none
+    owner: factory-owner
+    notes: Factory governance uses the factory-owner profile and the AGENTS stewardship skill.
+  - id: communication
+    name: Clear communication and AI-slop review
+    status: covered
+    demand: [human-facing answers, docs, style review]
+    assets:
+      - skill:plain-language-guardian
+      - profile:default
+      - profile:cos
+    gap_type: none
+    minimal_fix: none
+    owner: factory-owner
+    notes: Communication uses the plain-language skill and existing coordination/default profiles.
+  - id: ddd-ubiquitous-language
+    name: DDD and ubiquitous language
+    status: covered
+    demand: [domain modeling, glossary, context maps]
+    assets:
+      - skill:domain-language-guardian
+      - skill:ddd-modeling
+    gap_type: none
+    minimal_fix: none
+    owner: architect
+    notes: Domain modeling uses the existing DDD skills and docs/domain registry.
+  - id: documentation-drift
+    name: Documentation drift
+    status: covered
+    demand: [doc freshness, manifest updates]
+    assets:
+      - skill:doc-drift-steward
+      - hook:doc_drift_hook.py
+    gap_type: none
+    minimal_fix: none
+    owner: factory-owner
+    notes: Documentation drift uses the doc-drift skill and read-only hooks.
+  - id: web-pilot
+    name: Web pilot
+    status: future
+    demand: [web use case, product brief, template/version, build/test]
+    assets: []
+    gap_type: none
+    minimal_fix: product brief, template/version, web tooling, and a dedicated profile/tooling only if needed
+    owner: factory-owner
+    notes: The web use case is intentionally deferred. No product terms or web profile are created yet.
+  - id: production-deployment
+    name: Production deployment
+    status: future
+    demand: [production release, credentials, external access, rollback]
+    assets: []
+    gap_type: none
+    minimal_fix: explicit approval, least-privilege access, runbook, rollback test, and audit record
+    owner: platform
+    notes: High-risk. No credentials or production access by default; requires explicit human approval.
+
+gaps:
+  - id: web-pilot
+    capability: web-pilot
+    status: future
+    evidence: no real product use case; web use case deferred
+    minimal_fix: product brief, template/version, web tooling, and profile/tooling only if needed
+    autonomy: T0
+    approval: human
+    owner: factory-owner
+  - id: production-deployment
+    capability: production-deployment
+    status: blocked-high-risk
+    evidence: production release, credentials, external access, and rollback requirements
+    minimal_fix: explicit approval, least-privilege access, runbook, rollback test, and audit record
+    autonomy: T2
+    approval: human
+    owner: platform
+
+decisions: []
