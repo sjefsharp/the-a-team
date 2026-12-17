@@ -16,13 +16,28 @@ Initial skeleton, approved by the human principal on 2026-12-16. No product code
 
 1. `CHARTER.md` — purpose, principles, lifecycle, non-goals.
 2. `OWNERSHIP.md` — roles, decision rights, edit rights, high-risk rules, escalation.
-4. `OPERATING-MODEL.md` — stages, gates, monorepo boundaries, template/release strategy.
-5. `adr/0001-monorepo-factory.md` — the architectural decision and consequences.
-6. `agents-map.md` and `agents-md-authoring.md` — AGENTS.md hierarchy and authoring/review rules.
-7. `language.yaml` — factory-level terms.
-8. `docs/products/` — product-spec and per-product language templates.
+3. `OPERATING-MODEL.md` — stages, gates, monorepo boundaries, template/release strategy.
+4. `adr/0001-monorepo-factory.md` — the architectural decision and consequences.
+5. `agents-map.md` and `agents-md-authoring.md` — AGENTS.md hierarchy and authoring/review rules.
+6. `language.yaml` — factory-level terms.
+7. `docs/products/` — product-spec and per-product language templates.
+8. `docs-manifest.json` and `skills/doc-drift-steward/SKILL.md` — read-only documentation-drift phase 1.
 
 Do not treat generated docs as canonical; edit the source and regenerate.
+
+## Documentation drift — phase 1
+
+Phase 1 is read-only. `docs-manifest.json` maps documentation to sources/triggers; `scripts/doc_drift.py` scans git changes; hooks write reports to `~/.hermes/state/doc-drift/`; `skills/doc-drift-steward` routes proposals for owner/agent review. Run:
+
+```sh
+python3 scripts/doc_drift.py --repo . --scope worktree --format md
+make doc-drift
+make test-doc-drift
+```
+
+CI runs the unit tests and prints a read-only report; it does not fail on candidates by default.
+
+Do not auto-edit or auto-merge from phase 1. Session-data curation is a separate privacy-gated lane.
 
 ## Non-goals
 

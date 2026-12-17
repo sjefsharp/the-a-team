@@ -1,0 +1,20 @@
+name: doc-drift-check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  doc-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: make test-doc-drift
+      - name: Read-only drift report
+        run: make doc-drift

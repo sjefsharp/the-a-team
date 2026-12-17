@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "policy": {
+    "default_mode": "propose",
+    "auto_merge": false,
+    "session_data": "separate privacy-gated lane; no raw transcripts in reports"
+  },
+  "docs": [
+    {
+      "path": "README.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "AGENTS.md",
+        "factory/**",
+        "products/**",
+        "docs/factory/**",
+        "docs/products/**",
+        "scripts/**",
+        "Makefile"
+      ],
+      "sources": [
+        "AGENTS.md",
+        "docs/factory/README.md",
+        "docs/factory/CHARTER.md",
+        "docs/factory/OPERATING-MODEL.md",
+        "docs/products/README.md",
+        "docs/products/BRIEF-TEMPLATE.md"
+      ],
+      "notes": "Factory overview, reading order, and the visible product/workflow summary."
+    },
+    {
+      "path": "AGENTS.md",
+      "owner": "factory-owner",
+      "mode": "review",
+      "freshness": "on change",
+      "triggers": [
+        "AGENTS.md",
+        "**/AGENTS.md"
+      ],
+      "sources": [
+        "AGENTS.md",
+        "docs/factory/agents-map.md",
+        "docs/factory/agents-md-authoring.md",
+        "docs/factory/language.yaml"
+      ],
+      "notes": "Root baseline and normative rules. Changes need owner/architect review."
+    },
+    {
+      "path": "factory/AGENTS.md",
+      "owner": "factory-owner",
+      "mode": "review",
+      "freshness": "on change",
+      "triggers": [
+        "factory/**",
+        "**/AGENTS.md"
+      ],
+      "sources": [
+        "factory/**",
+        "AGENTS.md"
+      ],
+      "notes": "Factory-core rules for templates, security, and releases."
+    },
+    {
+      "path": "products/AGENTS.md",
+      "owner": "factory-owner",
+      "mode": "review",
+      "freshness": "on change",
+      "triggers": [
+        "products/**",
+        "**/AGENTS.md"
+      ],
+      "sources": [
+        "products/**",
+        "AGENTS.md"
+      ],
+      "notes": "Product-workspace rules for briefs, risk gates, and language handling."
+    },
+    {
+      "path": "docs/factory/README.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/**",
+        "README.md"
+      ],
+      "sources": [
+        "docs/factory/**"
+      ],
+      "notes": "Index and reading order for factory documentation."
+    },
+    {
+      "path": "docs/factory/CHARTER.md",
+      "owner": "factory-owner",
+      "mode": "review",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/CHARTER.md",
+        "docs/factory/OPERATING-MODEL.md"
+      ],
+      "sources": [
+        "docs/factory/CHARTER.md"
+      ],
+      "notes": "Factory purpose, scope, and non-negotiables."
+    },
+    {
+      "path": "docs/factory/OPERATING-MODEL.md",
+      "owner": "factory-owner",
+      "mode": "review",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/OPERATING-MODEL.md",
+        "factory/**",
+        "products/**"
+      ],
+      "sources": [
+        "docs/factory/OPERATING-MODEL.md",
+        "factory/**",
+        "products/**"
+      ],
+      "notes": "Operating model, delegation, review, and escalation."
+    },
+    {
+      "path": "docs/factory/OWNERSHIP.md",
+      "owner": "factory-owner",
+      "mode": "review",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/OWNERSHIP.md",
+        "docs/factory/OPERATING-MODEL.md"
+      ],
+      "sources": [
+        "docs/factory/OWNERSHIP.md"
+      ],
+      "notes": "Roles, edit rights, review, and escalation."
+    },
+    {
+      "path": "docs/factory/adr/0001-monorepo-factory.md",
+      "owner": "factory-owner",
+      "mode": "review",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/adr/**"
+      ],
+      "sources": [
+        "docs/factory/adr/**"
+      ],
+      "notes": "ADR-0001: monorepo factory shape and boundaries."
+    },
+    {
+      "path": "docs/factory/agents-map.md",
+      "owner": "factory-owner",
+      "mode": "review",
+      "freshness": "on change",
+      "triggers": [
+        "AGENTS.md",
+        "**/AGENTS.md",
+        "docs/factory/agents-map.md"
+      ],
+      "sources": [
+        "**/AGENTS.md",
+        "docs/factory/agents-map.md"
+      ],
+      "notes": "Manifest of AGENTS.md files, scopes, owners, and status."
+    },
+    {
+      "path": "docs/factory/agents-md-authoring.md",
+      "owner": "factory-owner",
+      "mode": "review",
+      "freshness": "on change",
+      "triggers": [
+        "AGENTS.md",
+        "**/AGENTS.md",
+        "scripts/check_agents_md.py",
+        ".githooks/**",
+        ".github/**",
+        "Makefile"
+      ],
+      "sources": [
+        "AGENTS.md",
+        "**/AGENTS.md",
+        "scripts/check_agents_md.py"
+      ],
+      "notes": "Authoring, review, validation, and progressive-disclosure guide."
+    },
+    {
+      "path": "docs/factory/language.yaml",
+      "owner": "factory-owner",
+      "mode": "review",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/language.yaml",
+        "AGENTS.md",
+        "**/AGENTS.md"
+      ],
+      "sources": [
+        "docs/factory/language.yaml"
+      ],
+      "notes": "Factory/product language register and terminology rules."
+    },
+    {
+      "path": "docs/products/README.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/products/**",
+        "products/**"
+      ],
+      "sources": [
+        "docs/products/**",
+        "products/**"
+      ],
+      "notes": "Product documentation index and brief conventions."
+    },
+    {
+      "path": "docs/products/BRIEF-TEMPLATE.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/products/**",
+        "products/**"
+      ],
+      "sources": [
+        "docs/products/**",
+        "products/**"
+      ],
+      "notes": "Brief template used before product work."
+    },
+    {
+      "path": "skills/doc-drift-steward/SKILL.md",
+      "owner": "factory-owner",
+      "mode": "review",
+      "freshness": "on change",
+      "triggers": [
+        "skills/doc-drift-steward/**"
+      ],
+      "sources": [
+        "skills/doc-drift-steward/**"
+      ],
+      "notes": "Thin orchestration skill for the read-only doc-drift phase."
+    },
+    {
+      "path": "docs/factory/docs-manifest.json",
+      "owner": "factory-owner",
+      "mode": "review",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/docs-manifest.json"
+      ],
+      "sources": [
+        "docs/factory/docs-manifest.json"
+      ],
+      "notes": "Machine-readable source/trigger manifest for the detector."
+    }
+  ]
+}
