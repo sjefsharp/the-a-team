@@ -82,11 +82,12 @@ class DocDriftTests(unittest.TestCase):
         self.assertTrue(any(c["path"] == "factory/AGENTS.md" for c in report["candidates"]))
 
     def test_branch_scope_against_main(self) -> None:
+        self.git("update-ref", "refs/remotes/origin/main", "main")
         self.git("checkout", "-q", "-b", "feature")
         (self.repo / "factory/AGENTS.md").write_text("# factory\n# branch\n", encoding="utf-8")
         self.git("add", "factory/AGENTS.md")
         self.git("commit", "-qm", "branch change")
-        code, report = self.detector("branch", "--base", "main")
+        code, report = self.detector("branch")
         self.assertEqual(code, 0)
         self.assertEqual(report["changed_count"], 1)
         self.assertTrue(any(c["path"] == "factory/AGENTS.md" for c in report["candidates"]))
@@ -121,24 +122,6 @@ class DocDriftTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 2)
         self.assertIn("--report must be inside", proc.stderr)
         self.assertFalse(outside.exists())
-
-    def test_base_option_injection_rejected(self) -> None:
-        proc = subprocess.run(
-            [
-                sys.executable,
-                str(DETECTOR),
-                "--repo",
-                str(self.repo),
-                "--manifest",
-                "docs/factory/docs-manifest.json",
-                "--base=--upload-pack=touch /tmp/pwned",
-            ],
-            text=True,
-            capture_output=True,
-        )
-        self.assertEqual(proc.returncode, 2)
-        self.assertIn("git ref must not start with", proc.stderr)
-        self.assertFalse(Path("/tmp/pwned").exists())
 
 
 if __name__ == "__main__":
