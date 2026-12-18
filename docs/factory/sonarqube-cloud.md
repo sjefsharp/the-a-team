@@ -7,7 +7,7 @@ Decision: use SonarQube Cloud Free with automatic GitHub analysis. No Docker, no
 - The repository is imported into SonarQube Cloud.
 - Automatic analysis analyzes `main` and pull requests targeting `main`.
 - The GitHub check is `SonarCloud Code Analysis`; it appears after at least one analysis has run.
-- Add `SonarCloud Code Analysis` to `main` branch protection once the check is visible.
+- `SonarCloud Code Analysis` is now required on `main`. It was green on PR #12.
 
 ## Free-plan limits
 
