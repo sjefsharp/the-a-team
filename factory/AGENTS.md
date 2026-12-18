@@ -32,6 +32,13 @@ Root `AGENTS.md` rules apply. This file applies to `factory/**`.
 - **Verification:** Release/upgrade plan; tests; review.
 - **Enforcement:** human/agent review + CI where objective.
 
+### FACTORY-GIT-001 — Trunk-based Git workflow
+- **Trigger:** When starting a task, creating branches/stacks, committing, pushing, opening/merging PRs, or cleaning up worktrees.
+- **Action:** The agent MUST start from a clean `main` worktree, use `../the-a-team.worktrees/<branch>`, use conventional branches/commits with gitmoji, use `gh-stack` for stacks, merge in the user-specified order (chronological by default), squash merge, and clean up after the final merge. MUST run `make git-check` before starting and after finishing; MUST NOT discard work, force-push, delete a remote branch with an open child PR, or bypass checks without explicit approval.
+- **Expected outcome:** A clean start, a reviewable stack, green checks, and a clean finish with no stale branches/worktrees.
+- **Verification:** `make git-check`, `make git-check-pr`, `make test-git-workflow`, `gh stack view`, PR checks, and final `git status --porcelain`.
+- **Enforcement:** deterministic hooks/CI + human review for high-risk deletions, tags, or security changes.
+
 ### FACTORY-CAP-001 — Capability mapping and profile creation
 - **Trigger:** When adding/removing profiles, bots, agents, skills, hooks, tools, or capability decisions; or when a request needs a capability not currently mapped.
 - **Action:** The agent MUST update `docs/factory/capability-map.yaml`, run `make check-capability`, and record a decision with demand/evidence, assets checked, gap type, minimal fix, risk, autonomy tier, approval, owner, and rollback. MUST reuse existing assets before creating a profile. MUST NOT create or modify a profile with credentials, external access, production tools, or meaningful cost without explicit human approval. Under T0, MUST NOT create; under T1, only a low-risk internal profile after a dry run and notification.

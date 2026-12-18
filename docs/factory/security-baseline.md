@@ -18,6 +18,17 @@ Result: 2/6 features confirmed by status; 1 additional feature reported enabled 
 
 `gh-secure` reported failures for these on this private repository. Dry-run said they would be enabled, but the apply step failed. Treat them as not enabled. Do not claim otherwise.
 
+## Manual enablement attempts
+
+Attempted on 2026-12-17:
+
+- Branch protection on `main`: HTTP 403, requires GitHub Pro or a public repository.
+- Private vulnerability reporting: HTTP 404; the endpoint/plan is unavailable.
+- Secret scanning push protection: HTTP 404; status still reports it as not enabled.
+- Code Scanning: not enabled; no change was made.
+
+No settings were changed by these attempts. Treat all three blocked features as not enabled.
+
 Likely causes to verify with the repository/org administrator:
 
 - Private repository plan/features for branch protection and private vulnerability reporting.
