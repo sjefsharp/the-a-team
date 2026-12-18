@@ -90,8 +90,8 @@ def merge_allowlist_entries(source_data: dict, target_data: dict) -> int:
     return added
 
 
-def merge_allowlist(profile: str, root: Path) -> int:
-    source_allowlist = Path.home() / ".hermes" / "shell-hooks-allowlist.json"
+def merge_allowlist(profile: str, source: str) -> int:
+    source_allowlist = allowlist_path(source)
     target = allowlist_path(profile)
     if not source_allowlist.exists():
         return 0
@@ -117,11 +117,24 @@ def verify(profile: str) -> list[str]:
     result = run(profile_command(profile) + ["hooks", "doctor"], check=False)
     output = result.stdout + result.stderr
     problems = []
+    if result.returncode != 0:
+        problems.append(f"doctor exit code {result.returncode}")
     if "not allowlisted" in output:
         problems.append("not allowlisted")
     if "issue(s) found" in output:
         problems.append("doctor issues")
     return problems
+
+
+def latest_backup_for_profile(profile: str) -> Path | None:
+    backups_root = Path.home() / ".hermes" / "backups" / "profile-hooks"
+    if not backups_root.exists():
+        return None
+    candidates = [
+        d for d in backups_root.iterdir()
+        if d.is_dir() and (d / profile).exists()
+    ]
+    return sorted(candidates, reverse=True)[0] if candidates else None
 
 
 def main() -> int:
@@ -144,16 +157,8 @@ def main() -> int:
     hooks_yaml = read_hooks(args.source)
 
     if args.rollback:
-        backups = sorted(Path.home().joinpath(".hermes", "backups", "profile-hooks").iterdir(), reverse=True)
-        if not backups:
-            print("No profile-hook backups found.")
-            return 1
-        latest = backups[0]
         for profile in profiles:
-            for name, source in (latest / profile).iterdir() if (latest / profile).exists() else []:
-                destination = hermes_home(profile) / name
-                shutil.copy2(source, destination)
-                print(f"restored {profile}/{name}")
+            rollback(profile)
         return 0
 
     if not args.apply:
@@ -170,7 +175,7 @@ def main() -> int:
     for profile in profiles:
         backup(profile, root)
         apply_hooks(profile, hooks_yaml)
-        added = merge_allowlist(profile, root)
+        added = merge_allowlist(profile, args.source)
         problems = verify(profile)
         if problems:
             print(f"FAIL {profile}: {', '.join(problems)}")
