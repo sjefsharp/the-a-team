@@ -1,15 +1,23 @@
-.PHONY: check-agents test-agents-md new-context budget check-root-proposal test-agents-budget check-pr-comments test-pr-comments install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication test-research-gate test-ambitious-goals test-comment-policy lint-files check-comment-policy domain-docs domain-check test-domain-docs check-domain capability-check test-capability check-capability software-policy test-software-policy git-check git-check-pr git-start test-git-workflow clean-worktrees check-clean secure-audit security-audit test-security-alerts check-security-alerts
+.PHONY: check-agents test-agents-md new-context budget check-root-proposal test-agents-budget test-repo-context repo-context check-pr-comments test-pr-comments install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication test-research-gate test-ambitious-goals test-comment-policy lint-files check-comment-policy domain-docs domain-check test-domain-docs check-domain capability-check test-capability check-capability software-policy test-software-policy git-check git-check-pr git-start test-git-workflow clean-worktrees check-clean secure-audit security-audit test-security-alerts check-security-alerts
 
 OWNER ?= factory-owner
 REPO ?= sjefsharp/the-a-team
+SCRIPT_DIR := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 export NAME SCOPE OWNS PUBLISHES CONSUMES OWNER
 
-check-agents: test-agents-md test-agents-budget
+check-agents: test-agents-md test-agents-budget test-repo-context
 	python3 scripts/check_agents_md.py --repo .
 
 test-agents-md:
 	python3 -m py_compile scripts/new_agent_context.py
 	python3 -m unittest discover -s scripts -p 'test_agents_md.py' -v
+
+test-repo-context:
+	python3 -m py_compile scripts/repo_context.py
+	python3 -m unittest discover -s scripts -p 'test_repo_context.py' -v
+
+repo-context:
+	python3 $(SCRIPT_DIR)scripts/repo_context.py --cwd $(CURDIR)
 
 new-context:
 	@test -n "$$NAME" && test -n "$$SCOPE" && test -n "$$OWNS" && test -n "$$PUBLISHES" && test -n "$$CONSUMES" || (echo "Usage: make new-context NAME=<kebab-case> SCOPE='<path/glob>' OWNS='<responsibilities>' PUBLISHES='<contracts>' CONSUMES='<external contracts>'" >&2; exit 2)
