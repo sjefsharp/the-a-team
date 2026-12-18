@@ -9,75 +9,18 @@ product-domain model notes or product terms have been introduced.
 
 from __future__ import annotations
 
-import sys
-import tempfile
 import unittest
-from pathlib import Path
 from typing import cast
 
+import domain_test_common as common  # noqa: E402
+import domain_docs  # noqa: E402
 import yaml
 
-SCRIPTS = Path(__file__).resolve().parent
-sys.path.insert(0, str(SCRIPTS))
-import domain_docs  # noqa: E402
-
-
-VALID_GLOSSARY = {
-    "version": 1,
-    "contexts": [
-        {
-            "id": "factory-operations",
-            "name": "Factory Operations",
-            "status": "canonical",
-            "owner": "factory-owner",
-            "description": "The current team workspace context.",
-        }
-    ],
-    "terms": [
-        {
-            "id": "bounded-context",
-            "term": "Bounded Context",
-            "definition": "A model boundary with its own language and ownership.",
-            "context": "factory-operations",
-            "status": "canonical",
-            "owner": "architect",
-            "related": ["ddd-lite"],
-            "artifacts": ["docs/domain/context-map.md"],
-        },
-        {
-            "id": "ddd-lite",
-            "term": "DDD-Lite",
-            "definition": "Lightweight strategic DDD for real workflows only.",
-            "context": "factory-operations",
-            "status": "canonical",
-            "owner": "architect",
-            "related": ["bounded-context"],
-            "artifacts": ["docs/domain/context-map.md"],
-        },
-    ],
-}
+VALID_GLOSSARY = common.VALID_GLOSSARY
 TERMS = cast(list[dict], VALID_GLOSSARY["terms"])
 
 
-class OntologyScopeTests(unittest.TestCase):
-    def setUp(self) -> None:
-        self.temp = tempfile.TemporaryDirectory()
-        self.repo = Path(self.temp.name)
-        self.domain = self.repo / "docs" / "domain"
-        self.domain.mkdir(parents=True)
-
-    def tearDown(self) -> None:
-        self.temp.cleanup()
-
-    def write_glossary(self, data: dict) -> None:
-        (self.domain / "glossary.yaml").write_text(
-            yaml.safe_dump(data, sort_keys=False), encoding="utf-8"
-        )
-
-    def write_generated(self, data: dict) -> None:
-        (self.domain / "ubiquitous-language.md").write_text(
-            domain_docs.generate_markdown(data), encoding="utf-8"
-        )
+class OntologyScopeTests(common.DomainTestBase):
 
     def test_valid_ontology_relationships_resolve(self) -> None:
         self.write_glossary(VALID_GLOSSARY)
