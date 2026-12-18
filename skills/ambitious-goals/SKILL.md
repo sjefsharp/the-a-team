@@ -1,6 +1,6 @@
 ---
 name: ambitious-goals
-description: Use when a work goal should be pursued at an ambitious scale. Produces a six-line ambition contract before planning.
+description: Use when a work goal should be pursued at an ambitious scale. Produces a six-line ambition contract before planning and can append an Ambitious Brief after research/framing when the hook is in brief mode.
 ---
 
 # Ambitious goals
@@ -25,6 +25,12 @@ Non-goals/stop: [what not to do; when to stop]
 ```
 
 If the ambitious option is unsafe, unfalsifiable, or too expensive to measure, say so and choose the best bounded option. Ambition includes knowing when not to be delusional.
+
+## A-mode brief
+
+Use this after research and framing are complete. The hook must be in `--brief` mode and the user message must contain `[[research-complete]]` or `[[brief]]`. The hook then appends an `AMBITIOUS BRIEF` block: 10x outcome, baseline/metric, structural move, smallest reversible experiment, outside check, and rollback/non-goals.
+
+The brief is a reminder, not a replacement for the six-line contract. Preserve every original constraint. If the marker is absent, the hook emits nothing in brief mode; do not infer that research is complete.
 
 ## Ambition ladder
 
@@ -66,10 +72,11 @@ Prefer depth and range when they create a structural change. Prefer altitude whe
 | Formal proof for an underspecified problem | Proof of the wrong property. |
 | Self-graded "this is ambitious" | The model judges its own search. |
 | A 100x goal that becomes a 5% patch | The search did not change the target. |
+| Brief fires without a research-complete marker | The hook would inject before the intended step; keep the marker explicit. |
 
 ## Pilot cases
 
-Use these as prompt seeds, not as proof of quality. The mechanism pilot checks hook injection; the quality pilot needs real tasks and measured outcomes.
+Use these as prompt seeds, not as proof of quality. The mechanism pilot checks reminder/shadow behavior and brief-mode wiring; the quality pilot needs real tasks and measured outcomes.
 
 | Case | Seed | What to look for |
 | --- | --- | --- |

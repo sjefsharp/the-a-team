@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for the ambient ambition hook: injection, dedupe, shadow, fail-open."""
+"""Tests for the ambition hook: ambient reminder, brief mode, dedupe, shadow, fail-open."""
 
 from __future__ import annotations
 
@@ -61,6 +61,14 @@ class AmbitionHookTests(unittest.TestCase):
 
     def _run_json(self, data: dict) -> str:
         return self._run_stdin(json.dumps(data))
+
+    def _run_json_args(self, data: dict, args: list[str]) -> str:
+        old_argv = sys.argv
+        sys.argv = ["ambition_hook.py", *args]
+        try:
+            return self._run_json(data)
+        finally:
+            sys.argv = old_argv
 
     def test_injects_contract_on_user_turn(self) -> None:
         output = self._run_json(
@@ -125,6 +133,58 @@ class AmbitionHookTests(unittest.TestCase):
 
     def test_malformed_json_fails_open(self) -> None:
         self.assertEqual(self._run_stdin("{not json"), "")
+
+    def test_brief_emits_on_research_complete_marker(self) -> None:
+        output = self._run_json_args(
+            {
+                "extra": {
+                    "turn_id": "brief-1",
+                    "user_message": "Research complete. [[research-complete]] Plan the migration.",
+                }
+            },
+            ["--brief"],
+        )
+        self.assertIn("AMBITIOUS BRIEF", output)
+        self.assertIn("Preserve all original constraints", output)
+
+    def test_brief_requires_marker(self) -> None:
+        output = self._run_json_args(
+            {
+                "extra": {
+                    "turn_id": "brief-2",
+                    "user_message": "Plan the migration.",
+                }
+            },
+            ["--brief"],
+        )
+        self.assertEqual(output, "")
+
+    def test_brief_deduplicates_per_turn(self) -> None:
+        data = {
+            "extra": {
+                "turn_id": "brief-3",
+                "user_message": "Research complete. [[brief]] Plan the migration.",
+            }
+        }
+        self.assertTrue(self._run_json_args(data, ["--brief"]))
+        self.assertEqual(self._run_json_args(data, ["--brief"]), "")
+
+    def test_shadow_wins_over_brief(self) -> None:
+        os.environ["AMBITIOUS_HOOK_SHADOW"] = "1"
+        try:
+            output = self._run_json_args(
+                {
+                    "extra": {
+                        "turn_id": "brief-4",
+                        "user_message": "Research complete. [[brief]] Plan the migration.",
+                    }
+                },
+                ["--brief"],
+            )
+        finally:
+            os.environ.pop("AMBITIOUS_HOOK_SHADOW", None)
+        self.assertEqual(output, "")
+        self.assertTrue(self.shadow_log.exists())
 
 
 if __name__ == "__main__":

@@ -13,19 +13,22 @@ Run: `python3 scripts/ambition_pilot.py` from the branch worktree.
 
 | Check | Result |
 | --- | --- |
-| Ten prompt seeds, active mode | 10/10 emitted `AMBIENT AMBITION` |
+| Ten prompt seeds, active reminder mode | 10/10 emitted `AMBIENT AMBITION` |
 | Ten prompt seeds, shadow mode | 10/10 logged and verified; 0 stdout lines |
+| Brief marker | `[[research-complete]]` and `[[brief]]` emit `AMBITIOUS BRIEF` |
+| Brief without marker | No output in `--brief` mode |
 | Same-turn dedupe | 1/1 in unit tests |
+| Shadow wins over brief | 1/1 in unit tests |
 | Empty message | 1/1 no output |
 | Malformed JSON fail-open | 1/1 no output |
 
-Unit suite: `python3 -m unittest discover -s scripts -p 'test_ambition_hook.py' -v` — 6 tests pass.
+Unit suite: `python3 -m unittest discover -s scripts -p 'test_ambition_hook.py' -v` — 10 tests pass.
 
 The ten seeds cover speed, deletion, property tests, implicit invariants, CI pipeline replacement, onboarding, support volume, release automation, cloud cost, and product design.
 
 ## What this proves
 
-The hook finds a user turn, emits the contract once per turn, deduplicates by turn ID, records shadow decisions, and fails open on malformed input. It is a mechanism check, not evidence that ambitious prompts improve outcomes.
+The hook finds a user turn, emits the contract or brief once per turn, deduplicates by turn ID, records shadow decisions, and fails open on malformed input. It is a mechanism check, not evidence that ambitious prompts improve outcomes.
 
 The installed allowlist entry uses `ambition_hook.py --shadow`, so live Hermes calls run the shadow path. `hermes hooks doctor` reports the hook healthy and `hermes hooks test pre_llm_call` includes it with empty model context. A direct shadow payload writes a log line.
 
@@ -58,7 +61,7 @@ Success: more structural options and better or equal outcomes, without a materia
 
 ## Activation
 
-Keep the hook in shadow until the quality pilot has results. If it passes, switch the allowlist entry from `--shadow` to active injection, update this document, and run the mechanism suite again. If it fails, remove the hook and keep the skill/policy as guidance.
+Keep the hook in shadow until the quality pilot has results. If it passes, switch the allowlist entry from `--shadow` to active reminder injection or to `--brief` with an explicit research-complete marker, update this document, and run the mechanism suite again. If it fails, remove the hook and keep the skill/policy as guidance.
 
 ## Files
 
