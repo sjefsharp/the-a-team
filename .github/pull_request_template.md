@@ -1,6 +1,7 @@
 ## Agent context
 
 - [ ] New/changed context used `make new-context`; `make check-agents` passes.
+- [ ] `make check-pr-comments PR=NUMBER` passes; all review threads resolved; Codex comments addressed or explicitly declined.
 - [ ] No separate hand edits to the card, index, root table, context map, or manifest.
 
 ## Security gate

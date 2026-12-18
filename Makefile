@@ -1,6 +1,8 @@
-.PHONY: check-agents test-agents-md new-context install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication domain-docs domain-check test-domain-docs check-domain capability-check test-capability check-capability software-policy test-software-policy git-check git-check-pr git-start test-git-workflow secure-audit security-audit test-security-alerts check-security-alerts
+.PHONY: check-agents test-agents-md new-context check-pr-comments test-pr-comments install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication domain-docs domain-check test-domain-docs check-domain capability-check test-capability check-capability software-policy test-software-policy git-check git-check-pr git-start test-git-workflow secure-audit security-audit test-security-alerts check-security-alerts
 
 OWNER ?= factory-owner
+REPO ?= sjefsharp/the-a-team
+export NAME SCOPE OWNS PUBLISHES CONSUMES OWNER
 
 check-agents: test-agents-md
 	python3 scripts/check_agents_md.py --repo .
@@ -10,8 +12,16 @@ test-agents-md:
 	python3 -m unittest discover -s scripts -p 'test_agents_md.py' -v
 
 new-context:
-	@test -n "$(NAME)" && test -n "$(SCOPE)" && test -n "$(OWNS)" && test -n "$(PUBLISHES)" && test -n "$(CONSUMES)" || (echo "Usage: make new-context NAME=<kebab-case> SCOPE='<path/glob>' OWNS='<responsibilities>' PUBLISHES='<contracts>' CONSUMES='<external contracts>'" >&2; exit 2)
-	python3 scripts/new_agent_context.py --name "$(NAME)" --scope "$(SCOPE)" --owner "$(OWNER)" --owns "$(OWNS)" --publishes "$(PUBLISHES)" --consumes "$(CONSUMES)"
+	@test -n "$$NAME" && test -n "$$SCOPE" && test -n "$$OWNS" && test -n "$$PUBLISHES" && test -n "$$CONSUMES" || (echo "Usage: make new-context NAME=<kebab-case> SCOPE='<path/glob>' OWNS='<responsibilities>' PUBLISHES='<contracts>' CONSUMES='<external contracts>'" >&2; exit 2)
+	python3 scripts/new_agent_context.py --name "$$NAME" --scope "$$SCOPE" --owner "$$OWNER" --owns "$$OWNS" --publishes "$$PUBLISHES" --consumes "$$CONSUMES"
+
+check-pr-comments:
+	@test -n "$(PR)" || (echo "Usage: make check-pr-comments PR=<number>" >&2; exit 2)
+	python3 scripts/check_pr_comments.py --repo "$(REPO)" --pr "$(PR)"
+
+test-pr-comments:
+	python3 -m py_compile scripts/check_pr_comments.py
+	python3 -m unittest discover -s scripts -p 'test_check_pr_comments.py' -v
 
 install-agents-hooks:
 	git config core.hooksPath .githooks

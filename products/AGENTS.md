@@ -38,8 +38,15 @@ Root and factory core rules apply. This file applies to `products/**`. Add a per
 - **Enforcement:** deterministic for register checks + human review for semantics.
 
 ### PROD-CTX-001 — Product bounded-context changes
-- **Trigger:** When adding, renaming, or removing a product bounded context or agent card.
-- **Action:** The agent MUST use `make new-context NAME=KEBAB-CASE SCOPE='PATH/GLOB' OWNS='RESPONSIBILITIES' PUBLISHES='CONTRACTS' CONSUMES='EXTERNAL CONTRACTS'` and MUST NOT hand-edit the card, index, root table, context map, or manifest separately. MUST run `make check-agents` and open a PR.
+- **Trigger:** When adding a product bounded context or agent card.
+- **Action:** The agent MUST use `make new-context NAME=KEBAB-CASE SCOPE='PATH/GLOB' OWNS='RESPONSIBILITIES' PUBLISHES='CONTRACTS' CONSUMES='EXTERNAL CONTRACTS'` and MUST NOT hand-edit the card, index, root table, context map, or manifest separately. MUST run `make check-agents` and open a PR. Removal or rename requires a separate migration/review; `make new-context` is creation-only.
 - **Expected outcome:** Product context scaffolds and all indexes reconcile; the checker and CI pass.
 - **Verification:** `make new-context`, `make check-agents`, PR checks.
 - **Enforcement:** deterministic CI + architect/factory-owner review for context-map semantics.
+
+### PROD-CM-001 — PR comment closure
+- **Trigger:** Before merge, or when Codex or a reviewer posts PR comments.
+- **Action:** The agent MUST run `make check-pr-comments PR=NUMBER`; MUST resolve or reply to every review thread; MUST NOT merge with unresolved Codex comments; a decline needs a rationale; MUST re-run after the latest push. Removal or rename of a context requires a separate migration/review; `make new-context` is creation-only.
+- **Expected outcome:** Product PRs do not merge with unresolved review threads; Codex findings are addressed or explicitly declined.
+- **Verification:** `make check-pr-comments PR=NUMBER`, native conversation resolution, PR checks.
+- **Enforcement:** native ruleset/branch protection + pre-merge script + review.

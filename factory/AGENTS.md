@@ -52,8 +52,15 @@ Root `AGENTS.md` rules apply. This file applies to `factory/**`.
 - **Enforcement:** deterministic CI + human review for T2/high-risk creation.
 
 ### FACTORY-CTX-001 — Bounded-context changes
-- **Trigger:** When adding, renaming, or removing a bounded context or agent card.
-- **Action:** The agent MUST use `make new-context NAME=KEBAB-CASE SCOPE='PATH/GLOB' OWNS='RESPONSIBILITIES' PUBLISHES='CONTRACTS' CONSUMES='EXTERNAL CONTRACTS'` (or the equivalent script) and MUST NOT hand-edit the card, index, root table, context map, or manifest separately. MUST run `make check-agents` and open a PR.
+- **Trigger:** When adding a bounded context or agent card.
+- **Action:** The agent MUST use `make new-context NAME=KEBAB-CASE SCOPE='PATH/GLOB' OWNS='RESPONSIBILITIES' PUBLISHES='CONTRACTS' CONSUMES='EXTERNAL CONTRACTS'` (or the equivalent script) and MUST NOT hand-edit the card, index, root table, context map, or manifest separately. MUST run `make check-agents` and open a PR. Removal or rename requires a separate migration/review; `make new-context` is creation-only.
 - **Expected outcome:** The context scaffold and all indexes reconcile; the checker and CI pass.
 - **Verification:** `make new-context`, `make check-agents`, PR checks.
 - **Enforcement:** deterministic CI + architect/factory-owner review for context-map semantics.
+
+### FACTORY-CM-001 — PR comment closure
+- **Trigger:** Before merge, or when Codex or a reviewer posts PR comments.
+- **Action:** The agent MUST run `make check-pr-comments PR=NUMBER`; MUST resolve or reply to every review thread; MUST NOT merge with unresolved Codex comments; a decline needs a rationale; MUST re-run after the latest push. Removal or rename of a context requires a separate migration/review; `make new-context` is creation-only.
+- **Expected outcome:** No PR merges with unresolved review threads; Codex findings are addressed or explicitly declined.
+- **Verification:** `make check-pr-comments PR=NUMBER`, native conversation resolution, PR checks.
+- **Enforcement:** native ruleset/branch protection + pre-merge script + review.

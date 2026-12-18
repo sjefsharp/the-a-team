@@ -90,10 +90,11 @@ Read this and the nearest child AGENTS.md. RFC 2119 keywords apply only to norma
 - **Expected outcome:** AGENTS.md changes are reviewed, mapped, and validated.
 - **Verification:** CI/pre-commit check; PR review.
 - **Enforcement:** deterministic CI + human review for root baseline.
-
 ### ROOT-SW-001 — Free, free-to-use, or open source software
 - **Trigger:** When adding or changing a dependency, tool, service, model provider, skill, MCP server, plugin, or agent provider.
 - **Action:** The agent MUST use open source, free, or free-to-use software by default. Paid-only tools, paid subscriptions, and prepaid credits require a per-named-agent exception recorded in `docs/factory/software-inventory.yaml` and `docs/factory/agent-provider-exceptions.yaml`, with approval, cost cap, and review date. Unknown license, cost, or status fails. ChatGPT MAY be set for a named agent only through this exception; it MUST NOT be a global or default provider. The pending setup is tracked in `docs/factory/todo-chatgpt-providers.md`.
 - **Expected outcome:** `make check-software-policy` passes, the inventory/ledger reflects the change, and no unrecorded paid provider is used.
 - **Verification:** `make check-software-policy`, `make test-software-policy`, and the CI `software-policy` check.
 - **Enforcement:** required CI check; human review for new paid exceptions.
+## Code Review Rules
+- Before merge, run `make check-pr-comments PR=NUMBER`; resolve only after a reply, fix link, or documented decline, including every Codex thread; re-run after the latest push.
