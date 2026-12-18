@@ -20,3 +20,4 @@ All notable changes to this factory workspace are recorded here. Format follows 
 - Security baseline notes for branch protection, private vulnerability reporting, and Code Scanning that could not be enabled on this private repository.
 - Fixed the four open CodeQL `actions/missing-workflow-permissions` alerts by adding least-privilege `permissions: contents: read` to the capability, communication, doc-drift, and domain workflows.
 - Added a start/session and PR/merge code scanning gate: `security-audit`, `check-security-alerts`, `security-gate-check.yml`, a PR template checklist, and baseline notes. The gate waits for CodeQL/Analyze analysis before judging a clean result and fails on open alerts.
+- Added `ROOT-SEC-002` to `AGENTS.md` for the code scanning start/end/PR gate.
