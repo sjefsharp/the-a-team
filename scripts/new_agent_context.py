@@ -47,7 +47,9 @@ def insert_manifest_entry(repo: Path, entry: Mapping[str, object]) -> None:
         raise SystemExit("docs-manifest.json has an unexpected ending; refusing to edit")
     block = "\n".join("    " + line for line in json.dumps(entry, indent=2).splitlines())
     replacement = ",\n" + block + "\n  ]\n}"
-    path.write_text(text[:-len(needle)] + replacement, encoding="utf-8")
+    candidate = text[:-len(needle)] + replacement
+    json.loads(candidate)  # validate before writing; never leave a partial manifest
+    path.write_text(candidate, encoding="utf-8")
     json.loads(path.read_text(encoding="utf-8"))
 
 
@@ -59,6 +61,7 @@ def update_indexes(
     owns: str,
     publishes: str,
     consumes: str,
+    owner: str,
 ) -> None:
     index = repo / "docs/agents/README.md"
     index_text = index.read_text(encoding="utf-8")
@@ -97,7 +100,7 @@ def update_indexes(
 
     entry = {
         "path": f"docs/agents/contexts/{name}.md",
-        "owner": "factory-owner",
+        "owner": owner,
         "mode": "review",
         "freshness": "on change",
         "triggers": [
@@ -154,6 +157,7 @@ def main() -> int:
         args.owns,
         args.publishes,
         args.consumes,
+        args.owner,
     )
     result = subprocess.run(
         [sys.executable, "scripts/check_agents_md.py", "--repo", "."],

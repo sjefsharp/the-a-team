@@ -15,7 +15,8 @@ This index is the entry point for bounded-context cards. It is not a second rule
 - Keep cards to **150 lines**; put procedures in skills/runbooks and details in the canonical docs.
 - Link to `docs/domain/context-map.md` and `docs/domain/glossary.yaml` instead of repeating terms or boundaries.
 - State scope, owned boundaries, read-first sources, a few invariants/silent failures, and cross-boundary behavior.
-- Use `make new-context` when adding/removing a context. Do not hand-edit the card, `docs/agents/README.md`, root `AGENTS.md` table, `docs/domain/context-map.md`, or `docs/factory/docs-manifest.json` separately.
+- Use `make new-context` when adding a context. Do not hand-edit the card, `docs/agents/README.md`, root `AGENTS.md` table, `docs/domain/context-map.md`, or `docs/factory/docs-manifest.json` separately.
+- Before merge, run `make check-pr-comments PR=NUMBER`; resolve or reply to every review thread, including Codex findings. Do not merge with unresolved threads; a decline needs a rationale.
 - No orphan cards: every card must appear in this index and the root context table.
 
 ## Maintenance
