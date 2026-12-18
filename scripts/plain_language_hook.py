@@ -209,7 +209,6 @@ def _write_report(source: str, payload: dict[str, Any], repo: Path) -> None:
         lines.append(f"| {finding.get('severity', 'warning')} | {finding.get('rule', '')} | {line} | {message} |")
     LATEST_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Events stay metadata-only.
     _event(
         "lint",
         source=source,
@@ -266,7 +265,6 @@ def _mode_contract(payload: dict[str, Any], repo: Path) -> None:
                     _event("lint_error", turn_id=turn_id, error=error[:200])
             _write_state(state)
     except Exception:
-        # Fail open for the instruction; logging is best effort.
         return
 
     sys.stdout.write(_contract_context(correction))
@@ -356,7 +354,6 @@ def main() -> None:
         else:
             _mode_contract(payload, repo)
     except Exception:
-        # Fail open; do not block the model call.
         return
 
 

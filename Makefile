@@ -98,7 +98,7 @@ test-comment-policy:
 	python3 -m unittest discover -s scripts -p 'test_comment_hook.py' -v
 
 lint-files:
-	python3 scripts/lint_changed.py --base origin/main --warn
+	python3 scripts/lint_changed.py --base origin/main
 
 check-comment-policy:
 	python3 scripts/lint_changed.py --base origin/main

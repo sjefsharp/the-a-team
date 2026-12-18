@@ -48,7 +48,7 @@ def insert_manifest_entry(repo: Path, entry: Mapping[str, object]) -> None:
     block = "\n".join("    " + line for line in json.dumps(entry, indent=2).splitlines())
     replacement = ",\n" + block + "\n  ]\n}"
     candidate = text[:-len(needle)] + replacement
-    json.loads(candidate)  # validate before writing; never leave a partial manifest
+    json.loads(candidate)
     path.write_text(candidate, encoding="utf-8")
     json.loads(path.read_text(encoding="utf-8"))
 

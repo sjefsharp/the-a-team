@@ -70,12 +70,9 @@ def changed_files(repo: Path, scope: str, base: str | None, include_untracked: b
             raise RuntimeError(f"no merge base between HEAD and {base}")
         output = run_git(repo, ["diff", "--name-only", f"{merge_base[0]}...HEAD"])
     else:
-        # Worktree: tracked changes against HEAD (staged and unstaged), plus
-        # untracked files. This is the common "what changed on disk" case.
         try:
             output = run_git(repo, ["diff", "--name-only", "HEAD"])
         except RuntimeError:
-            # Unborn branch: use staged changes as the tracked set.
             output = run_git(repo, ["diff", "--cached", "--name-only"])
         if include_untracked:
             output += "\n" + run_git(repo, ["ls-files", "--others", "--exclude-standard"])
@@ -193,7 +190,6 @@ def build_report(repo: Path, manifest_path: Path, scope: str, base: str | None, 
                 }
             )
 
-    # Deduplicate by document and merge all matching reasons.
     unique: dict[str, dict[str, Any]] = {}
     for item in candidates:
         if item["path"] not in unique:

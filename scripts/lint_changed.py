@@ -63,14 +63,6 @@ def _changed_paths(base: str, staged: bool) -> list[str]:
     return _split_z(output)
 
 
-def _statuses(base: str, staged: bool) -> dict[str, str]:
-    if staged:
-        output = _git(["diff", "--cached", "--name-status", "-z"])
-    else:
-        output = _git(["diff", "--name-status", f"{base}...HEAD", "-z"])
-    return _parse_name_status(output)
-
-
 def _staged_statuses() -> dict[str, str]:
     return _parse_name_status(_git(["diff", "--cached", "--name-status", "-z"]))
 
@@ -121,23 +113,15 @@ def _run(command: list[str]) -> int:
     return result.returncode
 
 
-def _evaluate(
-    paths: list[str],
-    statuses: dict[str, str],
-    explicit: bool,
-    warn: bool,
-) -> int:
+def _evaluate(paths: list[str], warn: bool) -> int:
     if not paths:
         return 0
     if warn:
         strict_paths: list[str] = []
         warn_paths = paths
-    elif explicit:
+    else:
         strict_paths = paths
         warn_paths = []
-    else:
-        strict_paths = [path for path in paths if statuses.get(path, "").startswith("A")]
-        warn_paths = [path for path in paths if path not in set(strict_paths)]
 
     status = 0
     if strict_paths:
@@ -174,27 +158,22 @@ def main() -> int:
 
     if args.paths:
         paths = args.paths
-        statuses = {path: "A" for path in paths}
         python_paths = [path for path in paths if _applicable(path)]
-        return _evaluate(python_paths, statuses, True, args.warn)
+        return _evaluate(python_paths, args.warn)
 
     if args.staged:
         with tempfile.TemporaryDirectory() as tmp:
             staged = _staged_statuses()
             python_paths = [path for path in staged if _applicable(path)]
             staged_map = _staged_contents(python_paths, Path(tmp))
-            mapped = {staged_map[path]: status for path, status in staged.items() if path in staged_map}
             return _evaluate(
                 [staged_map[path] for path in python_paths],
-                mapped,
-                False,
                 args.warn,
             )
 
     paths = _changed_paths(args.base, args.staged)
-    statuses = _statuses(args.base, args.staged)
     python_paths = [path for path in paths if _applicable(path)]
-    return _evaluate(python_paths, statuses, False, args.warn)
+    return _evaluate(python_paths, args.warn)
 
 
 if __name__ == "__main__":

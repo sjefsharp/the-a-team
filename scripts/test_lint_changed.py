@@ -79,6 +79,21 @@ class LintChangedTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("low-value comment", result.stdout)
 
+    def test_default_is_strict_for_modified_file(self) -> None:
+        repo = self.init_repo()
+        clean = repo / "clean.py"
+        clean.write_text("x = 1  # obvious\n", encoding="utf-8")
+        subprocess.run(["git", "add", "clean.py"], cwd=repo, check=True)
+        subprocess.run(
+            ["git", "commit", "-m", "add comment"],
+            cwd=repo,
+            check=True,
+            capture_output=True,
+        )
+        result = self.run_lint_cwd(repo, "--base", "HEAD~1")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("low-value comment", result.stdout)
+
     def test_warn_passes(self) -> None:
         self.write("x = 1  # obvious\n")
         result = self.run_lint("--warn")

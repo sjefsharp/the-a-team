@@ -1,38 +1,32 @@
 # Code-comments pilot
 
 Date: 2026-12-18  
-Scope: Python-only `CODE-COMMENT-001` pilot. New Python files are strict; modified legacy files warn.  
-Status: this branch implements the pilot; the workspace has the hook installed and allowlisted, and main deployment follows merge.
+Scope: Python-only `CODE-COMMENT-001`. All changed/new Python files are strict; `--warn` is an explicit diagnostic.
+Status: this PR removes the 14 legacy comments, switches the default to strict, and adds the required `code-comments` CI check.
 
 ## Baseline
 
-`python3 scripts/comment_policy.py $(git ls-files '*.py')` reports 14 low-value comments in 5 files:
+The first pilot run reported 14 low-value comments in 5 files. This PR removes all of them; the repo-wide scan now exits 0.
 
-- `hooks/research_gate_hook.py` — 1
-- `scripts/doc_drift.py` — 3
-- `scripts/new_agent_context.py` — 1
-- `scripts/plain_language_hook.py` — 3
-- `scripts/text_lint.py` — 6
+## What is in the rollout
 
-These are legacy warnings, not a reason to block the pilot. The new pilot files pass strict mode.
-
-## What is in the pilot
-
-- `scripts/comment_policy.py`: default-deny Python comment policy. Allows tool directives, actionable task markers with owner/ticket/link, license/SPDX text, security notes, shebang/encoding, and fail-open parser errors.
-- `scripts/lint_changed.py`: changed-file runner. New files are strict; modified files warn. Skips vendored/generated paths. Runs ruff only when installed.
+- `scripts/comment_policy.py`: default-deny Python comment policy with tool directives, task markers with owners/tickets/links, complete license headers, security notes, encoding cookies, and referenced workarounds.
+- `scripts/lint_changed.py`: changed/staged runner. New and modified Python are strict by default. It skips vendored/generated paths and runs Ruff only when installed.
 - `hooks/comment_policy_hook.py`: post-edit findings for the agent; fail open.
 - `skills/code-comments/SKILL.md`: workflow and allowlist.
 - `docs/factory/code-comments.md`: `CODE-COMMENT-001`.
-- `.githooks/pre-commit`: staged warn-mode check.
-- `make lint-files`: repo-wide warn report.
-- `make check-comment-policy`: strict new-file/changed-file gate.
+- `.githooks/pre-commit`: staged strict check.
+- `make lint-files`: strict changed-file report.
+- `make check-comment-policy`: strict changed-file gate.
+- `.github/workflows/code-comments-check.yml`: required `code-comments` job for PRs and `main`.
 
 ## Verification
 
-- `make test-comment-policy`: 21 tests pass across the policy, changed-file runner, and hook.
-- `make lint-files`: passes; the pilot files introduce no new low-value comments.
-- `make check-comment-policy`: passes for this branch.
+- `make test-comment-policy`: 22 tests pass across the policy, changed-file runner, and hook.
+- `make lint-files` and `make check-comment-policy`: pass after the cleanup.
+- Repo-wide `python3 scripts/comment_policy.py $(git ls-files '*.py')`: exit 0.
 - Hook smoke test: a low-value comment produces `COMMENT POLICY FINDINGS`; a clean/no-op file produces no output.
+- GitHub Actions: the `code-comments` job runs the unit tests, strict changed-file gate, and repo-wide scan.
 
 ## Limitations
 
@@ -44,4 +38,4 @@ These are legacy warnings, not a reason to block the pilot. The new pilot files 
 
 ## Next step
 
-Review the 14 legacy comments and clean the highest-noise ones in a follow-up PR. After that, flip modified legacy files to strict, add per-language policies, and wire a required CI check.
+Merge this PR, set `code-comments` as a required status check on `main` with admin bypass retained, then add per-language policies only where a parser and test coverage exist.

@@ -33,10 +33,10 @@ Everything else is a violation, including comments that restate the code, commen
 1. Read the surrounding code and name the intent.
 2. Prefer a rename, extraction, type hint, or docstring over a comment.
 3. If a comment is still required, make it factual and load-bearing.
-4. Run `make lint-files` for a warn-mode report, or `python3 scripts/comment_policy.py <path>` for one file.
-5. In strict mode, `make check-comment-policy` or `python3 scripts/lint_changed.py --base origin/main`.
+4. Run `make lint-files` for a strict changed-file report, or `python3 scripts/comment_policy.py <path>` for one file.
+5. Run `make check-comment-policy` or `python3 scripts/lint_changed.py --base origin/main` for the strict gate.
 6. Do not add comments to satisfy a linter; remove the comment or fix the code.
 
 ## Pilot status
 
-The pilot warns on modified legacy files and blocks new Python comments. The hook reports findings after a file edit; CI/pre-commit remain the authoritative gate.
+The pilot is strict for changed/new Python; `--warn` is only an explicit diagnostic. The hook reports findings after a file edit; CI/pre-commit remain the authoritative gate.
