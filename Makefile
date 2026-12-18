@@ -1,4 +1,4 @@
-.PHONY: check-agents test-agents-md new-context budget check-root-proposal test-agents-budget test-repo-context repo-context check-pr-comments test-pr-comments install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication test-research-gate test-ambitious-goals test-comment-policy lint-files check-comment-policy domain-docs domain-check test-domain-docs check-domain capability-check test-capability check-capability software-policy test-software-policy git-check git-check-pr git-start test-git-workflow clean-worktrees check-clean secure-audit security-audit test-security-alerts check-security-alerts
+.PHONY: check-agents test-agents-md new-context budget check-root-proposal test-agents-budget test-repo-context repo-context check-profile-hooks check-pr-comments test-pr-comments install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication test-research-gate test-ambitious-goals test-comment-policy lint-files check-comment-policy domain-docs domain-check test-domain-docs check-domain capability-check test-capability check-capability software-policy test-software-policy git-check git-check-pr git-start test-git-workflow clean-worktrees check-clean secure-audit security-audit test-security-alerts check-security-alerts
 
 OWNER ?= factory-owner
 REPO ?= sjefsharp/the-a-team
@@ -15,6 +15,22 @@ test-agents-md:
 test-repo-context:
 	python3 -m py_compile scripts/repo_context.py
 	python3 -m unittest discover -s scripts -p 'test_repo_context.py' -v
+
+check-profile-hooks: test-profile-hooks
+	python3 -m py_compile scripts/profile_hooks.py
+
+test-profile-hooks:
+	python3 -m py_compile scripts/profile_hooks.py
+	python3 -m unittest discover -s scripts -p 'test_profile_hooks.py' -v
+
+profile-hooks-dry-run:
+	python3 scripts/profile_hooks.py
+
+profile-hooks-apply:
+	python3 scripts/profile_hooks.py --apply
+
+profile-hooks-rollback:
+	python3 scripts/profile_hooks.py --rollback
 
 repo-context:
 	python3 $(SCRIPT_DIR)scripts/repo_context.py --cwd $(CURDIR)
