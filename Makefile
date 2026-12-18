@@ -1,4 +1,4 @@
-.PHONY: check-agents test-agents-md new-context budget check-root-proposal test-agents-budget test-repo-context repo-context check-profile-hooks check-pr-comments test-pr-comments install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication test-research-gate test-ambitious-goals test-comment-policy lint-files check-comment-policy domain-docs domain-check test-domain-docs check-domain capability-check test-capability check-capability software-policy test-software-policy git-check git-check-pr git-start test-git-workflow clean-worktrees check-clean secure-audit security-audit test-security-alerts check-security-alerts
+.PHONY: check-agents test-agents-md new-context budget check-root-proposal test-agents-budget test-repo-context repo-context check-profile-hooks check-pr-comments test-pr-comments install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication test-research-gate test-ambitious-goals test-comment-policy lint-files check-comment-policy domain-docs domain-check test-domain-docs test-ontology check-domain capability-check test-capability check-capability software-policy test-software-policy git-check git-check-pr git-start test-git-workflow clean-worktrees check-clean secure-audit security-audit test-security-alerts check-security-alerts
 
 OWNER ?= factory-owner
 REPO ?= sjefsharp/the-a-team
@@ -147,7 +147,11 @@ domain-check:
 test-domain-docs:
 	python3 -m unittest discover -s scripts -p 'test_domain_docs.py' -v
 
-check-domain: domain-check test-domain-docs
+test-ontology:
+	python3 -m py_compile scripts/test_ontology.py
+	python3 -m unittest discover -s scripts -p 'test_ontology.py' -v
+
+check-domain: domain-check test-domain-docs test-ontology
 
 capability-check:
 	python3 scripts/capability_map.py validate --repo .

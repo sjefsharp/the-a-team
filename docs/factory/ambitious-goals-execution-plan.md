@@ -63,9 +63,14 @@ No profile creation, credential, production, external, or spending work is propo
     - Read-only audit made no code changes after implementation.
   - Dependency: none. Gate: implementation, not approval.
 
-- [ ] **02 — Ontology:** Evaluate and establish an appropriate machine-interpretable ontology extending the existing DDD-lite foundation, Ubiquitous Language, bounded contexts, and canonical registers without unnecessary semantic infrastructure.
+- [x] **02 — Ontology:** Evaluate and establish an appropriate machine-interpretable ontology extending the existing DDD-lite foundation, Ubiquitous Language, bounded contexts, and canonical registers without unnecessary semantic infrastructure.
   - Acceptance: ontology scope and gaps defined; existing registers reconciled; no speculative domain modeling; schema/validity tests if adopted.
   - Evidence: register diff, ontology decision record, validation tests, review.
+    - `docs/factory/adr/0004-domain-ontology-scope.md` adopts `docs/domain/glossary.yaml` as the `factory-operations` ontology, `docs/domain/context-map.md` as the bounded-context relationship layer, and keeps `docs/factory/language.yaml` separate; it records no product terms/model notes, no ontology engine, and no speculative domain modeling.
+    - `scripts/test_ontology.py` + `scripts/domain_test_common.py` cover unique IDs/names, resolved relationships, allowed statuses, known contexts, and factory-operations-only scope; `make test-ontology` passes 5/5 and `make check-domain` passes 6/6 domain register tests plus ontology tests.
+    - PR #40 checks are green, including SonarCloud, CodeQL, security-gate, domain-check, and capability-check.
+    - Independent validation subagent `deleg_717b7328` returned pass on implementation commit `837bdd4`; final scope-enforcement commit `75ac296` was re-run locally and CI is green on the final head (SonarCloud, CodeQL, security-gate, domain-check, capability-check).
+    - Codex review thread resolved; human review/merge approval: user, 2026-12-18.
   - Dependency: 01. Gate: low-risk unless it changes canonical semantics; human review required.
 
 - [ ] **03 — Operating Model & Artifact Contracts:** Refine the Software Delivery Operating Model to define mandatory and conditional artifacts, versioned templates, schemas, ownership, authoritative sources, handover contracts, lifecycle transitions, entry and exit criteria, and end-to-end traceability with minimal administrative overhead.

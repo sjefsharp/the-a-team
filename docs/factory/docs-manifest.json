@@ -268,10 +268,12 @@
       "triggers": [
         "docs/domain/**",
         "docs/factory/adr/0002-ddd-and-ubiquitous-language-scope.md",
+        "docs/factory/adr/0004-domain-ontology-scope.md",
         "docs/factory/OPERATING-MODEL.md",
         "docs/factory/CHARTER.md",
         "scripts/domain_docs.py",
         "scripts/test_domain_docs.py",
+        "scripts/test_ontology.py",
         "Makefile",
         ".github/workflows/domain-check.yml"
       ],
@@ -281,10 +283,12 @@
         "docs/domain/context-map.md",
         "docs/domain/ubiquitous-language.md",
         "docs/factory/adr/0002-ddd-and-ubiquitous-language-scope.md",
+        "docs/factory/adr/0004-domain-ontology-scope.md",
         "scripts/domain_docs.py",
-        "scripts/test_domain_docs.py"
+        "scripts/test_domain_docs.py",
+        "scripts/test_ontology.py"
       ],
-      "notes": "DDD-lite scope for the team workspace and future product domains; canonical glossary, discovery brief, provisional context map, and generated language file."
+      "notes": "DDD-lite scope for the team workspace and future product domains; canonical glossary, discovery brief, provisional context map, generated language file, and ontology scope decision."
     },
     {
       "path": "docs/factory/agents-map.md",
