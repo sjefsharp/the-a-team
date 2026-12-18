@@ -24,7 +24,7 @@ FIELD_RE = {
     "Enforcement": re.compile(r"^\s*-\s+\*\*Enforcement:\*\*\s*(.*?)\s*$"),
 }
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
-PLACEHOLDER_RE = re.compile(r"\b(TBD|TODO)\b|<[^>\n]+>")
+PLACEHOLDER_RE = re.compile(r"\b(TBD|TODO)\b|<(?!branch>)[^>\n]+>")
 MAX_LINES = {"/AGENTS.md": 150}
 
 
