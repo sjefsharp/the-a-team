@@ -5,7 +5,7 @@ review: 2026-12-25
 
 # Ambitious goals pilot
 
-Status: mechanism pilot passed; quality pilot pending. The hook is in shadow mode. No global activation.
+Status: mechanism pilot passed; quality pilot complete with caveats. The hook is in shadow mode. No global activation.
 
 ## Mechanism pilot
 
@@ -59,9 +59,19 @@ Metrics:
 
 Success: more structural options and better or equal outcomes, without a material increase in escaped defects, rollback burden, or latency/tokens. Kill: meaningful noise, false ambition, or a cost that exceeds the benefit.
 
-## Activation
+## Quality pilot result
 
-Keep the hook in shadow until the quality pilot has results. If it passes, switch the allowlist entry from `--shadow` to active reminder injection or to `--brief` with an explicit research-complete marker, update this document, and run the mechanism suite again. If it fails, remove the hook and keep the skill/policy as guidance.
+10 tasks ran: Q01, Q03, Q05, Q07, Q09 with the contract; Q02, Q04, Q06, Q08, Q10 standard. All 10 passed focused tests/lint; 0 escaped defects and 0 material rollback burden. Structural-option rate was 10/10. Contract completion was 5/5. Mean duration was 172.5s contract vs 175.5s standard; the contract arm was 2.9s per task faster, not slower.
+
+The pre-declared success rule required more structural options and better or equal outcomes. Structural options were equal, not more, and outside checks were focused tests/lint rather than independent review or a second agent. This is therefore keep-with-guardrails, not a full success. Kill was not triggered.
+
+Limitations: small local tasks, no token counts, no independent review per task, no live CI/API, self-reported satisfaction, fake Ruff/stubbed `gh` for some coverage. Full details: `pilot/summary.md`.
+
+## Next step
+
+Run a second pilot with larger user-facing tasks, independent review per task, token counts, and at least one live CI check. If it shows more structural options and equal or better outcomes without material cost/defect increase, activate `--brief` for research-complete turns. Otherwise keep the contract as guidance and remove the hook.
+
+Keep the hook in shadow until the second pilot has results. If it passes, switch the allowlist entry from `--shadow` to active reminder injection or to `--brief` with an explicit research-complete marker, update this document, and run the mechanism suite again. If it fails, remove the hook and keep the skill/policy as guidance.
 
 ## Files
 

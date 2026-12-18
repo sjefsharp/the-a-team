@@ -1,0 +1,11 @@
+id,treatment,commit,duration_s,contract_completion,structural_options,baseline_metric,outside_check,escaped_defects,rollback_burden,cost_note,satisfaction_note,decision
+Q01,contract,16d89c2,161.63,yes,yes,yes,parent focused tests/lint; CI not run,0,0,"2.7 min","Contract met; tests green; lint clean","keep contract; shadow; second pilot"
+Q02,standard,6e5dbfe,75.64,n/a,yes,yes,parent focused tests/lint; CI not run,0,0,"1.3 min","Default preserved; strict path tested","keep contract; shadow; second pilot"
+Q03,contract,de38acf,123.03,yes,yes,yes,parent focused tests/lint; CI not run,0,0,"2.1 min","Target works; alias clean; lint clean","keep contract; shadow; second pilot"
+Q04,standard,43580ad,211.93,n/a,yes,yes,parent focused tests/lint; full suite/CI not run,0,0,"3.5 min","Dry run works; default plan unchanged","keep contract; shadow; second pilot"
+Q05,contract,95aff57,175.54,yes,yes,yes,parent make check-agents/lint; CI not run,0,0,"2.9 min","JSON stabilized; default text unchanged","keep contract; shadow; second pilot"
+Q06,standard,0369af3,154.75,n/a,yes,yes,parent focused tests/lint; real Ruff not installed,0,0,"2.6 min","Fail-on works; default unchanged","keep contract; shadow; second pilot"
+Q07,contract,d214f24,186.92,yes,yes,yes,parent validator/manifest/tests/lint; CI not run,0,0,"3.1 min","Validator passes 36/36; lint clean","keep contract; shadow; second pilot"
+Q08,standard,64d6025,292.98,n/a,yes,yes,parent gate/tests/lint; CI not run,0,0,"4.9 min","Gate passes; catches injected failures","keep contract; shadow; second pilot"
+Q09,contract,c3c69d2,215.49,yes,yes,yes,parent lint/check-agents/schema/link checks; CI not run,0,0,"3.6 min","Template added; schema and paths pass","keep contract; shadow; second pilot"
+Q10,standard,03a4ec8,142.03,n/a,yes,yes,parent focused tests/lint; live API not run,0,0,"2.4 min","JSON contract stable; default unchanged","keep contract; shadow; second pilot"

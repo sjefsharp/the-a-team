@@ -57,7 +57,7 @@ The hook is installed in shadow mode. It emits no model context and logs to `~/.
 
 ## Pilot
 
-The mechanism pilot is in `ambitious-goals-pilot.md`. It proves hook wiring, not quality. The quality pilot needs 10 real tasks, five with the contract and five standard, with pre-declared metrics and a kill/keep decision.
+The mechanism pilot is in `ambitious-goals-pilot.md`. It proves hook wiring, not quality. The 10-task quality pilot is complete with caveats: 5/5 contract completion, 10/10 structural options, 0 escaped defects, 0 material rollback burden, and contract duration equal or lower. It was not a full success because structural options were equal, not more, and outside checks lacked independent review. Full results: `pilot/summary.md`. Keep the contract, keep shadow, run a second pilot before activation.
 
 ## Sources
 

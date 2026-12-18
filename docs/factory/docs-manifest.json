@@ -559,7 +559,7 @@
         "scripts/ambition_pilot.py",
         "scripts/test_ambition_hook.py"
       ],
-      "notes": "Mechanism pilot results and the ten-real-task quality pilot design; active activation is gated on metrics."
+      "notes": "Mechanism pilot results, 10-task quality pilot results, keep/shadow decision, and second-pilot gate; active activation is not approved."
     },
     {
       "path": "docs/factory/code-comments.md",

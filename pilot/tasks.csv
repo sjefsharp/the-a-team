@@ -1,0 +1,11 @@
+id,treatment,task,deliverable,verification
+Q01,contract,"Add a --json flag to scripts/doc_drift.py that prints the same findings as a stable JSON object.","Script change plus focused test.","python3 -m unittest discover -s scripts -p 'test_doc_drift.py' -v and make lint-files"
+Q02,standard,"Add a --strict flag to scripts/comment_policy.py that turns warnings into failures without changing default behavior.","Script change plus focused test.","python3 -m unittest discover -s scripts -p 'test_comment_policy.py' -v and make lint-files"
+Q03,contract,"Add a make test-pilot target that runs the ambition mechanism pilot and hook unit tests.","Makefile target plus documentation if needed.","make test-pilot and make lint-files"
+Q04,standard,"Add a --dry-run flag to scripts/git_workflow.py that prints the planned git action without executing it.","Script change plus focused test.","python3 -m unittest discover -s scripts -p 'test_git_workflow.py' -v and make lint-files"
+Q05,contract,"Add a --json flag to scripts/agents_budget.py that prints budget data as a stable JSON object.","Script change plus focused test.","python3 -m unittest discover -s scripts -p 'test_agents_budget.py' -v and make lint-files"
+Q06,standard,"Add a --fail-on option to scripts/lint_changed.py that fails only for the selected severity.","Script change plus focused test.","python3 -m unittest discover -s scripts -p 'test_lint_changed.py' -v and make lint-files"
+Q07,contract,"Add scripts/validate_manifest.py to check that every path listed in docs/factory/docs-manifest.json exists.","New script plus focused test.","python3 -m unittest discover -s scripts -p 'test_validate_manifest.py' -v and make lint-files"
+Q08,standard,"Add a make check-ambition-docs target that checks the ambitious-goals pilot status and required links.","Makefile target plus documentation if needed.","make check-ambition-docs and make lint-files"
+Q09,contract,"Add docs/factory/pilot-results.md as a schema-driven template for a 10-task pilot.","New template plus example rows.","make lint-files and a markdown link/path check"
+Q10,standard,"Add a --json flag to scripts/check_pr_comments.py that prints unresolved comment counts as a stable JSON object.","Script change plus focused test.","python3 -m unittest discover -s scripts -p 'test_check_pr_comments.py' -v and make lint-files"
