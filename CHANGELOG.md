@@ -22,3 +22,4 @@ All notable changes to this factory workspace are recorded here. Format follows 
 - Added a start/session and PR/merge code scanning gate: `security-audit`, `check-security-alerts`, `security-gate-check.yml`, a PR template checklist, and baseline notes. The gate waits for CodeQL/Analyze analysis before judging a clean result and fails on open alerts.
 - Added `ROOT-SEC-002` to `AGENTS.md` for the code scanning start/end/PR gate.
 - Added progressive disclosure: a 100-line root index, 80-line child overlays, `docs/agents/README.md`, `docs/agents/contexts/factory-operations.md`, a future-context template, and extended `check_agents_md.py` with line caps, TOC/context reconciliation, and tests.
+- Added `make new-context` / `scripts/new_agent_context.py` so a context scaffold updates the card, index, root table, context map, and docs manifest in one run and fails closed on the 100-line root cap; added `FACTORY-CTX-001` / `PROD-CTX-001` and PR-template checks.
