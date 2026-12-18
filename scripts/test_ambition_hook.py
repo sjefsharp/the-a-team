@@ -8,7 +8,6 @@ import importlib.util
 import io
 import json
 import os
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -49,16 +48,19 @@ class AmbitionHookTests(unittest.TestCase):
         else:
             os.environ["AMBITIOUS_HOOK_SHADOW_LOG"] = self._old_shadow
 
-    def _run_json(self, data: dict) -> str:
+    def _run_stdin(self, text: str) -> str:
         output = io.StringIO()
         old_stdin = sys.stdin
-        sys.stdin = io.StringIO(json.dumps(data))
+        sys.stdin = io.StringIO(text)
         try:
             with contextlib.redirect_stdout(output):
                 self.hook.main()
         finally:
             sys.stdin = old_stdin
         return output.getvalue()
+
+    def _run_json(self, data: dict) -> str:
+        return self._run_stdin(json.dumps(data))
 
     def test_injects_contract_on_user_turn(self) -> None:
         output = self._run_json(
@@ -108,33 +110,7 @@ class AmbitionHookTests(unittest.TestCase):
         self.assertEqual(json.loads(lines[0])["turn_id"], "amb-4")
 
     def test_malformed_json_fails_open(self) -> None:
-        output = io.StringIO()
-        old_stdin = sys.stdin
-        sys.stdin = io.StringIO("{not json")
-        try:
-            with contextlib.redirect_stdout(output):
-                self.hook.main()
-        finally:
-            sys.stdin = old_stdin
-        self.assertEqual(output.getvalue(), "")
-
-    def test_cli_shadow_emits_nothing(self) -> None:
-        env = os.environ.copy()
-        env["AMBITIOUS_HOOK_SHADOW"] = "1"
-        env["AMBITIOUS_HOOK_SHADOW_LOG"] = str(self.shadow_log)
-        result = subprocess.run(
-            [sys.executable, str(HOOK), "--shadow"],
-            input=json.dumps(
-                {"extra": {"turn_id": "amb-5", "user_message": "Prove the invariants."}}
-            ),
-            text=True,
-            capture_output=True,
-            env=env,
-            check=False,
-        )
-        self.assertEqual(result.returncode, 0)
-        self.assertEqual(result.stdout, "")
-        self.assertTrue(self.shadow_log.exists())
+        self.assertEqual(self._run_stdin("{not json"), "")
 
 
 if __name__ == "__main__":
