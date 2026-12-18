@@ -2,7 +2,7 @@
 
 Date: 2026-12-18  
 Scope: Python-only `CODE-COMMENT-001`. All changed/new Python files are strict; `--warn` is an explicit diagnostic.
-Status: this PR removes the 14 legacy comments, switches the default to strict, and adds the required `code-comments` CI check.
+Status: merged via PR #28; `code-comments` is a required status check on `main` with admin bypass retained.
 
 ## Baseline
 
@@ -38,4 +38,4 @@ The first pilot run reported 14 low-value comments in 5 files. This PR removes a
 
 ## Next step
 
-Merge this PR, set `code-comments` as a required status check on `main` with admin bypass retained, then add per-language policies only where a parser and test coverage exist.
+This rollout is complete on `main`. The next step is per-language policies only where a parser and test coverage exist.
