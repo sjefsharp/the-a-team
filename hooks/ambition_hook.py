@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Inject an ambient ambition contract on each user turn.
+"""Inject an ambition reminder or a post-research brief.
 
 Fail open: a hook error must not block the model call. In shadow mode, the hook
-records the payload and emits no context. The skill remains the authority.
+records the payload and emits no context. In brief mode, an explicit
+research-complete marker adds an Ambitious Brief. The skill remains the authority.
 """
 
 from __future__ import annotations
@@ -16,6 +17,11 @@ from typing import Any
 CONTRACT = """AMBIENT AMBITION
 Before answering a work goal: name the 10x outcome and baseline/metric; the structural move; the smallest reversible experiment; the outside check; rollback/non-goals.
 If the ambitious option is unsafe or unfalsifiable, say so and choose the best bounded option."""
+
+BRIEF = """AMBITIOUS BRIEF
+Research/framing complete. Before answering: name the 10x outcome and baseline/metric; choose the structural move; define the smallest reversible experiment; name the outside check; state rollback/non-goals. Preserve all original constraints. If the ambitious option is unsafe or unfalsifiable, say so and choose the best bounded option."""
+
+BRIEF_TRIGGERS = ("[[research-complete]]", "[[brief]]")
 
 
 def _state_path() -> str:
@@ -35,6 +41,10 @@ def _is_shadow() -> bool:
     return os.environ.get("AMBITIOUS_HOOK_SHADOW") == "1" or "--shadow" in sys.argv
 
 
+def _is_brief(message: str) -> bool:
+    return any(trigger in message for trigger in BRIEF_TRIGGERS)
+
+
 def _shadow_log(payload: dict[str, Any], message: str, turn_id: str) -> None:
     try:
         path = _shadow_path()
@@ -51,7 +61,7 @@ def _shadow_log(payload: dict[str, Any], message: str, turn_id: str) -> None:
         pass
 
 
-def _write_turn(turn_id: str) -> None:
+def _write_turn(turn_id: str, text: str) -> None:
     path = _state_path()
     try:
         with open(path, encoding="utf-8") as handle:
@@ -73,7 +83,7 @@ def _write_turn(turn_id: str) -> None:
         os.replace(tmp, path)
     except OSError:
         return
-    sys.stdout.write(json.dumps({"context": CONTRACT}, ensure_ascii=False) + "\n")
+    sys.stdout.write(json.dumps({"context": text}, ensure_ascii=False) + "\n")
 
 
 def main() -> None:
@@ -103,7 +113,11 @@ def main() -> None:
         if _is_shadow():
             _shadow_log(payload, message, turn_id)
             return
-        _write_turn(turn_id)
+        if "--brief" in sys.argv:
+            if _is_brief(message):
+                _write_turn(turn_id, BRIEF)
+            return
+        _write_turn(turn_id, CONTRACT)
     except Exception:
         return
 

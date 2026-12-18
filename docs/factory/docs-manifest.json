@@ -538,7 +538,7 @@
         "hooks/ambition_hook.py",
         "factory/AGENTS.md"
       ],
-      "notes": "FACTORY-GOAL-001: ambition contract, speed/altitude/depth/range ladder, guardrails, and shadow-mode implementation."
+      "notes": "FACTORY-GOAL-001: ambition contract, speed/altitude/depth/range ladder, guardrails, ambient reminder, A-mode brief after research/framing, and shadow-mode implementation."
     },
     {
       "path": "docs/factory/ambitious-goals-pilot.md",
