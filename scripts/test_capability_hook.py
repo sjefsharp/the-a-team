@@ -16,6 +16,7 @@ import yaml
 SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
 import capability_map  # noqa: E402
+import capability_hook  # noqa: E402
 
 
 HOOK = Path(__file__).resolve().parent / "capability_hook.py"
@@ -126,6 +127,11 @@ class CapabilityHookTests(unittest.TestCase):
         events = [json.loads(line) for line in (self.state / "capability-events.jsonl").read_text(encoding="utf-8").splitlines()]
         self.assertEqual(events[-1]["event"], "post_llm")
         self.assertFalse(events[-1].get("response_text"))
+
+    def test_scan_missing_repo(self) -> None:
+        results, error = capability_hook._scan(str(self.root / "missing"))
+        self.assertEqual(results, [])
+        self.assertIn("repository not found", error or "")
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -151,6 +152,28 @@ class CapabilityMapTests(unittest.TestCase):
         self.assertEqual(len(data["decisions"]), 1)
         self.assertEqual(data["decisions"][0]["approved_by"], "test")
         self.assertTrue(list(self.factory.glob("capability-map.yaml.bak-*")))
+
+    def test_propose_output_outside_repo_rejected(self) -> None:
+        self.write_registry(VALID_REGISTRY)
+        outside = self.repo.parent / "proposal.json"
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(SCRIPTS / "capability_map.py"),
+                "propose",
+                "--repo",
+                str(self.repo),
+                "--demand",
+                "add a web deployment bot",
+                "--out",
+                str(outside),
+            ],
+            text=True,
+            capture_output=True,
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("--out must be inside", result.stderr)
+        self.assertFalse(outside.exists())
 
 
 if __name__ == "__main__":

@@ -102,6 +102,26 @@ class DocDriftTests(unittest.TestCase):
         code, _ = self.detector("worktree", "--fail-on", "high")
         self.assertEqual(code, 1)
 
+    def test_report_outside_repo_rejected(self) -> None:
+        outside = self.repo.parent / "report.md"
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(DETECTOR),
+                "--repo",
+                str(self.repo),
+                "--manifest",
+                "docs/factory/docs-manifest.json",
+                "--report",
+                str(outside),
+            ],
+            text=True,
+            capture_output=True,
+        )
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("--report must be inside", proc.stderr)
+        self.assertFalse(outside.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

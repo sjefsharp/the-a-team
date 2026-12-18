@@ -29,6 +29,19 @@ def _repo_path(repo: str | Path, relative: str) -> Path:
     return Path(repo).resolve() / relative
 
 
+def _inside_repo(repo: str | Path, value: str | Path, label: str) -> Path:
+    repo_path = Path(repo).resolve()
+    candidate = Path(value).expanduser()
+    if not candidate.is_absolute():
+        candidate = repo_path / candidate
+    resolved = candidate.resolve()
+    try:
+        resolved.relative_to(repo_path)
+    except ValueError as exc:
+        raise ValueError(f"{label} must be inside {repo_path}") from exc
+    return resolved
+
+
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
@@ -92,7 +105,7 @@ def _validate(data: dict[str, Any]) -> list[str]:
 
     for key in ("profiles", "skills", "hooks"):
         items = _list_field(data, key)
-        name_key = "name" if key != "hooks" else "name"
+        name_key = "name"
         errors.extend(_unique_names(items, name_key, key))
 
     capabilities = _list_field(data, "capabilities")
@@ -522,8 +535,10 @@ def main(argv: list[str] | None = None) -> int:
             proposal = propose(args.repo, args.demand, args.capability)
             output = json.dumps(proposal, indent=2)
             if args.out:
-                Path(args.out).write_text(output + "\n", encoding="utf-8")
-                print(f"wrote {args.out}")
+                out_path = _inside_repo(args.repo, args.out, "--out")
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(output + "\n", encoding="utf-8")
+                print(f"wrote {out_path}")
             else:
                 print(output)
             return 0 if proposal.get("status") in {"proposed", "unmapped"} else 1
