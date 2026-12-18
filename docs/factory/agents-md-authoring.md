@@ -109,6 +109,10 @@ make new-context \
 
 The script creates the card from the template, adds index/root/context-map entries, adds the docs-manifest entry, and runs `make check-agents`. Keep the context-map semantics for review; mechanical reconciliation must not be manual.
 
+### Root budget pressure
+
+Root `/AGENTS.md` is capped at 100 lines. When the cap or near-cap pressure blocks a context row, run `make budget`, use `skills/agents-md-budget` to propose a move or condense, and validate the proposal with `make check-root-proposal PROPOSED=<path>`. A safe proposal must preserve every rule ID and its `Action`, `Verification`, and `Enforcement` meaning. Apply it in a worktree, run `make check-agents`, and send the root baseline for human review. Do not delete a rule, remove blank lines to fake compression, or auto-merge a root change. See `docs/factory/agents-md-budget.md` for the hook setup.
+
 ## Repository wiring
 
 Local:

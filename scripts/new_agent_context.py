@@ -137,7 +137,7 @@ def main() -> int:
         raise SystemExit(f"card already exists: docs/agents/contexts/{args.name}.md")
     root_lines = len(Path("AGENTS.md").read_text(encoding="utf-8").splitlines())
     if root_lines + 1 > 100:
-        raise SystemExit(f"root has {root_lines} lines; condense one line first")
+        raise SystemExit("root budget pressure; use skills/agents-md-budget, then rerun")
 
     use_when = args.use_when or f"Changes in `{args.scope}`"
     if args.dry_run:
