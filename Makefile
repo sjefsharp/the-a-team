@@ -2,6 +2,7 @@
 
 OWNER ?= factory-owner
 REPO ?= sjefsharp/the-a-team
+SCRIPT_DIR := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 export NAME SCOPE OWNS PUBLISHES CONSUMES OWNER
 
 check-agents: test-agents-md test-agents-budget test-repo-context
@@ -16,7 +17,7 @@ test-repo-context:
 	python3 -m unittest discover -s scripts -p 'test_repo_context.py' -v
 
 repo-context:
-	python3 scripts/repo_context.py --repo . --cwd .
+	python3 $(SCRIPT_DIR)scripts/repo_context.py --cwd $(CURDIR)
 
 new-context:
 	@test -n "$$NAME" && test -n "$$SCOPE" && test -n "$$OWNS" && test -n "$$PUBLISHES" && test -n "$$CONSUMES" || (echo "Usage: make new-context NAME=<kebab-case> SCOPE='<path/glob>' OWNS='<responsibilities>' PUBLISHES='<contracts>' CONSUMES='<external contracts>'" >&2; exit 2)

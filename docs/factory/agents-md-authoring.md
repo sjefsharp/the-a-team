@@ -115,7 +115,7 @@ Root `/AGENTS.md` is capped at 100 lines. When the cap or near-cap pressure bloc
 
 ## Hermes loading
 
-Hermes loads `AGENTS.md` from cwd only; it does not inherit root/child files automatically. Use `make repo-context` to print the root plus every applicable child for the current cwd. Do not duplicate rules across a loader output.
+Hermes loads `AGENTS.md` from cwd only; it does not inherit root/child files automatically. Run `make repo-context` from the directory whose hierarchy you need; it discovers the repo root from cwd and prints root plus every applicable child. Do not duplicate rules across a loader output.
 
 If Hermes must receive the hierarchy automatically, add a Hermes-specific loader/skill or an explicit `.hermes.md` contract. Remember `.hermes.md` wins discovery over `AGENTS.md` and walks to the git root; keep it thin and linked. Test the loader for root-only, nested child, sibling exclusion, and outside-repo failure.
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -24,16 +25,28 @@ def _applicable_agents(repo: Path, cwd: Path) -> list[Path]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--repo", default=".", help="repository root")
+    parser.add_argument("--repo", default=None, help="repository root; auto-detect from --cwd when omitted")
     parser.add_argument("--cwd", default=None, help="working directory whose hierarchy to print")
     args = parser.parse_args()
-    repo = Path(args.repo).resolve()
     cwd = Path(args.cwd or os.getcwd()).resolve()
-    if not repo.is_dir():
-        print(json_error(f"repo not found: {repo}"))
-        return 2
     if not cwd.is_dir():
         print(json_error(f"cwd not found: {cwd}"))
+        return 2
+    if args.repo:
+        repo = Path(args.repo).resolve()
+    else:
+        detected = subprocess.run(
+            ["git", "-C", str(cwd), "rev-parse", "--show-toplevel"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if detected.returncode != 0:
+            print(json_error(f"not a git repo: {cwd}"))
+            return 2
+        repo = Path(detected.stdout.strip()).resolve()
+    if not repo.is_dir():
+        print(json_error(f"repo not found: {repo}"))
         return 2
     try:
         cwd.relative_to(repo)
