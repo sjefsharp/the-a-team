@@ -58,16 +58,17 @@ def _write_turn(turn_id: str) -> None:
             data = json.loads(handle.read())
     except (OSError, json.JSONDecodeError):
         data = {}
-    turns = data.get("turns", [])
-    turns = set(turns) if isinstance(turns, list) else set()
+    raw_turns = data.get("turns", [])
+    turns = [turn for turn in raw_turns if isinstance(turn, str)] if isinstance(raw_turns, list) else []
     if turn_id in turns:
         return
-    turns.add(turn_id)
+    turns.append(turn_id)
+    turns = turns[-500:]
     try:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         tmp = path + ".tmp"
         with open(tmp, "w", encoding="utf-8") as handle:
-            json.dump({"turns": sorted(turns)[-500:]}, handle, indent=2)
+            json.dump({"turns": turns}, handle, indent=2)
             handle.write("\n")
         os.replace(tmp, path)
     except OSError:

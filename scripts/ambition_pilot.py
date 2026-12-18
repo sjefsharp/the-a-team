@@ -73,17 +73,26 @@ def main() -> int:
             result = _run(prompt, f"shadow-{case_id}", True, active_state, shadow_log)
             if result.returncode != 0 or result.stdout.strip() != "":
                 failures.append(f"shadow:{case_id}")
-            elif shadow_log.exists():
-                shadow_ok += 1
         log_lines = (
             shadow_log.read_text(encoding="utf-8").splitlines()
             if shadow_log.exists()
             else []
         )
+        logged_turns = set()
+        for line in log_lines:
+            try:
+                logged_turns.add(json.loads(line)["turn_id"])
+            except (json.JSONDecodeError, KeyError):
+                pass
+        expected_turns = {f"shadow-{case_id}" for case_id, _prompt, _kind in CASES}
+        missing = expected_turns - logged_turns
+        failures.extend(f"shadow-missing:{turn_id}" for turn_id in sorted(missing))
+        shadow_ok = len(expected_turns & logged_turns)
     report = {
         "cases": len(CASES),
         "active_injections": active_ok,
         "shadow_logs": len(log_lines),
+        "shadow_verified": shadow_ok,
         "failures": failures,
         "scope": "mechanism only; no real task quality metrics",
     }

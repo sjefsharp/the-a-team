@@ -19,7 +19,7 @@ Run: `python3 scripts/ambition_pilot.py` from the branch worktree.
 | Empty message | 1/1 no output |
 | Malformed JSON fail-open | 1/1 no output |
 
-Unit suite: `python3 -m unittest discover -s scripts -p 'test_ambition_hook.py' -v` — 5 tests pass.
+Unit suite: `python3 -m unittest discover -s scripts -p 'test_ambition_hook.py' -v` — 6 tests pass.
 
 The ten seeds cover speed, deletion, property tests, implicit invariants, CI pipeline replacement, onboarding, support volume, release automation, cloud cost, and product design.
 

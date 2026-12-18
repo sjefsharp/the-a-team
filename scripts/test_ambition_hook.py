@@ -84,6 +84,20 @@ class AmbitionHookTests(unittest.TestCase):
         self.assertTrue(self._run_json(data))
         self.assertEqual(self._run_json(data), "")
 
+    def test_recent_turn_survives_trim(self) -> None:
+        self.state.write_text(
+            json.dumps({"turns": [f"z-{index}" for index in range(500)]}),
+            encoding="utf-8",
+        )
+        data = {
+            "extra": {
+                "turn_id": "a-new-turn",
+                "user_message": "Cut onboarding from days to minutes.",
+            }
+        }
+        self.assertTrue(self._run_json(data))
+        self.assertEqual(self._run_json(data), "")
+
     def test_empty_message_injects_nothing(self) -> None:
         output = self._run_json(
             {"extra": {"turn_id": "amb-3", "user_message": ""}}
