@@ -5,7 +5,7 @@ review: 2026-12-25
 
 # Ambitious goals pilot
 
-Status: mechanism pilot passed; quality pilot pending. The hook is in shadow mode. No global activation.
+Status: mechanism pilot passed; quality pilot pending. The installed hook is in `--reframe` mode for user-directed auto-reframe. Quality-pilot activation is not approved. No global quality guarantee.
 
 ## Mechanism pilot
 

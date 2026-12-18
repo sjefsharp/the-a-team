@@ -48,12 +48,12 @@ Depth and range create structural change; altitude changes the outcome; speed al
 ## Implementation
 
 - `skills/ambitious-goals/SKILL.md` carries the decision questions, contract, guardrails, and pilot seeds.
-- `hooks/ambition_hook.py` injects an ambient reminder by default. In `--brief` mode, an explicit `[[research-complete]]` or `[[brief]]` marker appends an `AMBITIOUS BRIEF`. It is a reminder, not enforcement; the skill and policy remain authoritative.
+- `hooks/ambition_hook.py` injects an ambient reminder by default. In `--reframe` mode, every substantive user turn gets an `AMBITIOUS REFRAME` block that asks the model to reframe the request in domain-specific terms and apply the ambition contract. In `--brief` mode, an explicit `[[research-complete]]` or `[[brief]]` marker appends an `AMBITIOUS BRIEF`. It is a reminder, not enforcement; the skill and policy remain authoritative.
 - `scripts/ambition_pilot.py` runs a 10-case mechanism pilot in active and shadow modes.
 - `scripts/test_ambition_hook.py` covers reminder injection, brief-mode triggers, dedupe, shadow precedence, empty input, and fail-open.
 - `factory/AGENTS.md` requires the contract for work goals through `FACTORY-GOAL-001`.
 
-The hook is installed in shadow mode. It emits no model context and logs to `~/.hermes/state/ambition-hook-shadow.jsonl`. Brief mode is implemented and tested but not globally active; activation is gated on the quality pilot.
+The installed hook is in `--reframe` mode for user-directed auto-reframe. It emits `AMBITIOUS REFRAME` on substantive turns and logs nothing in shadow. Quality-pilot activation remains not approved; the hook is not a global quality guarantee.
 
 ## Pilot
 

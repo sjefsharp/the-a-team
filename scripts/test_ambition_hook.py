@@ -186,6 +186,29 @@ class AmbitionHookTests(unittest.TestCase):
         self.assertEqual(output, "")
         self.assertTrue(self.shadow_log.exists())
 
+    def test_reframe_emits_without_marker(self) -> None:
+        output = self._run_json_args(
+            {
+                "extra": {
+                    "turn_id": "reframe-1",
+                    "user_message": "Fix the hook so it reframes automatically.",
+                }
+            },
+            ["--reframe"],
+        )
+        self.assertIn("AMBITIOUS REFRAME", output)
+        self.assertIn("domain-specific terms", output)
+
+    def test_reframe_deduplicates_per_turn(self) -> None:
+        data = {
+            "extra": {
+                "turn_id": "reframe-2",
+                "user_message": "Reframe this automatically.",
+            }
+        }
+        self.assertTrue(self._run_json_args(data, ["--reframe"]))
+        self.assertEqual(self._run_json_args(data, ["--reframe"]), "")
+
 
 if __name__ == "__main__":
     unittest.main()
