@@ -1,0 +1,173 @@
+---
+status: temporary-execution-plan
+owner: factory-owner
+review: 2026-12-18
+removal: "Delete in the item-18 final acceptance PR after recording final evidence; do not retain this plan."
+---
+
+# Ambitious goals — execution plan
+
+This is a temporary operational checklist, not permanent architectural documentation. It is authoritative across sessions only while approved and merged. Do not implement all items in one session.
+
+## Execution contract
+
+- One checklist item per dedicated Hermes session, one logical commit, one dedicated pull request.
+- Start each session by reading this plan, current instructions, accepted decisions, and current repository state.
+- Research current authoritative sources and inspect existing capabilities before proposing changes.
+- Apply capability mapping before introducing new profiles, skills, hooks, instructions, tools, or workflows.
+- Prefer reuse, composition, and extension over creation.
+- Define measurable acceptance criteria before implementation.
+- Obtain required approval before architectural changes or high-risk actions.
+- Implement, test, independently review, and validate approved changes.
+- Update affected canonical artifacts, tests, documentation, and capability mappings within the same change set.
+- Record evidence, decisions, remaining risks, and relevant artifact references.
+- Mark an item complete inside its own PR only when all acceptance criteria and applicable quality gates are satisfied.
+- Consider an item complete only after its PR has been reviewed and merged.
+- Verify the merge and restore a clean Git workspace before starting the next item.
+- Do not silently skip, combine, or partially complete items.
+- Stop and document blockers rather than claiming unsupported completion.
+
+## Baseline
+
+Repository: clean `main` at `eab3ab8`; one worktree; no open PRs at plan time.
+
+Runtime: Hermes Agent `v1.0.6` (`2026.9.24`, stable). `pre_llm_call` includes `reframe_hook.py`, `research_gate_hook.py`, `ambition_hook.py --reframe`, `doc_drift_hook.py`, `plain_language_hook.py`, `capability_hook.py`, and `agents_md_budget.py`. `post_llm_call` includes `reframe_compliance_hook.py`, `doc_drift_hook.py`, `plain_language_hook.py`, and `capability_hook.py observe`.
+
+Existing capabilities: ambitious-goals skill/hook/pilot, cleanup guard, comment policy, documentation drift, code comments, capability map, software policy, SonarQube Cloud, security baseline, and Git workflow.
+
+Baseline checks: `make check-agents`, `make check-capability`, `make test-git-workflow`, `make test-ambitious-goals`, `make check-clean`, and `make git-check` pass. Capability scan reports core capabilities covered; `web-pilot` and `production-deployment` are future. Root `AGENTS.md` is at its 100-line budget with no headroom.
+
+No profile creation, credential, production, external, or spending work is proposed by this plan.
+
+## Sequence and dependencies
+
+| Phase | Items | Why this order |
+|---|---|---|
+| 0. Baseline and governance | 01, 02, 03 | Establish inheritance, ontology, and operating-model contracts before requirements or design work |
+| 1. Requirements and design | 04, 05, 06, 07 | Requirements, specifications, product design, and architecture need explicit contracts before behavioral implementation |
+| 2. Verification methods | 08, 09, 10, 11 | BDD, TDD, PDD, and independent quality gates need a shared evidence model |
+| 3. Review artifacts | 12, 13 | PR artifacts and visual descriptions depend on verified changes and risk decisions |
+| 4. Agent capability | 14, 15, 16 | Customization architecture enables evaluation and consolidation; capability mapping is reassessed last |
+| 5. End-to-end validation | 17, 18 | A representative pilot validates the factory; final acceptance and cleanup follow |
+
+## Checklist
+
+- [ ] **01 — Agent Baseline:** Verify and establish consistent inheritance and enforcement of baseline behavior, instructions, quality hooks, and governance across existing and newly created Hermes profiles.
+  - Acceptance: inheritance/loader behavior tested per working directory; required hooks active and allowlisted; no unsupported profile assumptions.
+  - Evidence: runtime inspection, hook tests, `make check-agents`, loader tests, PR review.
+  - Dependency: none. Gate: implementation, not approval.
+
+- [ ] **02 — Ontology:** Evaluate and establish an appropriate machine-interpretable ontology extending the existing DDD-lite foundation, Ubiquitous Language, bounded contexts, and canonical registers without unnecessary semantic infrastructure.
+  - Acceptance: ontology scope and gaps defined; existing registers reconciled; no speculative domain modeling; schema/validity tests if adopted.
+  - Evidence: register diff, ontology decision record, validation tests, review.
+  - Dependency: 01. Gate: low-risk unless it changes canonical semantics; human review required.
+
+- [ ] **03 — Operating Model & Artifact Contracts:** Refine the Software Delivery Operating Model to define mandatory and conditional artifacts, versioned templates, schemas, ownership, authoritative sources, handover contracts, lifecycle transitions, entry and exit criteria, and end-to-end traceability with minimal administrative overhead.
+  - Acceptance: artifact matrix and lifecycle transitions explicit; ownership and authoritative sources clear; templates/schemas versioned; overhead measured; existing capabilities reused.
+  - Evidence: updated operating model, templates/schemas, traceability fixture, review.
+  - Dependency: 01, 02. Gate: human review for operating-model change.
+
+- [ ] **04 — Requirements Engineering:** Establish a Requirements Engineering capability based on recognized standards and methodologies, including ISO/IEC/IEEE 29148 and IREB where applicable, with standardized Markdown templates for uniquely identifiable, unambiguous, testable, and traceable functional and non-functional requirements.
+  - Acceptance: templates and trace links defined; requirements can be checked for uniqueness, ambiguity, testability, and traceability; standards use documented and scoped.
+  - Evidence: templates, examples, lint/validator if adopted, review.
+  - Dependency: 03. Gate: low-risk unless template/process changes are mandatory.
+
+- [ ] **05 — Spec-Driven Development (SDD):** Operationalize specification-before-code through versioned, authoritative specifications that drive planning, implementation, verification, acceptance, and change management.
+  - Acceptance: authoritative spec source defined; change flow and acceptance mapping explicit; templates/examples tested; no parallel spec sources.
+  - Evidence: spec template, workflow test/example, traceability check, review.
+  - Dependency: 04. Gate: human review for workflow change.
+
+- [ ] **06 — Product Engineering & Product Design:** Establish Product Engineering as a capability, including product discovery, UX design, mobile-first responsive design, accessibility, design systems, and Penpot via MCP. Determine through capability mapping whether existing profiles can cover these responsibilities or whether a specialized profile is justified. Validate the design-to-implementation workflow and traceability between requirements, designs, implementation, and acceptance evidence.
+  - Acceptance: capability mapping decides reuse vs specialized profile; design/implementation workflow tested; accessibility and responsive checks defined; traceability demonstrated; no unnecessary profile creation.
+  - Evidence: capability decision, design/implementation pilot, accessibility/responsive checks, review.
+  - Dependency: 04, 05. Gate: T0 propose-only; no profile creation without approval.
+
+- [ ] **07 — Architecture & Design Governance:** Establish systematic derivation, maintenance, traceability, and verification of architectural principles, ADRs, domain models, technical contracts, quality attributes, and architectural fitness functions.
+  - Acceptance: derivation and traceability rules defined; ADR/domain/contract templates; fitness functions and verification checks; no redundant architecture sources.
+  - Evidence: templates, examples, fitness-function test, review.
+  - Dependency: 02, 03, 05. Gate: human review for architecture changes.
+
+- [ ] **08 — Behavior-Driven Development (BDD):** Integrate BDD through executable behavioral specifications and acceptance scenarios traceable to approved requirements.
+  - Acceptance: scenario format and executable linkage defined; scenarios traceable to requirements; examples/tests pass; no speculative tooling.
+  - Evidence: scenario examples, executable acceptance test, traceability check, review.
+  - Dependency: 04, 05. Gate: low-risk unless existing test tooling is replaced.
+
+- [ ] **09 — Test-Driven Development (TDD):** Integrate TDD and establish an appropriate automated testing strategy covering unit, integration, contract, system, end-to-end, and regression testing.
+  - Acceptance: TDD loop and test tiers defined; CI strategy covers unit/integration/contract/system/e2e/regression; flaky/performance risks addressed; no unnecessary infrastructure.
+  - Evidence: test plan, CI/test-run evidence, examples, review.
+  - Dependency: 03, 05, 08. Gate: platform/infrastructure changes need explicit approval.
+
+- [ ] **10 — Proof-Driven Development (PDD):** Evaluate and integrate formal specifications, formal verification, and machine-verifiable correctness proofs where they provide demonstrable value alongside SDD, BDD, and TDD.
+  - Acceptance: PDD value/trigger criteria defined; formal methods scoped to tractable problems; counterexamples/proofs machine-verifiable; no unproven claims.
+  - Evidence: evaluation note, proof/property test where applicable, review.
+  - Dependency: 09. Gate: human review if formal tooling or proof obligations are added.
+
+- [ ] **11 — Independent Verification & Quality Gates:** Establish independent verification, separation of implementation and acceptance responsibilities, risk-based quality gates, security, accessibility, performance, and auditable acceptance evidence.
+  - Acceptance: independent review route defined; self-merge limits explicit; quality gates risk-based; acceptance evidence machine-verifiable/auditable; security/accessibility/performance checks defined.
+  - Evidence: gate matrix, evidence schema, review test, CI/check evidence, review.
+  - Dependency: 09, 10. Gate: human review for policy/control changes.
+
+- [ ] **12 — Pull Request Artifacts:** Evaluate and integrate native GitHub Pull Request Artifacts and existing CI capabilities to generate relevant visual evidence, architecture diagrams, screenshots, before-and-after comparisons, visual diffs, and verification results.
+  - Acceptance: artifact sources and lifecycle defined; CI generation tested; privacy/security constraints explicit; no unnecessary dependencies or speculative assets.
+  - Evidence: sample artifacts, CI/run evidence, privacy check, review.
+  - Dependency: 11. Gate: high-risk if screenshots/artifacts expose sensitive data; explicit approval required.
+
+- [ ] **13 — Visual Pull Request Descriptions:** Establish concise, accessible, visual-first PR descriptions that minimize human review effort while clearly communicating purpose, change impact, blast radius, risk, validation status, residual risks, and rollback options.
+  - Acceptance: template and accessibility checks defined; visual impact and risk decisions explicit; existing compliance checklist not replaced without evidence.
+  - Evidence: template, example PR, lint/review evidence, review.
+  - Dependency: 11, 12. Gate: low-risk unless PR policy is mandatory.
+
+- [ ] **14 — Agent Customization Architecture:** Establish a coherent architecture for structuring, versioning, governing, discovering, composing, and distributing agent customizations, prioritizing interoperability, progressive disclosure, context efficiency, usability, maintainability, and extensibility.
+  - Acceptance: architecture and versioning model defined; discovery/composition rules explicit; manifests/validators; migration path if needed; no duplicate customizations.
+  - Evidence: architecture doc, manifest/validator, migration test, review.
+  - Dependency: 01. Gate: human review for customization architecture change.
+
+- [ ] **15 — Agent Evaluation & Continuous Improvement:** Establish continuous analysis, evaluation, benchmarking, regression testing, and evidence-based improvement of profiles, skills, hooks, instructions, tools, and workflows, including detection of gaps, redundancies, conflicts, dependencies, and configuration drift.
+  - Acceptance: evaluation/regression plan and metrics defined; drift/conflict detection tested; evidence retained; no claim of effectiveness from presence alone.
+  - Evidence: eval/regression suite, drift/conflict tests, sample report, review.
+  - Dependency: 14. Gate: human review for evaluation scope or runtime changes.
+
+- [ ] **16 — Capability Mapping & Consolidation:** Reassess the complete capability registry against the resulting architecture and actual runtime configuration, verify demonstrable coverage, eliminate unnecessary duplication, and identify justified remaining capability gaps.
+  - Acceptance: registry/runtime reconciliation complete; generated map fresh; duplicates removed only with evidence; remaining gaps justified; no profile creation outside T0/T1/T2 policy.
+  - Evidence: scan/validate output, decision records, map diff, review.
+  - Dependency: 14, 15. Gate: human review for consolidation/creation.
+
+- [ ] **17 — End-to-End Factory Validation:** Validate the complete software factory through a representative, minimal end-to-end pilot covering intake, requirements, specifications, design, implementation, verification, artifact handovers, release, operations, human acceptance, and continuous improvement.
+  - Acceptance: one minimal pilot scenario; each stage has acceptance evidence; traceability complete; cost/elapsed time measured; gaps and regressions documented; independent review; no production/external/deploy/spend actions without approval.
+  - Evidence: pilot protocol/results, evidence bundle, cost/time record, independent review, review.
+  - Dependency: 03–16. Gate: explicit approval for any production, external, deploy, spend, or deletion action.
+
+- [ ] **18 — Final Acceptance & Cleanup:** Independently verify completion of the entire execution plan, reconcile all evidence, validate architectural consistency, confirm that no unresolved gaps or regressions remain, and obtain final human acceptance.
+  - Acceptance: all items merged with evidence; architectural consistency checked; no unresolved gaps/regressions; final human acceptance recorded; durable knowledge preserved in canonical artifacts; this temporary plan removed through its dedicated final commit and PR; final PR records final acceptance evidence and references; no obsolete planning docs, migration code, redundant instructions, or temporary artifacts.
+  - Evidence: final audit, artifact index, acceptance record, cleanup evidence, review.
+  - Dependency: 17. Gate: final human acceptance; plan removal is its own dedicated PR.
+
+## Known findings to verify
+
+- Drift between the canonical YAML capability registry and its generated Markdown representation.
+- Inconsistency between independent verification requirements and permitted self-review/self-merge behavior.
+- PR template emphasizing compliance checklists rather than visual impact analysis and risk-based decision support.
+
+## Cross-cutting requirements
+
+- Reuse before creation.
+- Open standards and interoperability.
+- DDD and Ubiquitous Language.
+- End-to-end traceability.
+- Single authoritative source per information artifact.
+- Progressive disclosure and token efficiency.
+- Least privilege and human governance.
+- Existing software and model cost policies.
+- Trunk-based development and existing Git workflow.
+- Independent, reproducible, machine-verifiable evidence.
+- Minimal administrative overhead.
+- No speculative product-domain modeling.
+- No unnecessary dependencies or infrastructure.
+
+Distinguish documented, configured, implemented, tested, and demonstrably effective capabilities. Do not equate the presence of a customization with evidence of its effectiveness. Where an existing capability already satisfies acceptance criteria, prefer verification and consolidation over unnecessary implementation.
+
+## Completion and cleanup
+
+After final acceptance, remove this temporary execution plan through its dedicated final commit and PR. Record final acceptance evidence and references to completed work in that PR so the execution history remains auditable.
+
+Do not retain obsolete planning documents, migration code, redundant instructions, or temporary artifacts.
