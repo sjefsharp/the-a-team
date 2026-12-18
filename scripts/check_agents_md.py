@@ -13,15 +13,16 @@ import sys
 from pathlib import Path
 from typing import TypedDict
 
-RULE_RE = re.compile(
-    r"^###\s+([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\d{3})\s+—\s+(.+)$"
-)
-FIELD_RE = {
-    "Trigger": re.compile(r"^\s*-\s+\*\*Trigger:\*\*\s*(.*)$"),
-    "Action": re.compile(r"^\s*-\s+\*\*Action:\*\*\s*(.*)$"),
-    "Expected outcome": re.compile(r"^\s*-\s+\*\*Expected outcome:\*\*\s*(.*)$"),
-    "Verification": re.compile(r"^\s*-\s+\*\*Verification:\*\*\s*(.*)$"),
-    "Enforcement": re.compile(r"^\s*-\s+\*\*Enforcement:\*\*\s*(.*)$"),
+RULE_ID_RE = re.compile(r"[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\d{3}")
+FIELD_PREFIXES = {
+    name: f"- **{name}:**"
+    for name in (
+        "Trigger",
+        "Action",
+        "Expected outcome",
+        "Verification",
+        "Enforcement",
+    )
 }
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 PLACEHOLDER_RE = re.compile(r"\b(TBD|TODO)\b|<(?!branch>)[^>\n]+>")
@@ -57,11 +58,14 @@ def parse_rules(text: str) -> list[Rule]:
     rules: list[Rule] = []
     current: Rule | None = None
     for line in text.splitlines():
-        match = RULE_RE.match(line)
-        if match:
-            current = {"id": match.group(1), "title": match.group(2).strip(), "lines": []}
-            rules.append(current)
-            continue
+        if line.startswith("### "):
+            rest = line[4:]
+            if " — " in rest:
+                rule_id, title = rest.split(" — ", 1)
+                if RULE_ID_RE.fullmatch(rule_id):
+                    current = {"id": rule_id, "title": title.strip(), "lines": []}
+                    rules.append(current)
+                    continue
         if current is not None and (line.startswith("## ") or line.startswith("# ")):
             current = None
             continue
@@ -71,11 +75,10 @@ def parse_rules(text: str) -> list[Rule]:
 
 
 def field(lines: list[str], name: str) -> str | None:
-    pattern = FIELD_RE[name]
+    prefix = FIELD_PREFIXES[name]
     for line in lines:
-        match = pattern.match(line)
-        if match:
-            return match.group(1).strip()
+        if line.startswith(prefix):
+            return line[len(prefix):].strip()
     return None
 
 

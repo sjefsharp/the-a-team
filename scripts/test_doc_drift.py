@@ -122,6 +122,24 @@ class DocDriftTests(unittest.TestCase):
         self.assertIn("--report must be inside", proc.stderr)
         self.assertFalse(outside.exists())
 
+    def test_base_option_injection_rejected(self) -> None:
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(DETECTOR),
+                "--repo",
+                str(self.repo),
+                "--manifest",
+                "docs/factory/docs-manifest.json",
+                "--base=--upload-pack=touch /tmp/pwned",
+            ],
+            text=True,
+            capture_output=True,
+        )
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("git ref must not start with", proc.stderr)
+        self.assertFalse(Path("/tmp/pwned").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
