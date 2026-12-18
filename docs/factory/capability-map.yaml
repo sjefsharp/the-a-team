@@ -46,6 +46,8 @@ skills:
     status: present
   - name: research-gate
     status: present
+  - name: ambitious-goals
+    status: present
   - name: code-comments
     status: present
 
@@ -61,6 +63,8 @@ hooks:
   - name: agents_md_budget.py
     status: present
   - name: research_gate_hook.py
+    status: present
+  - name: ambition_hook.py
     status: present
   - name: comment_policy_hook.py
     status: present
