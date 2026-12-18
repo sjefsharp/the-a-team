@@ -477,6 +477,49 @@
       "notes": "Pending named-agent ChatGPT provider setup; not configured yet."
     },
     {
+      "path": "docs/factory/research-gate.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/research-gate.md",
+        "skills/research-gate/**",
+        "hooks/research_gate_hook.py",
+        "scripts/research_eval.py",
+        "scripts/context7_probe.py",
+        "Makefile"
+      ],
+      "sources": [
+        "docs/factory/research-gate.md",
+        "skills/research-gate/SKILL.md",
+        "hooks/research_gate_hook.py",
+        "scripts/research_eval.py",
+        "scripts/context7_probe.py"
+      ],
+      "notes": "Triggered research policy: when to research, source hierarchy, output contract, and implementation assets."
+    },
+    {
+      "path": "docs/factory/research-gate-trial.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/research-gate-trial.md",
+        "docs/factory/research-gate.md",
+        "skills/research-gate/**",
+        "hooks/research_gate_hook.py",
+        "scripts/research_eval.py",
+        "scripts/context7_probe.py"
+      ],
+      "sources": [
+        "docs/factory/research-gate-trial.md",
+        "docs/factory/research-gate.md",
+        "scripts/research_eval.py",
+        "scripts/context7_probe.py"
+      ],
+      "notes": "Six-case research-gate trial and Context7 MCP check on PyYAML."
+    },
+    {
       "path": "docs/factory/docs-manifest.json",
       "owner": "factory-owner",
       "mode": "review",

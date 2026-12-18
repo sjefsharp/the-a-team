@@ -44,6 +44,8 @@ skills:
     status: present
   - name: capability-mapping-steward
     status: present
+  - name: research-gate
+    status: present
 
 hooks:
   - name: reframe_hook.py
@@ -55,6 +57,8 @@ hooks:
   - name: capability_hook.py
     status: present
   - name: agents_md_budget.py
+    status: present
+  - name: research_gate_hook.py
     status: present
 
 capabilities:

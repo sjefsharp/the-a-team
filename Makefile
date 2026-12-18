@@ -1,4 +1,4 @@
-.PHONY: check-agents test-agents-md new-context budget check-root-proposal test-agents-budget check-pr-comments test-pr-comments install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication domain-docs domain-check test-domain-docs check-domain capability-check test-capability check-capability software-policy test-software-policy git-check git-check-pr git-start test-git-workflow secure-audit security-audit test-security-alerts check-security-alerts
+.PHONY: check-agents test-agents-md new-context budget check-root-proposal test-agents-budget check-pr-comments test-pr-comments install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication test-research-gate domain-docs domain-check test-domain-docs check-domain capability-check test-capability check-capability software-policy test-software-policy git-check git-check-pr git-start test-git-workflow secure-audit security-audit test-security-alerts check-security-alerts
 
 OWNER ?= factory-owner
 REPO ?= sjefsharp/the-a-team
@@ -86,6 +86,10 @@ test-plain-language-hook:
 	python3 -m unittest discover -s scripts -p 'test_plain_language_hook.py' -v
 
 test-communication: test-text-lint test-plain-language-hook
+
+test-research-gate:
+	python3 -m py_compile hooks/research_gate_hook.py scripts/research_eval.py scripts/context7_probe.py scripts/test_research_gate.py
+	python3 -m unittest discover -s scripts -p 'test_research_gate.py' -v
 
 domain-docs:
 	python3 scripts/domain_docs.py generate --repo .

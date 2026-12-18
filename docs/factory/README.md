@@ -34,6 +34,7 @@ Initial skeleton, approved by the human principal on 2026-12-16. No product code
 18. `docs-manifest.json` and `skills/doc-drift-steward/SKILL.md` — read-only documentation-drift phase 1.
 19. `todo-chatgpt-providers.md` — deferred named-agent ChatGPT setup and fill-in template.
 20. `docs/agents/README.md` and `docs/agents/contexts/` — progressive-disclosure index and bounded-context agent cards.
+21. `research-gate.md` and `research-gate-trial.md` — triggered research policy, six-case trial, Context7 check.
 
 Do not treat generated docs as canonical; edit the source and regenerate.
 
