@@ -14,14 +14,14 @@ from pathlib import Path
 from typing import TypedDict
 
 RULE_RE = re.compile(
-    r"^###\s+([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\d{3})\s+—\s+(.+?)\s*$"
+    r"^###\s+([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\d{3})\s+—\s+(.+)$"
 )
 FIELD_RE = {
-    "Trigger": re.compile(r"^\s*-\s+\*\*Trigger:\*\*\s*(.*?)\s*$"),
-    "Action": re.compile(r"^\s*-\s+\*\*Action:\*\*\s*(.*?)\s*$"),
-    "Expected outcome": re.compile(r"^\s*-\s+\*\*Expected outcome:\*\*\s*(.*?)\s*$"),
-    "Verification": re.compile(r"^\s*-\s+\*\*Verification:\*\*\s*(.*?)\s*$"),
-    "Enforcement": re.compile(r"^\s*-\s+\*\*Enforcement:\*\*\s*(.*?)\s*$"),
+    "Trigger": re.compile(r"^\s*-\s+\*\*Trigger:\*\*\s*(.*)$"),
+    "Action": re.compile(r"^\s*-\s+\*\*Action:\*\*\s*(.*)$"),
+    "Expected outcome": re.compile(r"^\s*-\s+\*\*Expected outcome:\*\*\s*(.*)$"),
+    "Verification": re.compile(r"^\s*-\s+\*\*Verification:\*\*\s*(.*)$"),
+    "Enforcement": re.compile(r"^\s*-\s+\*\*Enforcement:\*\*\s*(.*)$"),
 }
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 PLACEHOLDER_RE = re.compile(r"\b(TBD|TODO)\b|<(?!branch>)[^>\n]+>")
@@ -59,7 +59,7 @@ def parse_rules(text: str) -> list[Rule]:
     for line in text.splitlines():
         match = RULE_RE.match(line)
         if match:
-            current = {"id": match.group(1), "title": match.group(2), "lines": []}
+            current = {"id": match.group(1), "title": match.group(2).strip(), "lines": []}
             rules.append(current)
             continue
         if current is not None and (line.startswith("## ") or line.startswith("# ")):

@@ -102,11 +102,14 @@ def _python_with_yaml() -> str:
 
 
 def _scan(repo: str) -> tuple[list[dict[str, Any]], str | None]:
-    script = Path(repo) / "scripts" / "capability_map.py"
+    repo_path = Path(repo).resolve()
+    if not repo_path.is_dir():
+        return [], f"repository not found: {repo_path}"
+    script = repo_path / "scripts" / "capability_map.py"
     python = _python_with_yaml()
     try:
         result = subprocess.run(
-            [python, str(script), "scan", "--repo", repo, "--live", "--format", "json"],
+            [python, str(script), "scan", "--repo", str(repo_path), "--live", "--format", "json"],
             text=True,
             capture_output=True,
             check=False,

@@ -24,7 +24,8 @@ from typing import Any
 
 def run_git(repo: Path, args: list[str]) -> str:
     proc = subprocess.run(
-        ["git", "-C", str(repo), *args],
+        ["git", *args],
+        cwd=str(repo),
         text=True,
         capture_output=True,
         check=False,
@@ -32,6 +33,18 @@ def run_git(repo: Path, args: list[str]) -> str:
     if proc.returncode != 0:
         raise RuntimeError(proc.stderr.strip() or f"git {' '.join(args)} failed")
     return proc.stdout
+
+
+def _inside_repo(repo: Path, value: str, label: str) -> Path:
+    candidate = Path(value).expanduser()
+    if not candidate.is_absolute():
+        candidate = repo / candidate
+    resolved = candidate.resolve()
+    try:
+        resolved.relative_to(repo)
+    except ValueError as exc:
+        raise ValueError(f"{label} must be inside {repo}") from exc
+    return resolved
 
 
 def parse_paths(output: str) -> list[str]:
@@ -288,9 +301,9 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    repo = Path(args.repo).resolve()
-    manifest_path = (repo / args.manifest).resolve()
     try:
+        repo = Path(args.repo).resolve()
+        manifest_path = _inside_repo(repo, args.manifest, "--manifest")
         report = build_report(
             repo,
             manifest_path,
@@ -298,18 +311,22 @@ def main() -> int:
             args.base or ("origin/main" if args.scope == "branch" else None),
             not args.no_untracked,
         )
-    except RuntimeError as exc:
+    except (RuntimeError, ValueError) as exc:
         print(f"doc_drift: {exc}", file=sys.stderr)
         return 2
 
     output = render_markdown(report) if args.format == "md" else json.dumps(report, indent=2, sort_keys=True) + "\n"
-    if args.report:
-        report_path = Path(args.report)
-        report_path.parent.mkdir(parents=True, exist_ok=True)
-        report_path.write_text(output, encoding="utf-8")
-        print(f"wrote {report_path}", file=sys.stderr)
-    else:
-        print(output, end="")
+    try:
+        if args.report:
+            report_path = _inside_repo(repo, args.report, "--report")
+            report_path.parent.mkdir(parents=True, exist_ok=True)
+            report_path.write_text(output, encoding="utf-8")
+            print(f"wrote {report_path}", file=sys.stderr)
+        else:
+            print(output, end="")
+    except ValueError as exc:
+        print(f"doc_drift: {exc}", file=sys.stderr)
+        return 2
 
     if args.fail_on == "high" and any(item["confidence"] == "high" for item in report["candidates"]):
         return 1
