@@ -51,6 +51,8 @@ When you set ChatGPT as a provider for an agent:
 
 The ledger entry must include `agent`, `provider`, `inventory_ref`, `approved_by`, `approved_on`, `cost_cap`, and `review_by`. The agent name must not be `default`, `global`, or `*`. Do not put API keys, tokens, or connection strings in the ledger or this document.
 
+The per-agent setup is deferred; see `todo-chatgpt-providers.md` for the fill-in template.
+
 ChatGPT is therefore possible when explicitly configured for a named agent, with a recorded approval and review date. It is not a global default and it does not bypass the high-risk action rules.
 
 ## Enforcement
