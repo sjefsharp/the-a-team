@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -13,6 +14,12 @@ from pathlib import Path
 
 DEFAULT_PROFILES = ["architect", "cos", "factory-owner", "platform", "reviewer", "swe"]
 DEFAULT_SOURCE = "default"
+PROFILE_RE = re.compile(r"^[a-z][a-z0-9-]{0,63}$")
+
+
+def validate_profile(name: str) -> None:
+    if not PROFILE_RE.fullmatch(name):
+        raise ValueError(f"unsafe profile name: {name!r}")
 
 
 def run(cmd: list[str], *, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -34,6 +41,7 @@ def allowlist_path(profile: str) -> Path:
 
 
 def read_hooks(source: str) -> str:
+    validate_profile(source)
     result = run(["hermes", "-p", source, "config", "get", "hooks"], check=False)
     if result.returncode != 0:
         raise RuntimeError(f"could not read hooks from {source}: {result.stderr.strip()}")
@@ -118,6 +126,13 @@ def main() -> int:
     args = parser.parse_args()
 
     profiles = [args.only] if args.only else args.profiles
+    try:
+        validate_profile(args.source)
+        for profile in profiles:
+            validate_profile(profile)
+    except ValueError as exc:
+        print(f"ERROR: {exc}")
+        return 2
     hooks_yaml = read_hooks(args.source)
 
     if args.rollback:

@@ -25,6 +25,12 @@ class ProfileHookTests(unittest.TestCase):
         self.assertEqual(MODULE.merge_allowlist_entries({"approvals": []}, target), 0)
         self.assertEqual(len(target["approvals"]), 1)
 
+    def test_rejects_unsafe_profile_name(self) -> None:
+        with self.assertRaises(ValueError):
+            MODULE.validate_profile("../../etc/passwd")
+        with self.assertRaises(ValueError):
+            MODULE.validate_profile("--help")
+
 
 if __name__ == "__main__":
     unittest.main()
