@@ -35,6 +35,14 @@ def run_git(repo: Path, args: list[str]) -> str:
     return proc.stdout
 
 
+def _safe_ref(value: str) -> str:
+    if value.startswith("-"):
+        raise ValueError("git ref must not start with '-'")
+    if not re.fullmatch(r"[A-Za-z0-9_./-]+", value):
+        raise ValueError("git ref contains unsupported characters")
+    return value
+
+
 def _inside_repo(repo: Path, value: str, label: str) -> Path:
     candidate = Path(value).expanduser()
     if not candidate.is_absolute():
@@ -304,11 +312,14 @@ def main() -> int:
     try:
         repo = Path(args.repo).resolve()
         manifest_path = _inside_repo(repo, args.manifest, "--manifest")
+        base = args.base or ("origin/main" if args.scope == "branch" else None)
+        if base:
+            base = _safe_ref(base)
         report = build_report(
             repo,
             manifest_path,
             args.scope,
-            args.base or ("origin/main" if args.scope == "branch" else None),
+            base,
             not args.no_untracked,
         )
     except (RuntimeError, ValueError) as exc:
