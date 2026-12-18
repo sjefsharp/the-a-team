@@ -64,3 +64,10 @@ Root `AGENTS.md` rules apply. This file applies to `factory/**`.
 - **Expected outcome:** No PR merges with unresolved review threads; Codex findings are addressed or explicitly declined.
 - **Verification:** `make check-pr-comments PR=NUMBER`, native conversation resolution, PR checks.
 - **Enforcement:** native ruleset/branch protection + pre-merge script + review.
+
+### FACTORY-GOAL-001 — Delusionally ambitious goals
+- **Trigger:** When a work goal, plan, refactor, performance target, deletion, reliability change, or product-design request is being made.
+- **Action:** The agent MUST use `skills/ambitious-goals/SKILL.md` before planning and MUST output the six-line ambition contract: ambition, baseline/metric, structural move, smallest experiment, proof, and non-goals/stop. MUST NOT claim a 10x/100x improvement without a baseline and metric. MUST require an outside check and a rollback/non-goals path. MUST stop and ask for approval on destructive, external, production, or irreversible actions under `ROOT-SEC-001`.
+- **Expected outcome:** The goal is pursued at an ambitious scale while staying falsifiable, reversible where possible, and accountable.
+- **Verification:** `make test-ambitious-goals`; skill/hook tests; PR review; pilot metrics before active hook injection.
+- **Enforcement:** hook reminder in shadow, review, and CI where applicable.

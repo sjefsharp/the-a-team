@@ -1,4 +1,4 @@
-.PHONY: check-agents test-agents-md new-context budget check-root-proposal test-agents-budget check-pr-comments test-pr-comments install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication test-research-gate test-comment-policy lint-files check-comment-policy domain-docs domain-check test-domain-docs check-domain capability-check test-capability check-capability software-policy test-software-policy git-check git-check-pr git-start test-git-workflow secure-audit security-audit test-security-alerts check-security-alerts
+.PHONY: check-agents test-agents-md new-context budget check-root-proposal test-agents-budget check-pr-comments test-pr-comments install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication test-research-gate test-ambitious-goals test-comment-policy lint-files check-comment-policy domain-docs domain-check test-domain-docs check-domain capability-check test-capability check-capability software-policy test-software-policy git-check git-check-pr git-start test-git-workflow secure-audit security-audit test-security-alerts check-security-alerts
 
 OWNER ?= factory-owner
 REPO ?= sjefsharp/the-a-team
@@ -90,6 +90,11 @@ test-communication: test-text-lint test-plain-language-hook
 test-research-gate:
 	python3 -m py_compile hooks/research_gate_hook.py scripts/research_eval.py scripts/context7_probe.py scripts/test_research_gate.py
 	python3 -m unittest discover -s scripts -p 'test_research_gate.py' -v
+
+test-ambitious-goals:
+	python3 -m py_compile hooks/ambition_hook.py scripts/test_ambition_hook.py scripts/ambition_pilot.py
+	python3 -m unittest discover -s scripts -p 'test_ambition_hook.py' -v
+	python3 scripts/ambition_pilot.py
 
 test-comment-policy:
 	python3 -m py_compile scripts/comment_policy.py scripts/lint_changed.py hooks/comment_policy_hook.py scripts/test_comment_policy.py scripts/test_lint_changed.py scripts/test_comment_hook.py

@@ -520,6 +520,48 @@
       "notes": "Six-case research-gate trial and Context7 MCP check on PyYAML."
     },
     {
+      "path": "docs/factory/ambitious-goals.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/ambitious-goals.md",
+        "skills/ambitious-goals/**",
+        "hooks/ambition_hook.py",
+        "scripts/ambition_pilot.py",
+        "factory/AGENTS.md",
+        "Makefile"
+      ],
+      "sources": [
+        "docs/factory/ambitious-goals.md",
+        "skills/ambitious-goals/SKILL.md",
+        "hooks/ambition_hook.py",
+        "factory/AGENTS.md"
+      ],
+      "notes": "FACTORY-GOAL-001: ambition contract, speed/altitude/depth/range ladder, guardrails, and shadow-mode implementation."
+    },
+    {
+      "path": "docs/factory/ambitious-goals-pilot.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/ambitious-goals-pilot.md",
+        "docs/factory/ambitious-goals.md",
+        "skills/ambitious-goals/**",
+        "hooks/ambition_hook.py",
+        "scripts/ambition_pilot.py",
+        "scripts/test_ambition_hook.py"
+      ],
+      "sources": [
+        "docs/factory/ambitious-goals-pilot.md",
+        "docs/factory/ambitious-goals.md",
+        "scripts/ambition_pilot.py",
+        "scripts/test_ambition_hook.py"
+      ],
+      "notes": "Mechanism pilot results and the ten-real-task quality pilot design; active activation is gated on metrics."
+    },
+    {
       "path": "docs/factory/code-comments.md",
       "owner": "factory-owner",
       "mode": "propose",

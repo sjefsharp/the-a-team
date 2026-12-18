@@ -37,6 +37,8 @@ Initial skeleton, approved by the human principal on 2026-12-16. No product code
 21. `research-gate.md` and `research-gate-trial.md` — triggered research policy, six-case trial, Context7 check.
 22. `code-comments.md` — `CODE-COMMENT-001`, Python comment pilot, linter/hook/pre-commit design.
 23. `code-comments-trial.md` — baseline, test results, limitations, and next ratchet step.
+24. `ambitious-goals.md` and `ambitious-goals-pilot.md` — ambition contract, speed/altitude/depth/range ladder, guardrails, mechanism pilot, and quality pilot design.
+25. `ambitious-goals` skill and `ambition_hook.py` — six-line contract, ambient reminder, and 10-case mechanism pilot.
 
 Do not treat generated docs as canonical; edit the source and regenerate.
 
