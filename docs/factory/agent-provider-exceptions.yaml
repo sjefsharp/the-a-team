@@ -1,0 +1,15 @@
+version: 1
+# Audit ledger for named agents that use a paid provider.
+# Add one entry when you set ChatGPT (or another paid provider) for an agent.
+# Do not put credentials here. Use the Hermes vault/environment for secrets.
+#
+# Example:
+# agents:
+#   - agent: my-agent
+#     provider: chatgpt
+#     inventory_ref: chatgpt-provider
+#     approved_by: user
+#     approved_on: 2026-12-18
+#     cost_cap: "documented monthly cap"
+#     review_by: 2027-12-18
+agents: []

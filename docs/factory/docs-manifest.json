@@ -386,6 +386,28 @@
       "notes": "Thin orchestration skill for the read-only doc-drift phase."
     },
     {
+      "path": "docs/factory/software-policy.md",
+      "owner": "factory-owner",
+      "mode": "review",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/software-policy.md",
+        "docs/factory/software-inventory.yaml",
+        "docs/factory/agent-provider-exceptions.yaml",
+        "scripts/check_software_policy.py",
+        "scripts/test_software_policy.py",
+        "Makefile",
+        ".github/workflows/software-policy-check.yml"
+      ],
+      "sources": [
+        "docs/factory/software-policy.md",
+        "docs/factory/software-inventory.yaml",
+        "docs/factory/agent-provider-exceptions.yaml",
+        "scripts/check_software_policy.py"
+      ],
+      "notes": "Free/OSS/free-to-use policy, paid exceptions, per-agent ChatGPT rule, inventory, and provider ledger."
+    },
+    {
       "path": "docs/factory/docs-manifest.json",
       "owner": "factory-owner",
       "mode": "review",
