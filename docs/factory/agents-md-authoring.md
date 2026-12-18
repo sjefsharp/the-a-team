@@ -86,6 +86,14 @@ Every `MUST`/`SHOULD` should have a verification method and an enforcement level
 7. Run instruction evals/review for semantics; do not rely on format checks alone.
 8. Merge via worktree/PR; root baseline changes need factory-owner/architect review; high-risk baseline changes need human approval.
 
+## Progressive disclosure
+
+- Root `/AGENTS.md` is a **100-line** index: scope, commands, context table, read-next links, and non-negotiable rules.
+- Child `AGENTS.md` files are local overlays, max **80 lines**; link to the root/context cards rather than duplicating rules.
+- Bounded-context cards under `docs/agents/contexts/` are max **150 lines**. Link to `docs/domain/context-map.md` and `docs/domain/glossary.yaml`; do not duplicate terms or boundaries.
+- Use plain links and “read when” triggers. Avoid `@imports` in `AGENTS.md` because they load with the parent and defeat progressive disclosure.
+- The root context table, `docs/agents/README.md`, and `docs/domain/context-map.md` must reconcile. Every current context needs a card; every card must be indexed and rooted.
+
 ## Repository wiring
 
 Local:

@@ -9,6 +9,11 @@ status: active
 
 Root `AGENTS.md` rules apply. This file applies to `factory/**`.
 
+## Context index
+
+- `/docs/agents/README.md` for bounded-context cards.
+- `/docs/agents/contexts/factory-operations.md` for current context guidance.
+
 ## Normative rules
 
 ### FACTORY-TPL-001 — Template/version changes

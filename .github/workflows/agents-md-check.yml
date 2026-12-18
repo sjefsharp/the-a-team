@@ -17,4 +17,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Check AGENTS.md hierarchy and rules
-        run: python3 scripts/check_agents_md.py --repo .
+        run: make check-agents

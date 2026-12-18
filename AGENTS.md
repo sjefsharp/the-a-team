@@ -12,11 +12,31 @@ status: active
 This file is the baseline for all agents working in this repository. Child AGENTS.md files add local rules. See `docs/factory/agents-map.md`.
 
 ## How to use this file
+Read this and the nearest child AGENTS.md. RFC 2119 keywords apply only to normative rules. Do not duplicate rules; link. Child conflicts stop and ask; root cannot be weakened.
 
-1. Read this file and the nearest applicable child AGENTS.md before acting.
-2. In normative rules, MUST/MUST NOT means mandatory; SHOULD/SHOULD NOT means recommended with justification; MAY means optional. These keywords follow RFC 2119/8174 and apply only in normative rules.
-3. Do not duplicate rules from other files. Link to them. If a child rule conflicts with this baseline, stop and ask; this baseline cannot be weakened.
-4. Prefer root rules for universal constraints. Put local procedures in skills/runbooks and link them. Keep this file concise. For authoring/audit, use the `agents-md-steward` skill.
+## Commands
+
+- `make check-agents` — instruction hierarchy/rules.
+- `make check-security-alerts` — fail on open code scanning alerts.
+- `make check-software-policy` — paid/provider exceptions.
+- `make git-check` — workflow guardrails.
+
+## Contexts
+| Context | Agent card |
+|---|---|
+| factory-operations | [factory-operations](/docs/agents/contexts/factory-operations.md) |
+
+## Read next
+
+| If you are… | Read |
+|---|---|
+| Any task | `/docs/agents/README.md` |
+| Factory rules | `/factory/AGENTS.md` |
+| Product rules | `/products/AGENTS.md` |
+| Software/provider policy | `/docs/factory/software-policy.md` |
+| Security controls | `/docs/factory/security-baseline.md` |
+| Domain language | `/docs/domain/context-map.md` |
+| Git/PR workflow | `/docs/factory/git-workflow.md` |
 
 ## Normative rules
 

@@ -78,6 +78,58 @@
       "notes": "Product-workspace rules for briefs, risk gates, and language handling."
     },
     {
+      "path": "docs/agents/README.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/agents/**",
+        "AGENTS.md",
+        "docs/factory/agents-map.md",
+        "docs/domain/context-map.md"
+      ],
+      "sources": [
+        "docs/agents/**",
+        "AGENTS.md",
+        "docs/factory/agents-map.md",
+        "docs/domain/context-map.md"
+      ],
+      "notes": "Index and rules for bounded-context agent cards."
+    },
+    {
+      "path": "docs/agents/contexts/factory-operations.md",
+      "owner": "factory-owner",
+      "mode": "review",
+      "freshness": "on change",
+      "triggers": [
+        "docs/agents/contexts/factory-operations.md",
+        "factory/**",
+        "docs/domain/context-map.md",
+        "docs/domain/glossary.yaml"
+      ],
+      "sources": [
+        "docs/agents/contexts/factory-operations.md",
+        "docs/domain/context-map.md",
+        "docs/domain/glossary.yaml",
+        "factory/**"
+      ],
+      "notes": "Agent context card for the current factory-operations bounded context."
+    },
+    {
+      "path": "docs/agents/contexts/_template.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/agents/contexts/_template.md",
+        "docs/agents/**"
+      ],
+      "sources": [
+        "docs/agents/contexts/_template.md"
+      ],
+      "notes": "Template for future bounded-context agent cards."
+    },
+    {
       "path": "docs/factory/git-workflow.md",
       "owner": "factory-owner",
       "mode": "propose",
