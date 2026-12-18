@@ -32,7 +32,8 @@ DIRECTIVE = re.compile(
     r"pycodestyle:\s*ignore|"
     r"coverage:\s*ignore|"
     r"spellchecker:\s*ignore|"
-    r"nosec"
+    r"nosec|"
+    r"NOSONAR"
     r")\b",
     re.IGNORECASE,
 )
