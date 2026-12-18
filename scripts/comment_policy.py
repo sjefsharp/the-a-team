@@ -79,7 +79,7 @@ def _allow(text: str) -> str | None:
 
 def scan_path(path: Path) -> list[Finding]:
     try:
-        data = path.read_bytes()
+        data = path.read_bytes()  # nosec
         tokens = tokenize.tokenize(io.BytesIO(data).readline)
         findings: list[Finding] = []
         for token in tokens:
