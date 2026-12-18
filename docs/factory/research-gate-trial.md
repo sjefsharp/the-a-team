@@ -41,6 +41,8 @@ The probe used this command:
 python3 scripts/context7_probe.py --library PyYAML --question "How does safe_load work?"
 ```
 
+## Context7 behavior
+
 Context7’s own instructions are narrow. Call it before writing code, config, or commands that use a library, or before stating library API, options, defaults, limits, versions, or features. Skip it for concepts, pasted docs, reviews/edits that need no new library API, standard shell/git commands, and docs already fetched in the conversation. That supports using it as a library-doc retrieval tool, not a general research hook.
 
 Context7’s public docs describe the free tier as 1,000 API calls per month and every public library. Private repositories, team features, and extra calls are paid. Public docs refresh by popularity, and private libraries are not refreshed automatically, so Context7 is not a freshness guarantee by itself.
@@ -49,8 +51,8 @@ Context7’s public docs describe the free tier as 1,000 API calls per month and
 
 The trial supports a narrow, triggered research gate rather than always-research. Keep the skill and decision table as the authority. Keep the hook only as a keyword reminder. Use Context7 for library/framework/API questions only. Keep a separate repo freshness pipeline. Do not make always-research a global default.
 
-Activation note: I copied the hook to the Hermes hooks directory, and its trigger/dedupe tests pass. I did not add it to the global `pre_llm_call` config during this trial. That is a security-sensitive config change; activating it is a separate one-line step.
+Activation status: enabled on 2026-12-18. The hook is in the global `pre_llm_call` config with a 10-second timeout, allowlisted, and passes `hermes hooks doctor`. A synthetic “current PyYAML safe_load API” payload produced the `RESEARCH GATE` context; a triggerless local task produced no injection. It remains a keyword reminder, not a semantic router.
 
 ## Next step
 
-Run the existing six cases through normal use with the skill available and compare the research-needed calls. If the false-negative rate stays low, activate the hook; if keyword misses matter, add an explicit `research` opt-in or a semantic router before making it broader.
+Watch the next normal-use sessions for false positives on local “API”/“version” wording and false negatives on research questions without trigger words. If misses matter, add an explicit `research` opt-in or a semantic router before broadening the keyword list.

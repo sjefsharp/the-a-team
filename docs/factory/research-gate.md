@@ -24,7 +24,7 @@ Sources: <n> or none
 Confidence: high | medium | low
 ```
 
-When research is needed, cite the sources behind load-bearing claims and give a “current as of” date. When it is not needed, do not add citations for appearance. State uncertainty when the evidence is thin.
+Use sources for load-bearing claims and give a “current as of” date. Do not add citations for appearance when research is not needed. State uncertainty when the evidence is thin.
 
 ## Source hierarchy
 
@@ -42,4 +42,4 @@ Context7 is for library/framework/API documentation. It is not a general web-sea
 - `scripts/research_eval.py` holds the six trial cases.
 - `scripts/context7_probe.py` tests Context7’s MCP endpoint without installing it in Hermes.
 
-The trial lives in `research-gate-trial.md`. Activate the hook only after the trial result is reviewed; the hook is tested by stdin, not globally enabled.
+The trial lives in `research-gate-trial.md`. The global `pre_llm_call` config enables the hook as a trigger-only reminder; the skill remains the authority.
