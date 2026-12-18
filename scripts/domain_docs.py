@@ -16,6 +16,7 @@ import yaml
 
 
 ALLOWED_STATUSES = {"canonical", "proposed", "deprecated"}
+ALLOWED_CONTEXTS = {"factory-operations"}
 REQUIRED_TERM_FIELDS = ("id", "term", "definition", "context", "status", "owner")
 
 
@@ -114,6 +115,11 @@ def validate(repo: str | Path) -> tuple[list[str], str]:
                 errors.append(f"context {context_id}: missing {field}")
         if str(context.get("status") or "") not in ALLOWED_STATUSES:
             errors.append(f"context {context_id}: invalid status")
+        if context_id not in ALLOWED_CONTEXTS:
+            errors.append(
+                f"context {context_id}: not an allowed context "
+                f"(allowed: {sorted(ALLOWED_CONTEXTS)})"
+            )
 
     for item in terms:
         if not isinstance(item, dict):

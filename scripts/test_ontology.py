@@ -10,6 +10,7 @@ product-domain model notes or product terms have been introduced.
 from __future__ import annotations
 
 import unittest
+from pathlib import Path
 from typing import cast
 
 import domain_test_common as common  # noqa: E402
@@ -21,7 +22,6 @@ TERMS = cast(list[dict], VALID_GLOSSARY["terms"])
 
 
 class OntologyScopeTests(common.DomainTestBase):
-
     def test_valid_ontology_relationships_resolve(self) -> None:
         self.write_glossary(VALID_GLOSSARY)
         self.write_generated(VALID_GLOSSARY)
@@ -62,13 +62,35 @@ class OntologyScopeTests(common.DomainTestBase):
             (self.domain / "glossary.yaml").read_text(encoding="utf-8")
         )
         contexts = {
-            str(item.get("id")) for item in data.get("contexts", []) if isinstance(item, dict)
+            str(item.get("id"))
+            for item in data.get("contexts", [])
+            if isinstance(item, dict)
         }
         for item in data.get("terms", []):
             if not isinstance(item, dict):
                 continue
             self.assertIn(str(item.get("context")), contexts)
         self.assertEqual(contexts, {"factory-operations"})
+
+    @unittest.skipUnless(
+        (Path(__file__).resolve().parents[1] / "docs" / "domain" / "glossary.yaml").exists(),
+        "requires the repository glossary",
+    )
+    def test_actual_repository_scope_factory_operations_only(self) -> None:
+        repo = Path(__file__).resolve().parents[1]
+        data = yaml.safe_load(
+            (repo / "docs" / "domain" / "glossary.yaml").read_text(encoding="utf-8")
+        )
+        contexts = {
+            str(item.get("id"))
+            for item in data.get("contexts", [])
+            if isinstance(item, dict)
+        }
+        self.assertEqual(contexts, {"factory-operations"})
+        for item in data.get("terms", []):
+            if not isinstance(item, dict):
+                continue
+            self.assertEqual(str(item.get("context")), "factory-operations")
 
 
 if __name__ == "__main__":
