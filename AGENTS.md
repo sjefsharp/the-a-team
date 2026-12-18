@@ -27,6 +27,13 @@ This file is the baseline for all agents working in this repository. Child AGENT
 - **Verification:** Human approval record; tool/command gate where applicable.
 - **Enforcement:** deterministic gate for known tool patterns + human review for intent.
 
+### ROOT-SEC-002 — Code scanning gate
+- **Trigger:** At the start of a session, before a PR or merge, and after a push to `main`.
+- **Action:** The agent MUST run `make security-audit` at session start and report open code scanning alerts. It MUST run `make check-security-alerts` for the PR head before merge and for `main` after push. It MUST fix open alerts or record a dismissal with reason, owner, and expiry; an incomplete CodeQL/Analyze analysis is a failure, not a clean result. It MUST NOT merge with open alerts or an undocumented dismissal.
+- **Expected outcome:** Zero open code scanning alerts in scope, or a valid recorded dismissal; `security-gate` passes.
+- **Verification:** `make security-audit`, `make check-security-alerts`, the required `security-gate` check, and the PR template checklist.
+- **Enforcement:** required CI check; human review for dismissals.
+
 ### ROOT-EDIT-001 — Reviewed changes
 - **Action:** The agent MUST make changes in a worktree/PR and MUST NOT push directly to `main`.
 - **Verification:** branch protection/CI.
