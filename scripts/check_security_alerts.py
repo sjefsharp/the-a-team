@@ -15,35 +15,53 @@ import os
 import subprocess
 import sys
 import time
+import urllib.error
+import urllib.request
 from typing import Any
 from urllib.parse import quote
 
 DEFAULT_REPO = "sjefsharp/the-a-team"
 
 
-def _gh(args: list[str], *, check: bool = True) -> str:
-    proc = subprocess.run(["gh", *args], text=True, capture_output=True)
-    if check and proc.returncode != 0:
-        raise RuntimeError(f"gh {' '.join(args)} failed: {proc.stderr.strip()}")
-    return proc.stdout
+def _token() -> str:
+    for key in ("GITHUB_TOKEN", "GH_TOKEN"):
+        value = os.environ.get(key)
+        if value:
+            return value
+    proc = subprocess.run(["gh", "auth", "token"], text=True, capture_output=True, check=True)
+    return proc.stdout.strip()
 
 
-def _json_stream(text: str) -> list[dict[str, Any]]:
-    decoder = json.JSONDecoder()
-    index = 0
+def _api_items(path: str) -> list[dict[str, Any]]:
+    page = 1
     items: list[dict[str, Any]] = []
-    while index < len(text):
-        while index < len(text) and text[index].isspace():
-            index += 1
-        if index >= len(text):
-            break
-        value, index = decoder.raw_decode(text, index)
-        if isinstance(value, list):
-            items.extend(value)
-        elif isinstance(value, dict) and "check_runs" in value:
-            items.extend(value["check_runs"])
+    while True:
+        separator = "&" if "?" in path else "?"
+        url = f"https://api.github.com/{path}{separator}page={page}&per_page=100"
+        request = urllib.request.Request(
+            url,
+            headers={
+                "Accept": "application/vnd.github+json",
+                "Authorization": f"Bearer {_token()}",
+                "X-GitHub-Api-Version": "2022-11-28",
+            },
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+                link = response.headers.get("Link", "")
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")
+            raise RuntimeError(f"GitHub API {url} failed: {exc.code} {detail}") from exc
+        if isinstance(payload, list):
+            items.extend(payload)
+        elif isinstance(payload, dict) and "check_runs" in payload:
+            items.extend(payload["check_runs"])
         else:
-            items.append(value)
+            items.append(payload)
+        if 'rel="next"' not in link:
+            break
+        page += 1
     return [item for item in items if isinstance(item, dict)]
 
 
@@ -58,17 +76,19 @@ def fetch_alerts(
     path = f"repos/{repo}/code-scanning/alerts?state={state}&per_page=100"
     if target:
         path += f"&ref={quote(target, safe='')}"
-    return _json_stream(_gh(["api", "--paginate", path]))
+    return _api_items(path)
 
 
 def fetch_check_runs(repo: str, sha: str) -> list[dict[str, Any]]:
     path = f"repos/{repo}/commits/{sha}/check-runs?filter=latest&per_page=100"
-    return _json_stream(_gh(["api", "--paginate", path]))
+    return _api_items(path)
 
 
 def resolve_sha(repo: str, target: str) -> str:
-    payload = json.loads(_gh(["api", f"repos/{repo}/commits/{quote(target, safe='')}"]))
-    sha = payload.get("sha")
+    items = _api_items(f"repos/{repo}/commits/{quote(target, safe='')}")
+    if not items:
+        raise RuntimeError(f"could not resolve {target} to a commit")
+    sha = items[0].get("sha")
     if not sha:
         raise RuntimeError(f"could not resolve {target} to a commit SHA")
     return str(sha)
