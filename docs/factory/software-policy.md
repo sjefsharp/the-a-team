@@ -43,11 +43,11 @@ Rules:
 
 When you set ChatGPT as a provider for an agent:
 
-1. Set the provider in that Hermes profile/configuration.
-2. Add one entry to the agent ledger for that named agent.
-3. Ensure the referenced inventory item is a paid approved exception.
+1. Add a paid `chatgpt-provider` inventory item with `status: approved-exception`, per-agent scope, approval, cost cap, and review date.
+2. Set the provider in that Hermes profile/configuration.
+3. Add one ledger entry for that named agent referencing the inventory item.
 4. Run `make check-software-policy`.
-5. Commit the profile/ledger change together and open a PR.
+5. Commit the inventory/profile/ledger change together and open a PR.
 
 The ledger entry must include `agent`, `provider`, `inventory_ref`, `approved_by`, `approved_on`, `cost_cap`, and `review_by`. The agent name must not be `default`, `global`, or `*`. Do not put API keys, tokens, or connection strings in the ledger or this document.
 

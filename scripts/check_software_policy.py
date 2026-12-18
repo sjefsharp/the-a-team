@@ -127,6 +127,7 @@ def check_ledger(
         return 0
 
     seen: set[str] = set()
+    referenced: set[str] = set()
     for index, raw in enumerate(agents):
         label = f"{path}: agents[{index}]"
         if not isinstance(raw, dict):
@@ -150,6 +151,7 @@ def check_ledger(
             continue
 
         item = items[inventory_ref]
+        referenced.add(inventory_ref)
         item_cost = str(item.get("cost", "")).lower()
         item_status = str(item.get("status", "")).lower()
         if item_cost != "paid" or item_status != PAID_STATUS:
@@ -163,6 +165,15 @@ def check_ledger(
         _require(approved_on is not None and approved_on <= today, f"{label}: needs approved_on on/before {today.isoformat()}", failures)
         _require(review_by is not None and review_by >= today, f"{label}: needs a future review_by", failures)
         _require(cost_cap is not None and bool(str(cost_cap).strip()), f"{label}: needs cost_cap", failures)
+
+    paid_ids = {
+        item_id
+        for item_id, raw in items.items()
+        if str(raw.get("cost", "")).lower() == "paid"
+        and str(raw.get("status", "")).lower() == PAID_STATUS
+    }
+    for item_id in sorted(paid_ids - referenced):
+        failures.append(f"{path}: paid exception {item_id!r} has no named-agent ledger entry")
 
     return len(agents)
 

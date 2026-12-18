@@ -58,16 +58,3 @@ items:
     scope: repository
     limits: free models only; prepaid credits are not free
     evidence: OpenRouter free tier
-
-  - id: chatgpt-provider
-    name: ChatGPT provider
-    kind: model-provider
-    license: proprietary
-    cost: paid
-    status: approved-exception
-    scope: per-agent
-    limits: named agent only; no default/global; recorded cost cap and review date required
-    approved_by: user
-    approved_on: 2026-12-18
-    review_by: 2027-12-18
-    evidence: user approval for per-agent ChatGPT provider

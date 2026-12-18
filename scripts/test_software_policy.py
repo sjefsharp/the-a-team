@@ -94,6 +94,14 @@ class SoftwarePolicyTests(unittest.TestCase):
             self.assertEqual(code, 1)
             self.assertIn("needs status 'approved-exception'", output)
 
+    def test_paid_inventory_without_ledger_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_repo(root, self.base_items(), [])
+            code, output = run_policy(root)
+            self.assertEqual(code, 1)
+            self.assertIn("has no named-agent ledger entry", output)
+
     def test_paid_ledger_missing_cost_cap_fails(self) -> None:
         agents = self.base_agents()
         agents[0].pop("cost_cap")
