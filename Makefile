@@ -1,10 +1,10 @@
-.PHONY: check-agents test-agents-md new-context check-pr-comments test-pr-comments install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication domain-docs domain-check test-domain-docs check-domain capability-check test-capability check-capability software-policy test-software-policy git-check git-check-pr git-start test-git-workflow secure-audit security-audit test-security-alerts check-security-alerts
+.PHONY: check-agents test-agents-md new-context budget check-root-proposal test-agents-budget check-pr-comments test-pr-comments install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication domain-docs domain-check test-domain-docs check-domain capability-check test-capability check-capability software-policy test-software-policy git-check git-check-pr git-start test-git-workflow secure-audit security-audit test-security-alerts check-security-alerts
 
 OWNER ?= factory-owner
 REPO ?= sjefsharp/the-a-team
 export NAME SCOPE OWNS PUBLISHES CONSUMES OWNER
 
-check-agents: test-agents-md
+check-agents: test-agents-md test-agents-budget
 	python3 scripts/check_agents_md.py --repo .
 
 test-agents-md:
@@ -14,6 +14,19 @@ test-agents-md:
 new-context:
 	@test -n "$$NAME" && test -n "$$SCOPE" && test -n "$$OWNS" && test -n "$$PUBLISHES" && test -n "$$CONSUMES" || (echo "Usage: make new-context NAME=<kebab-case> SCOPE='<path/glob>' OWNS='<responsibilities>' PUBLISHES='<contracts>' CONSUMES='<external contracts>'" >&2; exit 2)
 	python3 scripts/new_agent_context.py --name "$$NAME" --scope "$$SCOPE" --owner "$$OWNER" --owns "$$OWNS" --publishes "$$PUBLISHES" --consumes "$$CONSUMES"
+
+budget:
+	python3 scripts/agents_budget.py --repo . $(if $(JSON),--json)
+
+check-root-proposal:
+	@test -n "$(PROPOSED)" || (echo "Usage: make check-root-proposal PROPOSED=<path-to-AGENTS.md>" >&2; exit 2)
+	python3 scripts/validate_root_proposal.py --repo . --proposed "$(PROPOSED)" $(if $(JSON),--json)
+
+test-agents-budget:
+	python3 -m py_compile scripts/agents_budget.py scripts/validate_root_proposal.py scripts/agents_md_rules.py
+	python3 -m unittest discover -s scripts -p 'test_agents_budget.py' -v
+	python3 -m unittest discover -s scripts -p 'test_validate_root_proposal.py' -v
+	python3 -m unittest discover -s scripts -p 'test_agents_md_budget_hook.py' -v
 
 check-pr-comments:
 	@test -n "$(PR)" || (echo "Usage: make check-pr-comments PR=<number>" >&2; exit 2)

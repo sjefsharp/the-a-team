@@ -21,18 +21,19 @@ Initial skeleton, approved by the human principal on 2026-12-16. No product code
 5. `adr/0003-capability-mapping-and-profile-autonomy.md` — capability mapping, T0/T1/T2, and creation policy.
 6. `capability-map.md` — generated capability registry, scanner, proposal, and register workflow.
 7. `../domain/README.md` — DDD-lite scope, discovery brief, provisional context map, and canonical term register.
-8. `agents-map.md` and `agents-md-authoring.md` — AGENTS.md hierarchy and authoring/review rules.
-9. `language.yaml` — factory-level terms.
-10. `communication.md` — clear-language, AI-slop, and structured next-action defaults.
-11. `git-workflow.md` — trunk-based flow, stacked PRs, `gh-stack`, chronological merges, worktree cleanup, and guardrails.
-12. `security-baseline.md` — applied and blocked `gh-secure` features, plan limits, and manual next steps.
-13. `sonarqube-cloud.md` — SonarQube Cloud Free decision, automatic-analysis check, and Free-plan limits.
-16. `software-policy.md` — free/OSS/free-to-use policy, paid exceptions, and the per-agent ChatGPT rule.
-17. `software-inventory.yaml` and `agent-provider-exceptions.yaml` — approved software inventory and paid-provider ledger.
-18. `docs/products/` — product-spec and per-product language templates.
-19. `docs-manifest.json` and `skills/doc-drift-steward/SKILL.md` — read-only documentation-drift phase 1.
-20. `todo-chatgpt-providers.md` — deferred named-agent ChatGPT setup and fill-in template.
-21. `docs/agents/README.md` and `docs/agents/contexts/` — progressive-disclosure index and bounded-context agent cards.
+8. `agents-map.md` and `agents-md-authoring.md` — AGENTS.md hierarchy and authoring/review.
+9. `agents-md-budget.md` — root budget detector, proposal validator, and hook setup.
+10. `language.yaml` — factory-level terms.
+11. `communication.md` — clear-language, AI-slop, and structured next-action defaults.
+12. `git-workflow.md` — trunk-based flow, stacked PRs, `gh-stack`, chronological merges, worktree cleanup, and guardrails.
+13. `security-baseline.md` — applied and blocked `gh-secure` features, plan limits, and manual next steps.
+14. `sonarqube-cloud.md` — SonarQube Cloud Free decision, automatic-analysis check, and Free-plan limits.
+15. `software-policy.md` — free/OSS/free-to-use policy, paid exceptions, and the per-agent ChatGPT rule.
+16. `software-inventory.yaml` and `agent-provider-exceptions.yaml` — approved software inventory and paid-provider ledger.
+17. `docs/products/` — product-spec and per-product language templates.
+18. `docs-manifest.json` and `skills/doc-drift-steward/SKILL.md` — read-only documentation-drift phase 1.
+19. `todo-chatgpt-providers.md` — deferred named-agent ChatGPT setup and fill-in template.
+20. `docs/agents/README.md` and `docs/agents/contexts/` — progressive-disclosure index and bounded-context agent cards.
 
 Do not treat generated docs as canonical; edit the source and regenerate.
 
