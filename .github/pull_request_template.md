@@ -1,3 +1,8 @@
+## Agent context
+
+- [ ] New/changed context used `make new-context`; `make check-agents` passes.
+- [ ] No separate hand edits to the card, index, root table, context map, or manifest.
+
 ## Security gate
 
 - [ ] `make security-audit` reviewed; open code scanning alerts are zero or each dismissal has a reason, owner, and expiry.

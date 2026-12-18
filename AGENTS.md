@@ -25,7 +25,6 @@ Read this and the nearest child AGENTS.md. RFC 2119 keywords apply only to norma
 | Context | Agent card |
 |---|---|
 | factory-operations | [factory-operations](/docs/agents/contexts/factory-operations.md) |
-
 ## Read next
 
 | If you are… | Read |
