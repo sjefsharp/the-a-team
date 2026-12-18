@@ -520,6 +520,83 @@
       "notes": "Six-case research-gate trial and Context7 MCP check on PyYAML."
     },
     {
+      "path": "docs/factory/code-comments.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/code-comments.md",
+        "skills/code-comments/**",
+        "hooks/comment_policy_hook.py",
+        "scripts/comment_policy.py",
+        "scripts/lint_changed.py",
+        ".githooks/pre-commit",
+        "Makefile"
+      ],
+      "sources": [
+        "docs/factory/code-comments.md",
+        "skills/code-comments/SKILL.md",
+        "hooks/comment_policy_hook.py",
+        "scripts/comment_policy.py",
+        "scripts/lint_changed.py"
+      ],
+      "notes": "CODE-COMMENT-001: default-deny low-value Python comments, allowlist, ratchet, and pilot assets."
+    },
+    {
+      "path": "skills/code-comments/SKILL.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "skills/code-comments/**",
+        "docs/factory/code-comments.md",
+        "scripts/comment_policy.py"
+      ],
+      "sources": [
+        "skills/code-comments/SKILL.md",
+        "docs/factory/code-comments.md",
+        "scripts/comment_policy.py"
+      ],
+      "notes": "Agent workflow for avoiding low-value comments and using the comment pilot."
+    },
+    {
+      "path": "hooks/comment_policy_hook.py",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "hooks/comment_policy_hook.py",
+        "scripts/comment_policy.py",
+        "docs/factory/code-comments.md"
+      ],
+      "sources": [
+        "hooks/comment_policy_hook.py",
+        "scripts/comment_policy.py",
+        "docs/factory/code-comments.md"
+      ],
+      "notes": "Post-edit hook that reports Python comment-policy findings to the agent."
+    },
+    {
+      "path": "docs/factory/code-comments-trial.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/code-comments-trial.md",
+        "docs/factory/code-comments.md",
+        "scripts/comment_policy.py",
+        "scripts/lint_changed.py",
+        "hooks/comment_policy_hook.py"
+      ],
+      "sources": [
+        "docs/factory/code-comments-trial.md",
+        "docs/factory/code-comments.md",
+        "scripts/comment_policy.py",
+        "scripts/lint_changed.py"
+      ],
+      "notes": "Baseline, test results, limitations, and next ratchet step for the Python comment pilot."
+    },
+    {
       "path": "docs/factory/docs-manifest.json",
       "owner": "factory-owner",
       "mode": "review",
