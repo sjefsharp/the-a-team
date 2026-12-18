@@ -73,9 +73,15 @@ No profile creation, credential, production, external, or spending work is propo
     - Codex review thread resolved; human review/merge approval: user, 2026-12-18.
   - Dependency: 01. Gate: low-risk unless it changes canonical semantics; human review required.
 
-- [ ] **03 — Operating Model & Artifact Contracts:** Refine the Software Delivery Operating Model to define mandatory and conditional artifacts, versioned templates, schemas, ownership, authoritative sources, handover contracts, lifecycle transitions, entry and exit criteria, and end-to-end traceability with minimal administrative overhead.
+- [x] **03 — Operating Model & Artifact Contracts:** Refine the Software Delivery Operating Model to define mandatory and conditional artifacts, versioned templates, schemas, ownership, authoritative sources, handover contracts, lifecycle transitions, entry and exit criteria, and end-to-end traceability with minimal administrative overhead.
   - Acceptance: artifact matrix and lifecycle transitions explicit; ownership and authoritative sources clear; templates/schemas versioned; overhead measured; existing capabilities reused.
   - Evidence: updated operating model, templates/schemas, traceability fixture, review.
+    - `docs/factory/OPERATING-MODEL.md` now has an artifact matrix, lifecycle transitions/handovers, authoritative sources/ownership, versioning/traceability rules, and administrative-overhead guardrails.
+    - `docs/products/BRIEF-TEMPLATE.md` adds numbered acceptance criteria (`AC-001`, ...) and evidence IDs (`TEST-001`, `REVIEW-001`, `OBS-001`, `RUN-001`) with a traceability example.
+    - `docs/factory/README.md` and `docs/factory/docs-manifest.json` are updated; `make check-agents`, `make check-capability`, `make check-domain`, `make lint-files`, `make text-lint`, and `make test-communication` pass.
+    - PR #41 checks are green, including SonarCloud, CodeQL, security-gate, domain-check, capability-check, and agents-md.
+    - Independent validation subagent `deleg_cb088b14` returned pass; the diff is docs-only with no product-specific changes or new infrastructure.
+    - Human review/merge approval: user, 2026-12-18.
   - Dependency: 01, 02. Gate: human review for operating-model change.
 
 - [ ] **04 — Requirements Engineering:** Establish a Requirements Engineering capability based on recognized standards and methodologies, including ISO/IEC/IEEE 29148 and IREB where applicable, with standardized Markdown templates for uniquely identifiable, unambiguous, testable, and traceable functional and non-functional requirements.
