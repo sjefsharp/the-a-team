@@ -408,6 +408,23 @@
       "notes": "Free/OSS/free-to-use policy, paid exceptions, per-agent ChatGPT rule, inventory, and provider ledger."
     },
     {
+      "path": "docs/factory/todo-chatgpt-providers.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/todo-chatgpt-providers.md",
+        "docs/factory/software-policy.md",
+        "docs/factory/software-inventory.yaml",
+        "docs/factory/agent-provider-exceptions.yaml"
+      ],
+      "sources": [
+        "docs/factory/todo-chatgpt-providers.md",
+        "docs/factory/software-policy.md"
+      ],
+      "notes": "Pending named-agent ChatGPT provider setup; not configured yet."
+    },
+    {
       "path": "docs/factory/docs-manifest.json",
       "owner": "factory-owner",
       "mode": "review",

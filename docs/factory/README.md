@@ -31,6 +31,7 @@ Initial skeleton, approved by the human principal on 2026-12-16. No product code
 17. `software-inventory.yaml` and `agent-provider-exceptions.yaml` — approved software inventory and paid-provider ledger.
 18. `docs/products/` — product-spec and per-product language templates.
 19. `docs-manifest.json` and `skills/doc-drift-steward/SKILL.md` — read-only documentation-drift phase 1.
+20. `todo-chatgpt-providers.md` — deferred named-agent ChatGPT setup and fill-in template.
 
 Do not treat generated docs as canonical; edit the source and regenerate.
 
@@ -82,7 +83,7 @@ make check-capability
 
 Use open source, free, or free-to-use software by default. Paid-only tools, paid subscriptions, and prepaid credits require a per-named-agent exception in `docs/factory/software-inventory.yaml` and `docs/factory/agent-provider-exceptions.yaml`, with approval, cost cap, and review date. Unknown license/cost/status fails.
 
-ChatGPT may be set as a provider for a named agent through this exception. It is not a global or default provider, and the ledger is not a credential store; use the Hermes vault/environment for secrets.
+ChatGPT may be set as a provider for a named agent through this exception. It is not a global or default provider, and the ledger is not a credential store; use the Hermes vault/environment for secrets. Per-agent setup is deferred; see `todo-chatgpt-providers.md`.
 
 Run:
 
