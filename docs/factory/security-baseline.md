@@ -17,10 +17,17 @@ Repository: `sjefsharp/the-a-team` (public). Date: 2026-12-18.
 
 - The repository was made public on 2026-12-18. Before the change, a manual history and HEAD scan for common secret patterns found no obvious credentials; no third-party scanner was installed.
 - `gh-secure` was applied. Its secret-scanning apply did not enable the base secret-scanning setting, so an explicit API patch enabled both `secret_scanning` and `secret_scanning_push_protection`.
-- Branch protection on `main` requires a pull request, dismisses stale reviews, requires conversation resolution, and blocks force-push and branch deletion. It allows 0 approving reviews so solo PRs can self-merge after green checks. Required status checks: `agents-md`, `capability-check`, `communication-check`, `domain-check`, `git-workflow`, `doc-drift`, `Analyze (actions)`, `Analyze (python)`, `CodeQL`, and `GitGuardian Security Checks`. Required checks are not strict; branches do not need to be up to date before merging.
+- Branch protection on `main` requires a pull request, dismisses stale reviews, requires conversation resolution, and blocks force-push and branch deletion. It allows 0 approving reviews so solo PRs can self-merge after green checks. Required status checks: `agents-md`, `capability-check`, `communication-check`, `domain-check`, `git-workflow`, `doc-drift`, `Analyze (actions)`, `Analyze (python)`, `CodeQL`, `GitGuardian Security Checks`, `software-policy`, and `security-gate`. Required checks are not strict; branches do not need to be up to date before merging.
 - Private vulnerability reporting is enabled on this public repository.
 - CodeQL default setup is configured, and the setup run completed successfully.
 - Dependabot alerts and security updates are enabled.
+
+## Code scanning gate
+
+- The four current open CodeQL alerts are `actions/missing-workflow-permissions` in `capability-check`, `communication-check`, `doc-drift`, and `domain`. Those workflows now declare `permissions: contents: read`.
+- `make security-audit` reports open alerts read-only. `make check-security-alerts` fails on any open alert for `main` or a PR ref.
+- `security-gate-check.yml` runs the gate on PRs and pushes to `main`. It waits for CodeQL/Analyze check runs to finish, so an incomplete analysis cannot pass as clean.
+- The required `security-gate` check runs on PRs and after merge. The PR template records the audit result. Dismissals require reason, owner, and expiry; fixable permission issues should be fixed, not dismissed.
 
 ## Notes
 

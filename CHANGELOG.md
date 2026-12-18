@@ -18,3 +18,5 @@ All notable changes to this factory workspace are recorded here. Format follows 
 - Added the free/OSS/free-to-use software policy, inventory, per-agent paid-provider ledger, CI check, and tests. ChatGPT is allowed only as a recorded per-agent exception, not a default/global provider.
 - Added `ROOT-SW-001` to `AGENTS.md` and a pending TODO for named-agent ChatGPT setup.
 - Security baseline notes for branch protection, private vulnerability reporting, and Code Scanning that could not be enabled on this private repository.
+- Fixed the four open CodeQL `actions/missing-workflow-permissions` alerts by adding least-privilege `permissions: contents: read` to the capability, communication, doc-drift, and domain workflows.
+- Added a start/session and PR/merge code scanning gate: `security-audit`, `check-security-alerts`, `security-gate-check.yml`, a PR template checklist, and baseline notes. The gate waits for CodeQL/Analyze analysis before judging a clean result and fails on open alerts.

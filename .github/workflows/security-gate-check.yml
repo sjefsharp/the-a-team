@@ -1,0 +1,32 @@
+name: security-gate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  security-events: read
+
+jobs:
+  security-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for CodeQL and check alerts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 scripts/check_security_alerts.py check \
+              --repo "$GITHUB_REPOSITORY" \
+              --sha "${{ github.event.pull_request.head.sha }}" \
+              --ref "refs/pull/${{ github.event.number }}/head"
+          else
+            python3 scripts/check_security_alerts.py check \
+              --repo "$GITHUB_REPOSITORY" \
+              --sha "${{ github.sha }}" \
+              --branch main
+          fi
