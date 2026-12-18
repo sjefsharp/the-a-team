@@ -62,7 +62,7 @@ gh stack merge <pr> --merge-method squash --yes
 4. Create/update PRs in chronological order. If a branch has no commits or no work, clean it up after confirmation instead of opening a PR.
 5. Merge bottom-up with `gh stack merge <pr> --merge-method squash --yes`.
 6. After the final merge, verify all PRs are `MERGED`.
-7. Delete remote branches, remove task worktrees, delete local branches, `git fetch --prune`, fast-forward `main`, and re-run `python3 scripts/git_workflow.py check --repo .`.
+7. Delete remote branches, remove task worktrees with `make clean-worktrees`, delete local branches, `git fetch --prune`, fast-forward `main`, and re-run `make check-clean` and `make git-check`.
 8. If any step is blocked, stop and leave a handoff note. Do not force.
 
 ## Security baseline
