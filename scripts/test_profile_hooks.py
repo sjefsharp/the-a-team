@@ -31,6 +31,10 @@ class ProfileHookTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             MODULE.validate_profile("--help")
 
+    def test_rejects_unknown_profile(self) -> None:
+        with self.assertRaises(ValueError):
+            MODULE.profile_command("unknown")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -15,11 +15,20 @@ from pathlib import Path
 DEFAULT_PROFILES = ["architect", "cos", "factory-owner", "platform", "reviewer", "swe"]
 DEFAULT_SOURCE = "default"
 PROFILE_RE = re.compile(r"^[a-z][a-z0-9-]{0,63}$")
+PROFILE_COMMANDS = {name: ["hermes", "-p", name] for name in ["default", *DEFAULT_PROFILES]}
 
 
 def validate_profile(name: str) -> None:
     if not PROFILE_RE.fullmatch(name):
         raise ValueError(f"unsafe profile name: {name!r}")
+
+
+def profile_command(name: str) -> list[str]:
+    validate_profile(name)
+    try:
+        return PROFILE_COMMANDS[name]
+    except KeyError as exc:
+        raise ValueError(f"unknown profile: {name!r}") from exc
 
 
 def run(cmd: list[str], *, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -41,8 +50,7 @@ def allowlist_path(profile: str) -> Path:
 
 
 def read_hooks(source: str) -> str:
-    validate_profile(source)
-    result = run(["hermes", "-p", source, "config", "get", "hooks"], check=False)
+    result = run(profile_command(source) + ["config", "get", "hooks"], check=False)
     if result.returncode != 0:
         raise RuntimeError(f"could not read hooks from {source}: {result.stderr.strip()}")
     return result.stdout
@@ -98,7 +106,7 @@ def merge_allowlist(profile: str, root: Path) -> int:
 
 def apply_hooks(profile: str, hooks_yaml: str) -> None:
     result = run(
-        ["hermes", "-p", profile, "config", "set", "--force", "hooks", hooks_yaml],
+        profile_command(profile) + ["config", "set", "--force", "hooks", hooks_yaml],
         check=False,
     )
     if result.returncode != 0:
@@ -106,7 +114,7 @@ def apply_hooks(profile: str, hooks_yaml: str) -> None:
 
 
 def verify(profile: str) -> list[str]:
-    result = run(["hermes", "-p", profile, "hooks", "doctor"], check=False)
+    result = run(profile_command(profile) + ["hooks", "doctor"], check=False)
     output = result.stdout + result.stderr
     problems = []
     if "not allowlisted" in output:
