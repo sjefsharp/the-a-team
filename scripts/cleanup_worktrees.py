@@ -28,14 +28,29 @@ def _worktrees(repo: Path) -> list[Path]:
     return paths
 
 
-def _result(repo: Path, extra: list[Path], applied: bool) -> dict[str, object]:
+def _result(
+    repo: Path,
+    primary: Path,
+    extra: list[Path],
+    applied: bool,
+    blocked: list[Path] | None = None,
+    removed: list[Path] | None = None,
+) -> dict[str, object]:
+    blocked = blocked or []
+    removed = removed or []
     return {
-        "ok": not extra,
+        "ok": not blocked and not extra,
         "repo": str(repo),
-        "primary": str(repo.resolve()),
+        "primary": str(primary),
         "extra_worktrees": [str(path) for path in extra],
+        "blocked_worktrees": [str(path) for path in blocked],
+        "removed_worktrees": [str(path) for path in removed],
         "applied": applied,
     }
+
+
+def _dirty(path: Path) -> bool:
+    return bool(_git(path, "status", "--porcelain").stdout.strip())
 
 
 def main() -> int:
@@ -44,7 +59,7 @@ def main() -> int:
     parser.add_argument(
         "--apply",
         action="store_true",
-        help="remove linked worktrees under the repo's worktree root",
+        help="remove clean linked worktrees under the repo worktree root",
     )
     args = parser.parse_args()
     repo = Path(args.repo).resolve()
@@ -53,26 +68,35 @@ def main() -> int:
     except subprocess.CalledProcessError:
         print(json.dumps({"ok": False, "error": "not a git worktree"}))
         return 2
-    primary = repo.resolve()
-    extra = [path for path in paths if path.resolve() != primary]
-    root = repo.parent / f"{repo.name}.worktrees"
-    removable: list[Path] = []
+    if not paths:
+        print(json.dumps({"ok": False, "error": "no worktrees"}))
+        return 2
+    primary = paths[0].resolve()
+    extra = [path.resolve() for path in paths[1:]]
+    root = primary.parent / f"{primary.name}.worktrees"
     blocked: list[Path] = []
+    removable: list[Path] = []
     for path in extra:
         try:
-            path.resolve().relative_to(root.resolve())
-            removable.append(path)
+            path.relative_to(root.resolve())
         except ValueError:
             blocked.append(path)
+            continue
+        if _dirty(path):
+            blocked.append(path)
+            continue
+        removable.append(path)
     if args.apply:
-        if blocked:
-            print(json.dumps(_result(repo, blocked, True)))
-            return 1
+        removed: list[Path] = []
         for path in removable:
-            _git(repo, "worktree", "remove", "--force", str(path))
+            _git(repo, "worktree", "remove", str(path))
+            removed.append(path)
         _git(repo, "worktree", "prune")
-    print(json.dumps(_result(repo, blocked if not args.apply else removable, args.apply)))
-    return 0 if not blocked else 1
+        remaining = [path for path in extra if path not in removed]
+        print(json.dumps(_result(repo, primary, remaining, True, blocked, removed)))
+        return 0 if not blocked and not remaining else 1
+    print(json.dumps(_result(repo, primary, extra, False, blocked, [])))
+    return 0 if not blocked and not extra else 1
 
 
 if __name__ == "__main__":
