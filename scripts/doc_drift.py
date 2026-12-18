@@ -35,14 +35,6 @@ def run_git(repo: Path, args: list[str]) -> str:
     return proc.stdout
 
 
-def _safe_ref(value: str) -> str:
-    if value.startswith("-"):
-        raise ValueError("git ref must not start with '-'")
-    if not re.fullmatch(r"[A-Za-z0-9_./-]+", value):
-        raise ValueError("git ref contains unsupported characters")
-    return value
-
-
 def _inside_repo(repo: Path, value: str, label: str) -> Path:
     candidate = Path(value).expanduser()
     if not candidate.is_absolute():
@@ -72,7 +64,7 @@ def changed_files(repo: Path, scope: str, base: str | None, include_untracked: b
         output = run_git(repo, ["diff-tree", "--root", "--no-commit-id", "--name-only", "-r", "HEAD"])
     elif scope == "branch":
         if not base:
-            raise RuntimeError("branch scope requires --base")
+            base = "origin/main"
         merge_base = run_git(repo, ["merge-base", "HEAD", base]).strip().splitlines()
         if not merge_base or not merge_base[0]:
             raise RuntimeError(f"no merge base between HEAD and {base}")
@@ -297,7 +289,6 @@ def main() -> int:
         default="worktree",
         help="what to scan (default: worktree)",
     )
-    parser.add_argument("--base", default=None, help="base ref for --scope branch (default: origin/main)")
     parser.add_argument("--format", choices=("json", "md"), default="md", help="stdout format")
     parser.add_argument("--report", default=None, help="write the report to this path as well")
     parser.add_argument("--no-untracked", action="store_true", help="exclude untracked files in worktree scope")
@@ -312,9 +303,7 @@ def main() -> int:
     try:
         repo = Path(args.repo).resolve()
         manifest_path = _inside_repo(repo, args.manifest, "--manifest")
-        base = args.base or ("origin/main" if args.scope == "branch" else None)
-        if base:
-            base = _safe_ref(base)
+        base = "origin/main" if args.scope == "branch" else None
         report = build_report(
             repo,
             manifest_path,
