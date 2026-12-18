@@ -114,7 +114,6 @@ def main() -> None:
     try:
         _gate(_payload(data))
     except Exception:
-        # Fail open; do not block the model call.
         return
 
 

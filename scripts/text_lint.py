@@ -281,10 +281,6 @@ def lint_text(text: str, max_sentence: int = 35, max_paragraph: int = 6, max_em_
                 )
             )
 
-        if len(re.findall(r"(?:^|\s)(?:[-*])\s+\*\*[^*]+\*\*:", stripped)) >= 1:
-            # A single item is not a problem; the caller checks counts below.
-            pass
-
         if QUESTION_RE.search(stripped):
             findings.append(
                 Finding(
@@ -321,7 +317,6 @@ def lint_text(text: str, max_sentence: int = 35, max_paragraph: int = 6, max_em_
                 )
             )
 
-    # Paragraph-level checks on prose text.
     prose_text = "\n".join(line for _, line in lines)
     paragraphs = [
         part.strip()
@@ -344,7 +339,6 @@ def lint_text(text: str, max_sentence: int = 35, max_paragraph: int = 6, max_em_
                 )
             )
 
-    # Multiple questions in a response.
     question_count = len(QUESTION_RE.findall(prose_text))
     if question_count > 3:
         findings.append(
@@ -357,7 +351,6 @@ def lint_text(text: str, max_sentence: int = 35, max_paragraph: int = 6, max_em_
             )
         )
 
-    # Bold-label bullet lists: at least three short labelled items.
     labelled_bullets = 0
     for _, line in lines:
         if re.match(r"^\s*[-*]\s+\*\*[^*]+\*\*:", line):
@@ -373,7 +366,6 @@ def lint_text(text: str, max_sentence: int = 35, max_paragraph: int = 6, max_em_
             )
         )
 
-    # Sort by severity, then line, then rule.
     severity_order = {"high": 0, "warning": 1, "info": 2}
     findings.sort(
         key=lambda finding: (
