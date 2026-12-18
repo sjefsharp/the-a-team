@@ -16,7 +16,7 @@ Initial skeleton, approved by the human principal on 2026-12-16. No product code
 
 1. `CHARTER.md` — purpose, principles, lifecycle, non-goals.
 2. `OWNERSHIP.md` — roles, decision rights, edit rights, high-risk rules, escalation.
-3. `OPERATING-MODEL.md` — stages, gates, monorepo boundaries, template/release strategy.
+3. `OPERATING-MODEL.md` — stages, gates, artifact contracts/handovers, template/release strategy.
 4. `adr/0001-monorepo-factory.md` — the architectural decision and consequences.
 5. `adr/0003-capability-mapping-and-profile-autonomy.md` — capability mapping, T0/T1/T2, and creation policy.
 6. `capability-map.md` — generated capability registry, scanner, proposal, and register workflow.

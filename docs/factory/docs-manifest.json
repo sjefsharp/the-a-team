@@ -208,7 +208,7 @@
         "factory/**",
         "products/**"
       ],
-      "notes": "Operating model, delegation, review, and escalation."
+      "notes": "Operating model, delegation, review, escalation, artifact contracts/handovers."
     },
     {
       "path": "docs/factory/OWNERSHIP.md",
@@ -426,7 +426,7 @@
         "docs/products/**",
         "products/**"
       ],
-      "notes": "Brief template used before product work."
+      "notes": "Brief template used before product work; includes acceptance/traceability IDs and evidence references."
     },
     {
       "path": "skills/doc-drift-steward/SKILL.md",

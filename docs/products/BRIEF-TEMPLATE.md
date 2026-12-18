@@ -65,9 +65,13 @@
 
 Each must be testable and linked to evidence (test, review, observation).
 
-1. <Given ... when ... then ...>
-2. <...>
-3. <...>
+1. `AC-001` — <Given ... when ... then ...>
+2. `AC-002` — <...>
+3. `AC-003` — <...>
+
+### Traceability
+
+Number each acceptance criterion `AC-001`, `AC-002`, ... . Record evidence IDs (`TEST-001`, `REVIEW-001`, `OBS-001`, `RUN-001`, ...) in the change set or release evidence bundle. An acceptance criterion without an evidence ID is not met. Keep `BR-001 -> AC-001 -> TEST-001 -> REVIEW-001 -> RUN-001` style links in release notes/rollback records.
 
 ## 11. Quality gates and human checkpoints
 
