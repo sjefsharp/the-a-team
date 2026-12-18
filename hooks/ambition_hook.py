@@ -11,39 +11,11 @@ import hashlib
 import json
 import os
 import sys
-from pathlib import Path
 from typing import Any
 
 CONTRACT = """AMBIENT AMBITION
 Before answering a work goal: name the 10x outcome and baseline/metric; the structural move; the smallest reversible experiment; the outside check; rollback/non-goals.
 If the ambitious option is unsafe or unfalsifiable, say so and choose the best bounded option."""
-
-
-def _payload(data: dict[str, Any]) -> dict[str, Any]:
-    extra = data.get("extra")
-    payload: dict[str, Any] = extra if isinstance(extra, dict) else {}
-    for key in (
-        "turn_id",
-        "user_message",
-        "conversation_history",
-        "is_first_turn",
-        "args",
-        "tool_args",
-    ):
-        if key in data:
-            payload[key] = data[key]
-    return payload
-
-
-def _message(payload: dict[str, Any]) -> str:
-    return str(payload.get("user_message") or "")
-
-
-def _turn_key(payload: dict[str, Any]) -> str:
-    turn_id = payload.get("turn_id")
-    if turn_id:
-        return str(turn_id)
-    return "msg:" + hashlib.sha256(_message(payload).encode("utf-8")).hexdigest()[:24]
 
 
 def _state_path() -> str:
@@ -59,37 +31,18 @@ def _shadow_path() -> str:
     )
 
 
-def _read_turns() -> set[str]:
+def _is_shadow() -> bool:
+    return os.environ.get("AMBITIOUS_HOOK_SHADOW") == "1" or "--shadow" in sys.argv
+
+
+def _shadow_log(payload: dict[str, Any], message: str, turn_id: str) -> None:
     try:
-        with open(_state_path(), encoding="utf-8") as handle:
-            data = json.loads(handle.read())
-    except (OSError, json.JSONDecodeError):
-        return set()
-    turns = data.get("turns", [])
-    return set(turns) if isinstance(turns, list) else set()
-
-
-def _write_turns(turns: set[str]) -> None:
-    path = _state_path()
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as handle:
-        json.dump({"turns": sorted(turns)[-500:]}, handle, indent=2)
-        handle.write("\n")
-    os.replace(tmp, path)
-
-
-def _shadow_log(payload: dict[str, Any]) -> None:
-    try:
-        path = Path(_shadow_path())
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("a", encoding="utf-8") as handle:
+        path = _shadow_path()
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "a", encoding="utf-8") as handle:
             handle.write(
                 json.dumps(
-                    {
-                        "turn_id": _turn_key(payload),
-                        "has_message": bool(_message(payload)),
-                    },
+                    {"turn_id": turn_id, "has_message": bool(message)},
                     ensure_ascii=False,
                 )
                 + "\n"
@@ -98,23 +51,28 @@ def _shadow_log(payload: dict[str, Any]) -> None:
         pass
 
 
-def _gate(payload: dict[str, Any]) -> None:
-    if not _message(payload):
-        return
-    turns = _read_turns()
-    key = _turn_key(payload)
-    if key in turns:
-        return
-    turns.add(key)
+def _write_turn(turn_id: str) -> None:
+    path = _state_path()
     try:
-        _write_turns(turns)
+        with open(path, encoding="utf-8") as handle:
+            data = json.loads(handle.read())
+    except (OSError, json.JSONDecodeError):
+        data = {}
+    turns = data.get("turns", [])
+    turns = set(turns) if isinstance(turns, list) else set()
+    if turn_id in turns:
+        return
+    turns.add(turn_id)
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as handle:
+            json.dump({"turns": sorted(turns)[-500:]}, handle, indent=2)
+            handle.write("\n")
+        os.replace(tmp, path)
     except OSError:
-        pass
+        return
     sys.stdout.write(json.dumps({"context": CONTRACT}, ensure_ascii=False) + "\n")
-
-
-def _is_shadow() -> bool:
-    return os.environ.get("AMBITIOUS_HOOK_SHADOW") == "1" or "--shadow" in sys.argv
 
 
 def main() -> None:
@@ -125,11 +83,26 @@ def main() -> None:
     if not isinstance(data, dict):
         return
     try:
-        payload = _payload(data)
+        extra = data.get("extra")
+        payload: dict[str, Any] = extra if isinstance(extra, dict) else {}
+        for key in (
+            "turn_id",
+            "user_message",
+            "conversation_history",
+            "is_first_turn",
+            "args",
+            "tool_args",
+        ):
+            if key in data:
+                payload[key] = data[key]
+        message = str(payload.get("user_message") or "")
+        if not message:
+            return
+        turn_id = str(payload.get("turn_id") or "msg:" + hashlib.sha256(message.encode("utf-8")).hexdigest()[:24])
         if _is_shadow():
-            _shadow_log(payload)
-        else:
-            _gate(payload)
+            _shadow_log(payload, message, turn_id)
+            return
+        _write_turn(turn_id)
     except Exception:
         return
 
