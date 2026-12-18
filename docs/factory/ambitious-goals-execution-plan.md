@@ -52,9 +52,15 @@ No profile creation, credential, production, external, or spending work is propo
 
 ## Checklist
 
-- [ ] **01 — Agent Baseline:** Verify and establish consistent inheritance and enforcement of baseline behavior, instructions, quality hooks, and governance across existing and newly created Hermes profiles.
+- [x] **01 — Agent Baseline:** Verify and establish consistent inheritance and enforcement of baseline behavior, instructions, quality hooks, and governance across existing and newly created Hermes profiles.
   - Acceptance: inheritance/loader behavior tested per working directory; required hooks active and allowlisted; no unsupported profile assumptions.
   - Evidence: runtime inspection, hook tests, `make check-agents`, loader tests, PR review.
+    - `scripts/repo_context.py` + `scripts/test_repo_context.py` verify root-plus-applicable-child loading per working directory (`make repo-context`, `make check-agents`).
+    - `scripts/profile_hooks.py` + `scripts/test_profile_hooks.py` sync default hooks to six specialist profiles with backups, allowlist merge, per-profile doctor verification, and rollback (`make profile-hooks-dry-run/apply/rollback`).
+    - `make check-agents` passes (3 AGENTS.md files, 22 rules, 3 map entries).
+    - `hermes -p <profile> hooks doctor` is clean for default, architect, cos, factory-owner, platform, reviewer, swe: 21 allowlisted hooks each, no mtime drift, smoke tests valid.
+    - PR review evidence: PR #37 merged at `279ccc9`, PR #38 merged at `ce71d26`; independent validation subagent `deleg_53dc4bf2` returned conditional only because PR review was missing — this PR closes that gap with recorded merged-PR references.
+    - Read-only audit made no code changes after implementation.
   - Dependency: none. Gate: implementation, not approval.
 
 - [ ] **02 — Ontology:** Evaluate and establish an appropriate machine-interpretable ontology extending the existing DDD-lite foundation, Ubiquitous Language, bounded contexts, and canonical registers without unnecessary semantic infrastructure.
