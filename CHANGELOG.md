@@ -15,4 +15,5 @@ All notable changes to this factory workspace are recorded here. Format follows 
 - Added `docs/factory/sonarqube-cloud.md` for SonarQube Cloud Free automatic analysis; the GitHub check is `SonarCloud Code Analysis`.
 - Fixed the open SonarQube findings: CLI path restrictions, git cwd execution, pinned/binary-only PyYAML installs, a redundant conditional, and backtracking-prone regexes; added regression tests.
 - Removed the remaining regexes from `check_agents_md.py` and dropped `--base` from `doc_drift.py` so branch scope always uses `origin/main`; this removes the tainted git argv and the remaining SonarQube finding.
+- Added the free/OSS/free-to-use software policy, inventory, per-agent paid-provider ledger, CI check, and tests. ChatGPT is allowed only as a recorded per-agent exception, not a default/global provider.
 - Security baseline notes for branch protection, private vulnerability reporting, and Code Scanning that could not be enabled on this private repository.

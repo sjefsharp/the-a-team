@@ -1,4 +1,4 @@
-.PHONY: check-agents install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication domain-docs domain-check test-domain-docs check-domain capability-check test-capability check-capability git-check git-check-pr git-start test-git-workflow secure-audit
+.PHONY: check-agents install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication domain-docs domain-check test-domain-docs check-domain capability-check test-capability check-capability software-policy test-software-policy git-check git-check-pr git-start test-git-workflow secure-audit
 
 check-agents:
 	python3 scripts/check_agents_md.py --repo .
@@ -64,3 +64,9 @@ test-capability:
 	python3 -m unittest discover -s scripts -p 'test_capability_*.py' -v
 
 check-capability: capability-check test-capability
+
+check-software-policy:
+	python3 scripts/check_software_policy.py --repo .
+
+test-software-policy:
+	python3 -m unittest discover -s scripts -p 'test_software_policy.py' -v

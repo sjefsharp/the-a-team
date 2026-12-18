@@ -1,0 +1,24 @@
+name: software-policy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  software-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML
+        run: "python3 -m pip install --disable-pip-version-check --only-binary :all: 'pyyaml==6.0.2'"
+      - name: Check software policy
+        run: make check-software-policy
+      - name: Test software policy
+        run: make test-software-policy

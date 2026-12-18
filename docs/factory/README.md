@@ -27,8 +27,10 @@ Initial skeleton, approved by the human principal on 2026-12-16. No product code
 11. `git-workflow.md` — trunk-based flow, stacked PRs, `gh-stack`, chronological merges, worktree cleanup, and guardrails.
 12. `security-baseline.md` — applied and blocked `gh-secure` features, plan limits, and manual next steps.
 13. `sonarqube-cloud.md` — SonarQube Cloud Free decision, automatic-analysis check, and Free-plan limits.
-14. `docs/products/` — product-spec and per-product language templates.
-15. `docs-manifest.json` and `skills/doc-drift-steward/SKILL.md` — read-only documentation-drift phase 1.
+16. `software-policy.md` — free/OSS/free-to-use policy, paid exceptions, and the per-agent ChatGPT rule.
+17. `software-inventory.yaml` and `agent-provider-exceptions.yaml` — approved software inventory and paid-provider ledger.
+18. `docs/products/` — product-spec and per-product language templates.
+19. `docs-manifest.json` and `skills/doc-drift-steward/SKILL.md` — read-only documentation-drift phase 1.
 
 Do not treat generated docs as canonical; edit the source and regenerate.
 
@@ -75,6 +77,21 @@ make check-capability
 ```
 
 `make check-capability` validates the registry and generated map, runs the offline scan, and runs the scanner/hook tests. The steward does not create profiles under T0. Registering a proposal records the decision; applying it writes a backup and updates the registry.
+
+## Software policy and paid exceptions
+
+Use open source, free, or free-to-use software by default. Paid-only tools, paid subscriptions, and prepaid credits require a per-named-agent exception in `docs/factory/software-inventory.yaml` and `docs/factory/agent-provider-exceptions.yaml`, with approval, cost cap, and review date. Unknown license/cost/status fails.
+
+ChatGPT may be set as a provider for a named agent through this exception. It is not a global or default provider, and the ledger is not a credential store; use the Hermes vault/environment for secrets.
+
+Run:
+
+```sh
+make check-software-policy
+make test-software-policy
+```
+
+CI runs the same check as the `software-policy` job. After merge, add `software-policy` to the required status checks on `main`.
 
 ## Git workflow and security baseline
 
