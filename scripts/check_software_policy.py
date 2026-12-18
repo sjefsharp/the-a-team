@@ -164,7 +164,7 @@ def check_ledger(
         _require(review_by is not None and review_by >= today, f"{label}: needs a future review_by", failures)
         _require(cost_cap is not None and bool(str(cost_cap).strip()), f"{label}: needs cost_cap", failures)
 
-    return 0
+    return len(agents)
 
 
 def main() -> int:
