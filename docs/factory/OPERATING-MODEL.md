@@ -41,6 +41,59 @@ Minimum: build, relevant tests, lint/format, security/dependency/secret scanning
 
 Human checkpoints by risk: production/public launch, auth/payments/privacy/security-critical changes, production data/migrations, spend/vendor commitments, deletion, external communication, legal/ethical commitments, public contract/API changes. Routine low-risk releases may be pre-approved by the factory-owner under a written policy.
 
+## Artifact contracts and handovers
+
+### Artifact matrix
+
+| Artifact | Mandatory/conditional | Owner | Authoritative source | Review/approval | Exit/handover |
+|---|---|---|---|---|---|
+| Product brief/spec | Mandatory at intake | Human sponsor, factory-owner | `products/<slug>/spec/product-brief.md` or equivalent approved spec | Human for scope/acceptance; factory-owner review | Scope, non-goals, acceptance, risk/handoff complete. Handover to discovery/design. |
+| Design notes/ADRs | Conditional at discovery/design | Architect | `adr/` and design notes | Reviewer; human for high-risk/architecture | Archetype/template/version, architecture, data/security/ops/cost choices. Handover to scaffold/generate. |
+| Template/version and product workspace/manifest | Mandatory at scaffold/generate | Factory-owner/architect for template; SWE/platform for scaffold | Template/version registry; `products/<slug>/product.yaml` or equivalent manifest | Template change: factory-owner review; scaffold: PR/reviewer | Template/version pinned, workspace/manifest generated, no secrets/build artifacts. Handover to build/test. |
+| Tests, reports, review findings | Mandatory at build/test | SWE/platform; reviewer independent | Repo tests/reports, CI evidence, review findings | Required checks; independent review | Required checks pass; review approved or change requests resolved. Handover to deploy/release or remediation. |
+| Release notes/runbook/rollback | Conditional at deploy/release | Platform; human approver by risk | Release notes, runbook, rollout/rollback plan | Risk-based human approval; independent review | Rollout/rollback plan and audit record. Handover to operate/learn. |
+| Metrics/incidents/feedback | Mandatory at operate/learn | Operator/platform; reviewer | Metrics, incidents, feedback, improvement actions | Review/improvement gate | Triage/ownership and improvement actions. Handover to improve factory. |
+| Factory ADR/template/docs/automation change | Mandatory at improve factory | Factory-owner/architect; reviewer | ADR, template/version, docs, automation, metrics | Factory review; human for high-risk/canonical changes | Decision, upgrade/backward-compat plan, verification. Handover to next improve cycle or closure. |
+
+There are no product templates/schemas in the repo yet. When introduced, apply the versioning rules below rather than creating unversioned or `latest` templates/schemas.
+
+### Lifecycle transitions and handovers
+
+| Transition | Entry criteria | Exit criteria | Handover/evidence |
+|---|---|---|---|
+| Intake -> discovery/design | Problem, users, outcome, scope/non-goals, constraints, success metrics, risk flags are known | Design/template/version choices are recommended and accepted | Product brief ID, ADR/template recommendation, risk assessment |
+| Discovery/design -> scaffold/generate | Design review and template/version choice are agreed; architecture/data/security/ops/cost choices are documented | Template/version pinned; product workspace/manifest generated and reviewable | Template/version, product workspace/manifest, design/ADR references |
+| Scaffold/generate -> build/test/validate | Generated content is reviewable and no secrets/build artifacts were committed | Build, relevant tests, lint/security checks pass; review findings resolved | Test/CI evidence, review findings, change requests |
+| Build/test/validate -> deploy/release | Required checks pass and independent review is approved for the risk level | Rollout/rollback plan is approved; audit record exists | Review approval, rollout/rollback plan, release audit |
+| Deploy/release -> operate/learn | Release is rolled out under agreed exposure/stop conditions | Operations and monitoring are observable; incidents/feedback are triaged | Runbook, metrics/incidents/feedback, ownership |
+| Operate/learn -> improve factory | Improvement actions or template/docs/automation changes are identified | Decision, verification, upgrade/backward-compat plan, and verification are recorded | ADR/metrics/change record, review approval |
+
+### Authoritative sources and ownership
+
+- `CHARTER.md` — mission, principles, lifecycle, non-goals.
+- `OPERATING-MODEL.md` — stages, gates, artifact contracts, handovers.
+- `OWNERSHIP.md` — roles, edit rights, review, escalation, change process.
+- ADRs — architecture, ontology, capability-mapping, and other significant decisions.
+- `docs/domain/glossary.yaml` — canonical domain/ubiquitous-language terms; generated Markdown is not canonical.
+- `docs/factory/capability-map.yaml` — canonical capability registry; generated map is not canonical.
+- Product spec in the product workspace — authoritative for that product’s scope/acceptance, within the factory/charter/operating model.
+- Human principal — final authority for scope/acceptance, budget/data access, high-risk/irreversible actions, and external communication.
+
+Generated artifacts (such as `ubiquitous-language.md`, `capability-map.md`, and agent maps) are not canonical; edit sources and regenerate. Significant changes need an ADR or register update in the same change set.
+
+### Versioning and traceability
+
+- Templates/schemas use immutable identifiers (`name@version` or schema ID/version). Do not use `latest`. Schema/template changes need an upgrade/migration or compatibility plan; product briefs record the pinned template/version and upgrade path.
+- Product briefs use status `draft`, `approved`, or `superseded`; significant changes need an ADR or register update where terms/models change.
+- Number acceptance criteria `AC-001`, `AC-002`, ... . Record evidence IDs (`TEST-001`, `REVIEW-001`, `OBS-001`, `RUN-001`, ...) in the change set or release evidence bundle. An acceptance criterion without evidence is not met.
+- Traceability example: `BR-001 -> AC-001 -> TEST-001 -> REVIEW-001 -> RUN-001`. Every acceptance criterion must have at least one evidence ID; release notes and rollback/rollout records reference the relevant trace.
+
+### Administrative overhead
+
+- One PR per checklist item; no new system, dashboard, or service for artifact contracts. Reuse `make check-*` and the existing manifest/drift process.
+- Record check runtime and review effort in the PR when a factory or template change is measured. Track PR count/review time/check runtime/template upgrade effort; if overhead grows, simplify the contract instead of adding layers.
+- No auto-edit or auto-merge. `review`-mode docs and canonical sources require owner/architect review; high-risk changes require human approval.
+
 ## Language and modeling
 
 Use DDD-lite. The current bounded context is `factory-operations` for the team workspace and factory lifecycle. Future product contexts are one per product when a real use case and domain owner exist. `docs/domain/glossary.yaml` is the canonical domain/ubiquitous language register; `docs/domain/ubiquitous-language.md` is generated. `docs/factory/language.yaml` remains the factory/team term register and is scoped differently. Do not impose one global product glossary across all products, and do not define product terms before a use case.
