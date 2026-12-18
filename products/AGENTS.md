@@ -36,3 +36,10 @@ Root and factory core rules apply. This file applies to `products/**`. Add a per
 - **Expected outcome:** Product terms are consistent; factory and product contexts remain distinct.
 - **Verification:** YAML/manual register check; review.
 - **Enforcement:** deterministic for register checks + human review for semantics.
+
+### PROD-CTX-001 — Product bounded-context changes
+- **Trigger:** When adding, renaming, or removing a product bounded context or agent card.
+- **Action:** The agent MUST use `make new-context NAME=KEBAB-CASE SCOPE='PATH/GLOB' OWNS='RESPONSIBILITIES' PUBLISHES='CONTRACTS' CONSUMES='EXTERNAL CONTRACTS'` and MUST NOT hand-edit the card, index, root table, context map, or manifest separately. MUST run `make check-agents` and open a PR.
+- **Expected outcome:** Product context scaffolds and all indexes reconcile; the checker and CI pass.
+- **Verification:** `make new-context`, `make check-agents`, PR checks.
+- **Enforcement:** deterministic CI + architect/factory-owner review for context-map semantics.

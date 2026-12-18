@@ -11,11 +11,11 @@ This index is the entry point for bounded-context cards. It is not a second rule
 
 ## Card rules
 
-- One card per bounded context. Use the template for future contexts.
+- One card per bounded context. Use the template for future contexts; run `make new-context` or `scripts/new_agent_context.py` to scaffold and reconcile indexes.
 - Keep cards to **150 lines**; put procedures in skills/runbooks and details in the canonical docs.
 - Link to `docs/domain/context-map.md` and `docs/domain/glossary.yaml` instead of repeating terms or boundaries.
 - State scope, owned boundaries, read-first sources, a few invariants/silent failures, and cross-boundary behavior.
-- Update `docs/domain/context-map.md`, the root context table, and `docs/factory/agents-map.md` in the same change set when a context is added or removed.
+- Use `make new-context` when adding/removing a context. Do not hand-edit the card, `docs/agents/README.md`, root `AGENTS.md` table, `docs/domain/context-map.md`, or `docs/factory/docs-manifest.json` separately.
 - No orphan cards: every card must appear in this index and the root context table.
 
 ## Maintenance

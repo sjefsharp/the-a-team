@@ -94,6 +94,21 @@ Every `MUST`/`SHOULD` should have a verification method and an enforcement level
 - Use plain links and “read when” triggers. Avoid `@imports` in `AGENTS.md` because they load with the parent and defeat progressive disclosure.
 - The root context table, `docs/agents/README.md`, and `docs/domain/context-map.md` must reconcile. Every current context needs a card; every card must be indexed and rooted.
 
+## Creating a context
+
+Use one command; do not hand-edit the scaffold:
+
+```sh
+make new-context \
+  NAME=<kebab-case> \
+  SCOPE='<path/glob>' \
+  OWNS='<core responsibilities>' \
+  PUBLISHES='<contracts/interfaces/artifacts>' \
+  CONSUMES='<external contracts/artifacts>'
+```
+
+The script creates the card from the template, adds index/root/context-map entries, adds the docs-manifest entry, and runs `make check-agents`. Keep the context-map semantics for review; mechanical reconciliation must not be manual.
+
 ## Repository wiring
 
 Local:
