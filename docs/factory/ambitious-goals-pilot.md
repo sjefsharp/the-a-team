@@ -14,7 +14,7 @@ Run: `python3 scripts/ambition_pilot.py` from the branch worktree.
 | Check | Result |
 | --- | --- |
 | Ten prompt seeds, active mode | 10/10 emitted `AMBIENT AMBITION` |
-| Ten prompt seeds, shadow mode | 10/10 logged; 0 stdout lines |
+| Ten prompt seeds, shadow mode | 10/10 logged and verified; 0 stdout lines |
 | Same-turn dedupe | 1/1 in unit tests |
 | Empty message | 1/1 no output |
 | Malformed JSON fail-open | 1/1 no output |
@@ -27,7 +27,7 @@ The ten seeds cover speed, deletion, property tests, implicit invariants, CI pip
 
 The hook finds a user turn, emits the contract once per turn, deduplicates by turn ID, records shadow decisions, and fails open on malformed input. It is a mechanism check, not evidence that ambitious prompts improve outcomes.
 
-The installed allowlist entry uses `ambition_hook.py --shadow`, so live Hermes calls run the shadow path. `hermes hooks doctor` reports the hook healthy and `hermes hooks test pre_llm_call` includes it with empty model context and a shadow log line.
+The installed allowlist entry uses `ambition_hook.py --shadow`, so live Hermes calls run the shadow path. `hermes hooks doctor` reports the hook healthy and `hermes hooks test pre_llm_call` includes it with empty model context. A direct shadow payload writes a log line.
 
 ## What this does not prove
 
