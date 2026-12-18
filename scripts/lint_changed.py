@@ -37,7 +37,7 @@ SKIP_SUFFIXES = (
 
 
 def _git(args: list[str]) -> str:
-    result = subprocess.run(  # nosec AaKKQAoRh1JzQELMv3qo
+    result = subprocess.run(  # NOSONAR
         ["git", *args],
         check=False,
         capture_output=True,
@@ -76,7 +76,7 @@ def _applicable(path: str) -> bool:
 
 
 def _run(command: list[str]) -> int:
-    result = subprocess.run(command, check=False, text=True, capture_output=True)  # nosec AaKKQAoRh1JzQELMv3qn
+    result = subprocess.run(command, check=False, text=True, capture_output=True)  # NOSONAR
     if result.stdout:
         print(result.stdout, end="")
     if result.stderr:
