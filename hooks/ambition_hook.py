@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Inject an ambition reminder or a post-research brief.
+"""Inject an ambition reminder, a post-research brief, or an automatic reframe.
 
 Fail open: a hook error must not block the model call. In shadow mode, the hook
-records the payload and emits no context. In brief mode, an explicit
+records the payload and emits no context. In reframe mode, every substantive
+user turn gets an Ambitious Reframe. In brief mode, an explicit
 research-complete marker adds an Ambitious Brief. The skill remains the authority.
 """
 
@@ -20,6 +21,9 @@ If the ambitious option is unsafe or unfalsifiable, say so and choose the best b
 
 BRIEF = """AMBITIOUS BRIEF
 Research/framing complete. Before answering: name the 10x outcome and baseline/metric; choose the structural move; define the smallest reversible experiment; name the outside check; state rollback/non-goals. Preserve all original constraints. If the ambitious option is unsafe or unfalsifiable, say so and choose the best bounded option."""
+
+REFRAME = """AMBITIOUS REFRAME
+Before answering: reframe this request in domain-specific terms. Name the 10x outcome and baseline/metric; the structural move; the smallest reversible experiment; the outside check; rollback/non-goals. Preserve original constraints. If the ambitious option is unsafe or unfalsifiable, say so and choose the best bounded option."""
 
 BRIEF_TRIGGERS = ("[[research-complete]]", "[[brief]]")
 
@@ -112,6 +116,9 @@ def main() -> None:
         turn_id = str(payload.get("turn_id") or "msg:" + hashlib.sha256(message.encode("utf-8")).hexdigest()[:24])
         if _is_shadow():
             _shadow_log(payload, message, turn_id)
+            return
+        if "--reframe" in sys.argv:
+            _write_turn(turn_id, REFRAME)
             return
         if "--brief" in sys.argv:
             if _is_brief(message):
