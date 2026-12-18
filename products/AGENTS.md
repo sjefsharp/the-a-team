@@ -9,6 +9,11 @@ status: active
 
 Root and factory core rules apply. This file applies to `products/**`. Add a per-product AGENTS.md only when product-specific rules exist.
 
+## Context index
+
+- `/docs/agents/README.md` for bounded-context cards.
+- `/docs/agents/contexts/_template.md` for future product contexts.
+
 ## Normative rules
 
 ### PROD-SPEC-001 — Brief before code

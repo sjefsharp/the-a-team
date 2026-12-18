@@ -26,7 +26,8 @@ FIELD_PREFIXES = {
 }
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 PLACEHOLDER_RE = re.compile(r"\b(TBD|TODO)\b|<(?!branch>)[^>\n]+>")
-MAX_LINES = {"/AGENTS.md": 150}
+MAX_LINES = {"/AGENTS.md": 100, "/factory/AGENTS.md": 80, "/products/AGENTS.md": 80}
+MAX_CONTEXT_LINES = 150
 
 
 class Rule(TypedDict):
@@ -96,6 +97,96 @@ def check_links(path: Path, text: str, repo: Path, issues: list[str]) -> None:
             candidate = (path.parent / target).resolve()
         if not candidate.exists():
             issues.append(f"{path}: broken link '{match.group(1)}' -> {candidate}")
+
+
+def section_lines(text: str, heading: str) -> list[str]:
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
+        if line.strip() == heading:
+            out: list[str] = []
+            for following in lines[index + 1 :]:
+                if following.startswith("## "):
+                    break
+                out.append(following)
+            return out
+    return []
+
+
+def table_links(lines: list[str], prefix: str) -> list[str]:
+    paths: list[str] = []
+    for line in lines:
+        if not line.strip().startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip("|").split("|")]
+        for cell in cells:
+            for match in LINK_RE.finditer(cell):
+                target = match.group(1).split("#", 1)[0].strip()
+                if target.startswith(prefix):
+                    paths.append(target)
+    return paths
+
+
+def check_context_docs(repo: Path, issues: list[str]) -> None:
+    agents_dir = repo / "docs/agents"
+    index = agents_dir / "README.md"
+    template = agents_dir / "contexts/_template.md"
+    root = repo / "AGENTS.md"
+    contexts_dir = agents_dir / "contexts"
+
+    for path in (index, template, root):
+        if not path.exists() or not path.is_file():
+            issues.append(f"{path}: missing required agent context/index file")
+
+    if not contexts_dir.is_dir():
+        issues.append(f"{contexts_dir}: missing contexts directory")
+        return
+
+    cards = {
+        path.relative_to(repo).as_posix()
+        for path in contexts_dir.glob("*.md")
+        if path.name != "_template.md"
+    }
+    template_rel = "docs/agents/contexts/_template.md"
+
+    if index.exists():
+        index_text = index.read_text(encoding="utf-8")
+        index_paths = {
+            (index.parent / target).resolve().relative_to(repo).as_posix()
+            for target in table_links(section_lines(index_text, "## Current contexts"), "contexts/")
+        }
+        for card in sorted(cards):
+            if card not in index_paths:
+                issues.append(f"{index}: context card not listed: {card}")
+        for target in sorted(index_paths - cards - {template_rel}):
+            if not (repo / target).exists():
+                issues.append(f"{index}: broken context link '{target}'")
+        check_links(index, index_text, repo, issues)
+
+    if root.exists():
+        root_text = root.read_text(encoding="utf-8")
+        root_paths = {
+            target.lstrip("/")
+            for target in table_links(section_lines(root_text, "## Contexts"), "/docs/agents/contexts/")
+        }
+        for card in sorted(cards):
+            if card not in root_paths:
+                issues.append(f"{root}: context card not in root table: {card}")
+        for target in sorted(root_paths - cards - {template_rel}):
+            if not (repo / target).exists():
+                issues.append(f"{root}: broken context link '{target}'")
+
+    context_map = repo / "docs/domain/context-map.md"
+    if context_map.exists():
+        for line in context_map.read_text(encoding="utf-8").splitlines():
+            if line.startswith("### "):
+                name = line[4:].split()[0].strip("*` ")
+                card = f"docs/agents/contexts/{name}.md"
+                if card not in cards:
+                    issues.append(f"{context_map}: context '{name}' has no agent card: {card}")
+
+    for path in [index, template, *sorted((contexts_dir / name for name in cards))]:
+        if path.exists() and len(path.read_text(encoding="utf-8").splitlines()) > MAX_CONTEXT_LINES:
+            issues.append(f"{path}: exceeds {MAX_CONTEXT_LINES} lines")
 
 
 def check_file(
@@ -208,6 +299,7 @@ def main() -> int:
 
     map_entries = parse_map(repo / "docs/factory/agents-map.md", repo, issues)
     mapped_paths = {path for path, _ in map_entries}
+    check_context_docs(repo, issues)
 
     agents = sorted(
         path

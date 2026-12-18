@@ -32,6 +32,7 @@ Initial skeleton, approved by the human principal on 2026-12-16. No product code
 18. `docs/products/` — product-spec and per-product language templates.
 19. `docs-manifest.json` and `skills/doc-drift-steward/SKILL.md` — read-only documentation-drift phase 1.
 20. `todo-chatgpt-providers.md` — deferred named-agent ChatGPT setup and fill-in template.
+21. `docs/agents/README.md` and `docs/agents/contexts/` — progressive-disclosure index and bounded-context agent cards.
 
 Do not treat generated docs as canonical; edit the source and regenerate.
 
