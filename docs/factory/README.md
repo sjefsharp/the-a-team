@@ -26,8 +26,9 @@ Initial skeleton, approved by the human principal on 2026-12-16. No product code
 10. `communication.md` — clear-language, AI-slop, and structured next-action defaults.
 11. `git-workflow.md` — trunk-based flow, stacked PRs, `gh-stack`, chronological merges, worktree cleanup, and guardrails.
 12. `security-baseline.md` — applied and blocked `gh-secure` features, plan limits, and manual next steps.
-13. `docs/products/` — product-spec and per-product language templates.
-14. `docs-manifest.json` and `skills/doc-drift-steward/SKILL.md` — read-only documentation-drift phase 1.
+13. `sonarqube-cloud.md` — SonarQube Cloud Free decision, automatic-analysis check, and Free-plan limits.
+14. `docs/products/` — product-spec and per-product language templates.
+15. `docs-manifest.json` and `skills/doc-drift-steward/SKILL.md` — read-only documentation-drift phase 1.
 
 Do not treat generated docs as canonical; edit the source and regenerate.
 

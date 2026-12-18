@@ -12,4 +12,5 @@ All notable changes to this factory workspace are recorded here. Format follows 
 - `commit-msg` and `pre-push` repository hooks, plus a GitHub Actions workflow check.
 - Repository made public; `gh secure status` reports all six features enabled. Secret scanning base plus push protection, CodeQL setup, and branch protection with 0 approving reviews were configured; earlier private-repo failures are superseded.
 - Branch protection requires ten stable status checks after workflow jobs were renamed to unique names.
+- Added `docs/factory/sonarqube-cloud.md` for SonarQube Cloud Free automatic analysis; the GitHub check is `SonarCloud Code Analysis`.
 - Security baseline notes for branch protection, private vulnerability reporting, and Code Scanning that could not be enabled on this private repository.
