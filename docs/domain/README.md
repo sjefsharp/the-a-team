@@ -36,6 +36,21 @@ Use the repository as canonical. A wiki is a human surface, not an authority. RA
 - Should the template catalog have its own context or stay inside factory operations?
 - When the first real use case arrives, which one workflow gets the first model note?
 
+## Ontology scope
+
+The machine-interpretable ontology for `factory-operations` is the canonical glossary:
+`docs/domain/glossary.yaml`. Terms are ontology concepts with stable IDs, contexts,
+statuses, owners, aliases, related terms, examples, and artifacts.
+`docs/domain/context-map.md` is the bounded-context relationship layer.
+`docs/factory/language.yaml` is a separate factory/team register and is not merged
+into the domain ontology.
+
+Scope decision: `factory-operations` only. No product-domain terms, product contexts,
+model notes, or web terms are added. Product contexts and terms wait for a real use
+case and domain owner. No separate ontology engine or typed fact graph is added;
+structural validation checks schema, unique IDs/names, allowed statuses, known
+contexts, and generated-file drift. See `docs/factory/adr/0004-domain-ontology-scope.md`.
+
 ## Commands
 
 ```sh
