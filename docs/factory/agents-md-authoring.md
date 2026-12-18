@@ -113,6 +113,16 @@ The script creates the card from the template, adds index/root/context-map entri
 
 Root `/AGENTS.md` is capped at 100 lines. When the cap or near-cap pressure blocks a context row, run `make budget`, use `skills/agents-md-budget` to propose a move or condense, and validate the proposal with `make check-root-proposal PROPOSED=<path>`. A safe proposal must preserve every rule ID and its `Action`, `Verification`, and `Enforcement` meaning. Apply it in a worktree, run `make check-agents`, and send the root baseline for human review. Do not delete a rule, remove blank lines to fake compression, or auto-merge a root change. See `docs/factory/agents-md-budget.md` for the hook setup.
 
+## Hermes loading
+
+Hermes loads `AGENTS.md` from cwd only; it does not inherit root/child files automatically. Use `make repo-context` to print the root plus every applicable child for the current cwd. Do not duplicate rules across a loader output.
+
+If Hermes must receive the hierarchy automatically, add a Hermes-specific loader/skill or an explicit `.hermes.md` contract. Remember `.hermes.md` wins discovery over `AGENTS.md` and walks to the git root; keep it thin and linked. Test the loader for root-only, nested child, sibling exclusion, and outside-repo failure.
+
+See `docs/factory/profile-hooks.md` for the profile hook inheritance design.
+
+`make check-agents` includes `test-repo-context` so the loader behavior stays verified.
+
 ## Repository wiring
 
 Local:
