@@ -1,4 +1,4 @@
-.PHONY: check-agents test-agents-md new-context budget check-root-proposal test-agents-budget check-pr-comments test-pr-comments install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication test-research-gate test-ambitious-goals test-comment-policy lint-files check-comment-policy domain-docs domain-check test-domain-docs check-domain capability-check test-capability check-capability software-policy test-software-policy git-check git-check-pr git-start test-git-workflow secure-audit security-audit test-security-alerts check-security-alerts
+.PHONY: check-agents test-agents-md new-context budget check-root-proposal test-agents-budget check-pr-comments test-pr-comments install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication test-research-gate test-ambitious-goals test-comment-policy lint-files check-comment-policy domain-docs domain-check test-domain-docs check-domain capability-check test-capability check-capability software-policy test-software-policy git-check git-check-pr git-start test-git-workflow clean-worktrees check-clean secure-audit security-audit test-security-alerts check-security-alerts
 
 OWNER ?= factory-owner
 REPO ?= sjefsharp/the-a-team
@@ -54,6 +54,12 @@ test-git-workflow:
 git-start:
 	@test -n "$(BRANCH)" || (echo "BRANCH is required, e.g. make git-start BRANCH=feat/git-workflow" >&2; exit 2)
 	python3 scripts/git_workflow.py start --repo . --branch "$(BRANCH)" --apply
+
+clean-worktrees:
+	python3 scripts/cleanup_worktrees.py --repo . --apply
+
+check-clean:
+	python3 scripts/cleanup_worktrees.py --repo .
 
 secure-audit:
 	gh secure status --repo sjefsharp/the-a-team
