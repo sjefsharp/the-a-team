@@ -1,49 +1,48 @@
 # Security baseline
 
-Repository: `sjefsharp/the-a-team` (private). Date: 2026-12-17.
+Repository: `sjefsharp/the-a-team` (public). Date: 2026-12-18.
 
-## Applied with `gh-secure`
+## Current status
 
-- Secret scanning push protection: `gh-secure` reported enabled on apply, but `gh secure status` still reports it as not enabled. Treat it as **unconfirmed** until the repository settings page shows it.
-- Dependabot alerts: confirmed enabled.
-- Dependabot security updates: confirmed enabled.
+`gh secure status` reports all six features enabled:
 
-Result: 2/6 features confirmed by status; 1 additional feature reported enabled by `gh-secure` but not reflected in status.
+- Branch protection
+- Private vulnerability reporting
+- Secret scanning push protection
+- Dependabot alerts
+- Dependabot security updates
+- Code Scanning / CodeQL
 
-## Could not be enabled
+## What changed
 
-- Branch protection on `main`.
-- Private vulnerability reporting.
-- Code Scanning / CodeQL default setup.
+- The repository was made public on 2026-12-18. Before the change, a manual history and HEAD scan for common secret patterns found no obvious credentials; no third-party scanner was installed.
+- `gh-secure` was applied. Its secret-scanning apply did not enable the base secret-scanning setting, so an explicit API patch enabled both `secret_scanning` and `secret_scanning_push_protection`.
+- Branch protection on `main` requires a pull request, dismisses stale reviews, requires conversation resolution, and blocks force-push and branch deletion. It allows 0 approving reviews so solo PRs can self-merge after green checks. Required status checks are not configured in legacy protection; the workflow checks are run before merge.
+- Private vulnerability reporting is enabled on this public repository.
+- CodeQL default setup is configured, and the setup run completed successfully.
+- Dependabot alerts and security updates are enabled.
 
-`gh-secure` reported failures for these on this private repository. Dry-run said they would be enabled, but the apply step failed. Treat them as not enabled. Do not claim otherwise.
+## Notes
 
-## Manual enablement attempts
+- Public exposure includes the full git history. The manual scan is not a substitute for a dedicated scanner; if a secret is found later, rotate it and treat the exposure as public.
+- Secret scanning validity checks and non-provider patterns remain disabled. They can be enabled later if the plan supports them.
+- `delete_branch_on_merge` is false; the workflow deletes branches explicitly after merge.
+- Branch protection currently requires a pull request but no status checks. Add required checks when the CI check names are stable.
 
-Attempted on 2026-12-17:
+## Earlier attempts (superseded)
 
-- Branch protection on `main`: HTTP 403, requires GitHub Pro or a public repository.
-- Private vulnerability reporting: HTTP 404; the endpoint/plan is unavailable.
-- Secret scanning push protection: HTTP 404; status still reports it as not enabled.
-- Code Scanning: not enabled; no change was made.
+Before the repository was public, these attempts failed or were unconfirmed:
 
-No settings were changed by these attempts. Treat all three blocked features as not enabled.
+- Branch protection: HTTP 403, requires GitHub Pro or a public repository.
+- Private vulnerability reporting: HTTP 404.
+- Secret scanning push protection: HTTP 404; status still reported it as not enabled.
 
-Likely causes to verify with the repository/org administrator:
-
-- Private repository plan/features for branch protection and private vulnerability reporting.
-- GitHub Secret Protection / Code Security entitlements for secret scanning and Code Scanning on a private/internal repository.
-- Organization/enterprise policy or enforced configuration.
-- Ambiguous permission or API errors, which `gh-secure` treats as blocking writes.
+No settings were changed by those earlier attempts.
 
 ## Manual next steps
 
-1. Open Settings → Rulesets / Branches for `main` and require pull requests, status checks, no force-push, and no branch deletion. Use a ruleset if available; avoid overlapping legacy branch protection.
-2. Open Security → Code scanning and set up CodeQL/default setup if the plan/entitlement allows it.
-3. Open Security → Private vulnerability reporting and enable a `SECURITY.md`/security policy if supported.
-4. Re-run `gh secure status --repo sjefsharp/the-a-team` after any manual change.
-5. Keep secret scanning push protection and Dependabot enabled; review alerts regularly.
-
-## Guardrail
-
-`gh secure --dry-run` is the default review path. Do not use `--yes` for all features on a private repository until the failed features are understood. Record before/after status and the reason for any manual change.
+1. Re-run `gh secure status --repo sjefsharp/the-a-team` after any plan/visibility change.
+2. Add required status checks to branch protection when CI check names are stable.
+3. Enable secret scanning validity checks and non-provider patterns if the plan supports them.
+4. Review public alerts and dependabot updates regularly.
+5. Keep `SECURITY.md`/private vulnerability reporting current.
