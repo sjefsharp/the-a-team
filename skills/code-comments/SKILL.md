@@ -20,7 +20,7 @@ Do not add explanatory comments. If the code needs a comment to be clear, improv
 
 Allowed comments:
 
-- Shebang, encoding/credits, and license/SPDX headers.
+- Shebang, encoding/credits, and complete leading license headers.
 - Tool directives: `# noqa`, `# type: ignore`, `# pyright: ignore`, `# pragma: no cover`, `# fmt: off/on`, `# isort: off/skip`, `# ruff: noqa`, `# flake8: noqa`, coverage/spellchecker ignores, and `# nosec`.
 - Actionable TODO/FIXME/HACK/XXX with an owner, ticket number, or link. `# TODO: fix this` is not enough.
 - Security/vulnerability notes.

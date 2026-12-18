@@ -2,7 +2,7 @@
 
 Date: 2026-12-18  
 Scope: Python-only `CODE-COMMENT-001` pilot. New Python files are strict; modified legacy files warn.  
-Status: this branch implements the pilot; the hook is installed and allowlisted in this workspace, with main deployment following merge.
+Status: this branch implements the pilot; the workspace has the hook installed and allowlisted, and main deployment follows merge.
 
 ## Baseline
 
@@ -18,7 +18,7 @@ These are legacy warnings, not a reason to block the pilot. The new pilot files 
 
 ## What is in the pilot
 
-- `scripts/comment_policy.py`: default-deny Python comment policy. Allows tool directives, actionable TODOs with owner/ticket/link, license/SPDX text, security notes, shebang/encoding, and fail-open parser errors.
+- `scripts/comment_policy.py`: default-deny Python comment policy. Allows tool directives, actionable task markers with owner/ticket/link, license/SPDX text, security notes, shebang/encoding, and fail-open parser errors.
 - `scripts/lint_changed.py`: changed-file runner. New files are strict; modified files warn. Skips vendored/generated paths. Runs ruff only when installed.
 - `hooks/comment_policy_hook.py`: post-edit findings for the agent; fail open.
 - `skills/code-comments/SKILL.md`: workflow and allowlist.
@@ -29,7 +29,7 @@ These are legacy warnings, not a reason to block the pilot. The new pilot files 
 
 ## Verification
 
-- `make test-comment-policy`: 14 tests pass across the policy, changed-file runner, and hook.
+- `make test-comment-policy`: 21 tests pass across the policy, changed-file runner, and hook.
 - `make lint-files`: passes; the pilot files introduce no new low-value comments.
 - `make check-comment-policy`: passes for this branch.
 - Hook smoke test: a low-value comment produces `COMMENT POLICY FINDINGS`; a clean/no-op file produces no output.
@@ -38,7 +38,7 @@ These are legacy warnings, not a reason to block the pilot. The new pilot files 
 
 - Python-only. No shell, YAML, JS/TS, Go, or Rust policy yet.
 - The allowlist is pattern-based, not semantic; a loaded workaround without a ticket/link triggers a finding.
-- TODO/FIXME require an owner, ticket, or link; the policy bans plain `# TODO: fix this`.
+- Task markers require an owner, ticket, or link; the policy bans a bare marker with no context.
 - No automatic comment deletion; cleanup is explicit and reviewable.
 - Ruff/shellcheck/yamllint are not installed in this environment, so the pilot does not exercise them.
 

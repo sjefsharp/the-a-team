@@ -58,6 +58,28 @@ class CommentPolicyTests(unittest.TestCase):
         self.write("# SPDX-License-Identifier: MIT\n# SECURITY: validate input\nx = 1\n")
         self.assertEqual(self.run_policy().returncode, 0)
 
+    def test_allows_encoding_cookies(self) -> None:
+        self.write("# coding: utf-8\nx = 1\n")
+        self.assertEqual(self.run_policy().returncode, 0)
+        self.write("# -*- coding: utf-8 -*-\nx = 1\n")
+        self.assertEqual(self.run_policy().returncode, 0)
+
+    def test_allows_license_header_continuation(self) -> None:
+        self.write(
+            "# Copyright 2026 Example\n"
+            "# Permission is hereby granted, free of charge, to any person obtaining a copy\n"
+            "# THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND\n"
+            "x = 1\n"
+        )
+        self.assertEqual(self.run_policy().returncode, 0)
+
+    def test_allows_referenced_workaround(self) -> None:
+        self.write(
+            "# Workaround: avoid the old API https://example.com/issues/123\n"
+            "x = 1\n"
+        )
+        self.assertEqual(self.run_policy().returncode, 0)
+
     def test_json_format(self) -> None:
         self.write("x = 1  # obvious\n")
         result = self.run_policy("--format", "json")

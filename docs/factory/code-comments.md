@@ -11,7 +11,7 @@ review: 2027-01-17
 
 - Default: no explanatory comments.
 - Prefer better names, extraction, type hints, and public API docstrings.
-- Allow tool directives, actionable TODOs with an owner/ticket/link, license/SPDX text, security notes, and non-obvious workarounds with a reference.
+- Allow tool directives, actionable task markers with an owner/ticket/link, complete leading license headers, security notes, and non-obvious workarounds with a reference.
 - Ban comments that restate code, commented-out code, decorative banners, and filler.
 - Private filler docstrings are also out of scope; public API docstrings remain useful documentation.
 - Ratchet: new files strict; modified legacy files warn until cleaned.
