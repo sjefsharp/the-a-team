@@ -26,6 +26,12 @@ Non-goals/stop: [what not to do; when to stop]
 
 If the ambitious option is unsafe, unfalsifiable, or too expensive to measure, say so and choose the best bounded option. Ambition includes knowing when not to be delusional.
 
+## Auto-reframe mode
+
+Use this when the user wants the hook to reframe automatically, without a marker. The hook must be in `--reframe` mode. It then appends an `AMBITIOUS REFRAME` block to every substantive user turn: reframe the request in domain-specific terms, name the 10x outcome and baseline/metric, choose the structural move, define the smallest reversible experiment, name the outside check, and state rollback/non-goals.
+
+The hook appends an instruction; it cannot rewrite the user's text or guarantee domain vocabulary. If literal prompt rewriting is required, use a separate model pass. The six-line contract remains the planning gate.
+
 ## A-mode brief
 
 Use this after research and framing are complete. The hook must be in `--brief` mode and the user message must contain `[[research-complete]]` or `[[brief]]`. The hook then appends an `AMBITIOUS BRIEF` block: 10x outcome, baseline/metric, structural move, smallest reversible experiment, outside check, and rollback/non-goals.
