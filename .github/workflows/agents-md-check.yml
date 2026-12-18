@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  check:
+  agents-md:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
