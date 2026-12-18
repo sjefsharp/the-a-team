@@ -1,5 +1,5 @@
 ---
-status: design-only
+status: implemented
 owner: factory-owner
 review: 2026-12-18
 ---
@@ -47,4 +47,16 @@ Use option 1 with a dry-run-first bootstrap.
 
 ## Status
 
-Design only for this item. Implementation should be a separate dedicated PR after this design is reviewed.
+Implemented. `scripts/profile_hooks.py` copies the default hook mapping into each profile and merges the root allowlist entries. All seven profiles report `All shell hooks look healthy`.
+
+Usage:
+
+```sh
+make profile-hooks-dry-run
+make profile-hooks-apply
+make profile-hooks-rollback
+```
+
+`apply` backs up each profile config/allowlist under `~/.hermes/backups/profile-hooks/<timestamp>/`, runs `hermes -p <profile> config set --force hooks ...`, merges allowlist entries, and verifies with `hermes -p <profile> hooks doctor`. It applies one profile at a time and stops on failure. `--only <profile>` limits the run.
+
+Rollback restores the latest timestamped backups for the selected profiles.
