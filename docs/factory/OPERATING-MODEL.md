@@ -186,7 +186,7 @@ Status: accepted by human principal. Final baseline commit: `7674ee9` (item 10 m
 | Item | PR | Commit | Scope |
 |------|-----|--------|-------|
 | 01 | #62 | `1b28f04` | Runtime approval guardrail (`deny`) |
-| 02 | #63 | `4f2d135` | Product-engineering accessibility/responsive checks |
+| 02 | #63 | `4d6c229` | Product-engineering accessibility/responsive checks |
 | 03 | #64 | `347a818` | Role & decision-rights model documentation |
 | 04 | #65 | `138933e` | Capability coverage & responsibility boundaries |
 | 05 | #66 | `f1b0bc2` | Security trust-boundary risk record |
