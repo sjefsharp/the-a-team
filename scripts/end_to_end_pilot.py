@@ -17,9 +17,10 @@ from pathlib import Path
 DEFAULT_COMMANDS = [
     {
         "stage": "Intake & acceptance criteria",
-        "command": ["git", "status", "--short"],
+        "command": ["git", "status", "--porcelain"],
         "evidence_id": "RUN-004",
-        "notes": "Working tree clean before the pilot; no uncommitted planning or migration artifacts.",
+        "notes": "Working tree clean and git status --porcelain output empty before the pilot.",
+        "require_clean_worktree": True,
     },
     {
         "stage": "Requirements / specification / design",
@@ -91,6 +92,9 @@ def build_evidence(
     failed = 0
     for step in steps:
         result = run_command(step["command"], repo)
+        if step.get("require_clean_worktree") and result["stdout_tail"].strip():
+            result["passed"] = False
+            result["notes"] = (result.get("notes", "") + " — dirty worktree status output present").strip(" —")
         total_elapsed += result["elapsed_seconds"]
         if not result["passed"]:
             failed += 1
