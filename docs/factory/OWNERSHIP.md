@@ -11,6 +11,10 @@
 | **SWE** | Assigned product/code work | Implement/tests/docs within the assigned scope | Block/ask on ambiguity, out-of-scope, or high-risk changes |
 | **Platform** | CI/CD, infrastructure, observability, security/ops within scope | Execute/infrastructure changes within the assigned scope | No production credentials/direct deploy without approval |
 | **Reviewer** | Independent verification, security/quality/ops review | Approve/request changes | No implementation edits unless separately assigned |
+| **Product Designer** | User-experience design, interaction states, accessibility/responsive prototypes | Design; hands traceable design decisions to engineering | Pilot scope; no user outreach/public sharing/sensitive data without human approval |
+| **Requirements Engineer** | Requirements elicitation, acceptance criteria, traceability | Requirements spec and acceptance criteria; traceability to design/evidence | Scope/acceptance approval with owner |
+| **Quality Engineer** | Cross-cutting test strategy, shared fixtures, acceptance/regression automation | Test strategy and reliability; builders own tests with their changes | No self-review as independent reviewer |
+| **Security Engineer** | Defensive threat modeling, security requirements/controls, alert triage, remediation evidence | Defensive controls; production/credentials/access rights changes require human approval | Defensive analysis/remediation only; no exploit development/intrusion |
 
 ## High-risk / human-approval examples
 

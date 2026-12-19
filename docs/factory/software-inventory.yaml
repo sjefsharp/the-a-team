@@ -58,3 +58,34 @@ items:
     scope: repository
     limits: free models only; prepaid credits are not free
     evidence: OpenRouter free tier
+  - id: openai-codex-provider
+    name: OpenAI Codex provider
+    kind: service
+    license: proprietary
+    cost: paid
+    status: approved-exception
+    scope: per-agent
+    limits: paid provider; per-named-agent exception required; not global/default
+    evidence: OpenAI Codex paid tier
+    approved_by: user
+    approved_on: "2026-12-19"
+    cost_cap: "$50/month"
+    review_by: "2027-12-19"
+  - id: gemini-provider
+    name: Google Gemini provider
+    kind: service
+    license: free-to-use
+    cost: free
+    status: approved
+    scope: repository
+    limits: free tier available; paid tier has different data-use terms
+    evidence: Google Gemini free tier
+  - id: nvidia-glm-provider
+    name: NVIDIA GLM provider
+    kind: service
+    license: free-to-use
+    cost: free
+    status: approved
+    scope: repository
+    limits: free prototyping endpoint; credentials alone establish neither tier nor quota
+    evidence: NVIDIA GLM endpoint free prototyping
