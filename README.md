@@ -33,6 +33,7 @@ Root/child `AGENTS.md` files define agent behavior; `docs/factory/agents-map.md`
 19. `docs/factory/PR-DESCRIPTIONS.md` — concise accessible visual-first PR description template with impact, risk, validation, residual risk, rollback, and compliance-checklist guidance.
 20. `docs/factory/AGENT-CUSTOMIZATION.md` — agent customization architecture for structuring, versioning, governing, discovering, composing, and distributing customizations.
 21. `docs/factory/AGENT-EVALUATION.md` — agent evaluation and continuous improvement: evaluation plan, metrics, drift/conflict detection, evidence retention, and review gate.
+22. `docs/factory/END-TO-END-PILOT.md` — minimal end-to-end factory validation pilot protocol, evidence bundle, cost/time record, and review gate.
 
 ## Current focus
 

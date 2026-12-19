@@ -263,3 +263,12 @@ check-software-policy:
 
 test-software-policy:
 	python3 -m unittest discover -s scripts -p 'test_software_policy.py' -v
+
+test-end-to-end-pilot:
+	python3 -m py_compile scripts/end_to_end_pilot.py scripts/test_end_to_end_pilot.py
+	python3 -m unittest discover -s scripts -p 'test_end_to_end_pilot.py' -v
+
+check-end-to-end-pilot: test-end-to-end-pilot
+	python3 scripts/end_to_end_pilot.py
+
+end-to-end-pilot: check-end-to-end-pilot

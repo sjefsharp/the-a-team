@@ -87,6 +87,7 @@ There are no product templates/schemas in the repo yet. When introduced, apply t
 - Concise accessible visual-first PR description template with impact, risk, validation, residual risk, rollback, and compliance-checklist guidance — see `PR-DESCRIPTIONS.md`.
 - Agent customization architecture for structuring, versioning, governing, discovering, composing, and distributing customizations — see `AGENT-CUSTOMIZATION.md`.
 - Agent evaluation and continuous improvement: evaluation plan, metrics, drift/conflict detection, evidence retention, and review gate — see `AGENT-EVALUATION.md`.
+- End-to-end factory validation pilot: minimal end-to-end validation protocol, evidence bundle, cost/time record, and review gate — see `END-TO-END-PILOT.md`.
 - Human principal — final authority for scope/acceptance, budget/data access, high-risk/irreversible actions, and external communication.
 
 Generated artifacts (such as `ubiquitous-language.md`, `capability-map.md`, and agent maps) are not canonical; edit sources and regenerate. Significant changes need an ADR or register update in the same change set.
