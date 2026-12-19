@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Validate an Agent Evaluation example and report fixture.
 
-This is a structural check. It does not prove semantic completeness or
-effectiveness; it checks that the evaluation plan, metrics, drift/conflict
-detection, evidence retention, and review gate are declared and non-empty.
+Structural check only. It does not prove effectiveness; it verifies that the
+evaluation plan, metrics, drift/conflict detection, evidence retention, and
+review gate are declared and non-empty.
 """
 
 from __future__ import annotations
@@ -42,33 +42,13 @@ REQUIRED_SECTIONS = (
     "## Administrative overhead and reuse",
     "## Validation",
 )
-NON_EMPTY_SECTIONS = (
-    "## Evaluation plan",
-    "## Metrics",
-    "## Drift detection",
-    "## Conflict detection",
-    "## Evidence retention",
-    "## Review gate",
-    "## Administrative overhead and reuse",
-    "## Validation",
-)
 
 
-def section_text(text: str, heading: str) -> str:
-    lines = text.splitlines()
-    start: int | None = None
-    for index, line in enumerate(lines):
-        if line.strip() == heading:
-            start = index + 1
-            break
-    if start is None:
+def section_body(text: str, heading: str) -> str:
+    parts = text.split(heading + "\n", 1)
+    if len(parts) < 2:
         return ""
-    parts: list[str] = []
-    for line in lines[start:]:
-        if line.strip().startswith("## "):
-            break
-        parts.append(line)
-    return "\n".join(parts).strip()
+    return parts[1].split("\n## ", 1)[0].strip()
 
 
 def validate_spec(text: str, repo: str | Path = ".") -> list[str]:
@@ -103,16 +83,13 @@ def validate_spec(text: str, repo: str | Path = ".") -> list[str]:
             errors.append(f"{field} must not be empty")
 
     sample_report = metadata.get("Sample Report", "").strip()
-    if sample_report:
-        report_path = Path(repo) / sample_report
-        if not report_path.exists():
-            errors.append(f"sample report not found: {sample_report}")
+    if sample_report and not (Path(repo) / sample_report).exists():
+        errors.append(f"sample report not found: {sample_report}")
 
     for heading in REQUIRED_SECTIONS:
-        if f"\n{heading}\n" not in f"\n{text}\n":
+        if heading not in text:
             errors.append(f"missing section: {heading}")
-    for heading in NON_EMPTY_SECTIONS:
-        if not section_text(text, heading):
+        elif not section_body(text, heading):
             errors.append(f"{heading} must not be empty")
 
     return errors
