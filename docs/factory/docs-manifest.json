@@ -1048,6 +1048,47 @@
         "scripts/pr_artifacts_docs.py"
       ],
       "notes": "Valid PR artifact index and evidence schema fixture used by make check-pr-artifacts."
+    },
+    {
+      "path": "docs/factory/PR-DESCRIPTIONS.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/PR-DESCRIPTIONS.md",
+        "docs/factory/pr-description-example.md",
+        "scripts/pr_descriptions_docs.py",
+        "scripts/test_pr_descriptions_docs.py",
+        "docs/factory/PR-ARTIFACTS.md",
+        "docs/factory/INDEPENDENT-VERIFICATION.md",
+        "Makefile",
+        ".github/workflows/pr-descriptions-check.yml"
+      ],
+      "sources": [
+        "docs/factory/PR-DESCRIPTIONS.md",
+        "docs/factory/pr-description-example.md",
+        "scripts/pr_descriptions_docs.py",
+        "scripts/test_pr_descriptions_docs.py",
+        "docs/factory/PR-ARTIFACTS.md",
+        "docs/factory/INDEPENDENT-VERIFICATION.md"
+      ],
+      "notes": "Concise accessible visual-first PR description template with risk, validation, residual risk, rollback, and compliance-checklist guidance."
+    },
+    {
+      "path": "docs/factory/pr-description-example.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/pr-description-example.md",
+        "scripts/pr_descriptions_docs.py",
+        "Makefile"
+      ],
+      "sources": [
+        "docs/factory/pr-description-example.md",
+        "scripts/pr_descriptions_docs.py"
+      ],
+      "notes": "Valid visual-first PR description fixture used by make check-pr-descriptions."
     }
   ]
 }

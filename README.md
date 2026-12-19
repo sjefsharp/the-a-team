@@ -30,6 +30,7 @@ Root/child `AGENTS.md` files define agent behavior; `docs/factory/agents-map.md`
 16. `docs/factory/PDD.md` — proof-driven development evaluation scoping, PDD IDs, conclusions, and validation.
 17. `docs/factory/INDEPENDENT-VERIFICATION.md` — independent review route, self-merge limits, risk-based quality gates, and auditable acceptance evidence.
 18. `docs/factory/PR-ARTIFACTS.md` — pull request artifact sources and lifecycle, privacy constraints, and evidence schema.
+19. `docs/factory/PR-DESCRIPTIONS.md` — concise accessible visual-first PR description template with impact, risk, validation, residual risk, rollback, and compliance-checklist guidance.
 
 ## Current focus
 

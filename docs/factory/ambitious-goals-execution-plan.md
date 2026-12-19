@@ -149,7 +149,7 @@ No profile creation, credential, production, external, or spending work is propo
   - Evidence: sample artifacts, CI/run evidence, privacy check, review.
   - Dependency: 11. Gate: high-risk if screenshots/artifacts expose sensitive data; explicit approval required.
 
-- [ ] **13 — Visual Pull Request Descriptions:** Establish concise, accessible, visual-first PR descriptions that minimize human review effort while clearly communicating purpose, change impact, blast radius, risk, validation status, residual risks, and rollback options.
+- [x] **13 — Visual Pull Request Descriptions:** Establish concise, accessible, visual-first PR descriptions that minimize human review effort while clearly communicating purpose, change impact, blast radius, risk, validation status, residual risks, and rollback options.
   - Acceptance: template and accessibility checks defined; visual impact and risk decisions explicit; existing compliance checklist not replaced without evidence.
   - Evidence: template, example PR, lint/review evidence, review.
   - Dependency: 11, 12. Gate: low-risk unless PR policy is mandatory.
