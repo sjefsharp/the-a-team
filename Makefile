@@ -181,6 +181,13 @@ test-architecture-governance:
 check-architecture-governance: test-architecture-governance
 	python3 scripts/architecture_governance_docs.py
 
+test-bdd:
+	python3 -m py_compile scripts/bdd_docs.py scripts/test_bdd_docs.py
+	python3 -m unittest discover -s scripts -p 'test_bdd_docs.py' -v
+
+check-bdd: test-bdd
+	python3 scripts/bdd_docs.py
+
 capability-check:
 	python3 scripts/capability_map.py validate --repo .
 	python3 scripts/capability_map.py scan --repo . --offline --format md

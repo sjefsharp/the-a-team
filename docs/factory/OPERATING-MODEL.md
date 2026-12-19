@@ -79,6 +79,7 @@ There are no product templates/schemas in the repo yet. When introduced, apply t
 - Product spec in the product workspace — authoritative for that product’s scope/acceptance, within the factory/charter/operating model; see `SPEC-DRIVEN-PROCESS.md` for versioning, change flow, and acceptance mapping.
 - Product engineering design/implementation/acceptance fixture — evidence for capability/workflow validation; see `PRODUCT-ENGINEERING.md`.
 - Architecture principles, ADR/contract governance, quality attributes, and fitness functions — see `ARCHITECTURE-GOVERNANCE.md`.
+- Behavior-Driven Development scenarios and requirements-to-evidence traceability — see `BDD.md`.
 - Human principal — final authority for scope/acceptance, budget/data access, high-risk/irreversible actions, and external communication.
 
 Generated artifacts (such as `ubiquitous-language.md`, `capability-map.md`, and agent maps) are not canonical; edit sources and regenerate. Significant changes need an ADR or register update in the same change set.
