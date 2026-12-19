@@ -10,7 +10,8 @@ import re
 import sys
 from pathlib import Path
 
-from table_docs import append_missing, append_undeclared, id_set, parse_metadata, parse_table
+from table_docs import append_missing, parse_metadata
+import common_validator
 
 METADATA_KEYS = (
     "Name",
@@ -26,13 +27,11 @@ METADATA_KEYS = (
     "Evidence",
 )
 
-VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
 ADR_RE = re.compile(r"\bADR-\d{4}\b")
 PRIN_RE = re.compile(r"\bPRIN-\d{3}\b")
 CONT_RE = re.compile(r"\bCONT-\d{3}\b")
 FIT_RE = re.compile(r"\bFIT-\d{3}\b")
 EVIDENCE_RE = re.compile(r"\b(?:TEST|REVIEW|OBS|RUN)-\d{3}\b")
-STATUSES = {"pass", "fail", "not-applicable"}
 
 ARCH_TRACE_HEADER = [
     "Architecture Decision ID",
@@ -48,103 +47,101 @@ FIT_HEADER = [
     "Evidence IDs",
 ]
 
+ID_PATTERNS = {
+    "architecture decisions": (ADR_RE, "Architecture Decisions"),
+    "principle IDs": (PRIN_RE, "Principle IDs"),
+    "contract IDs": (CONT_RE, "Contract IDs"),
+    "fitness functions": (FIT_RE, "Fitness Functions"),
+    "evidence": (EVIDENCE_RE, "Evidence"),
+}
+ID_MESSAGES = {
+    "architecture decisions": "Architecture Decisions must include at least one ADR-####",
+    "principle IDs": "Principle IDs must include at least one PRIN-###",
+    "contract IDs": "Contract IDs must include at least one CONT-###",
+    "fitness functions": "Fitness Functions must include at least one FIT-###",
+    "evidence": "Evidence must include at least one TEST-###/REVIEW-###/OBS-###/RUN-###",
+}
+
 
 def validate_spec(text: str) -> list[str]:
     errors: list[str] = []
     metadata = parse_metadata(text)
+    errors.extend(common_validator.metadata_errors(metadata, METADATA_KEYS))
+    errors.extend(common_validator.version_status_errors(metadata))
 
-    for key in METADATA_KEYS:
-        if key not in metadata or not metadata[key]:
-            errors.append(f"missing metadata: {key}")
+    declared = common_validator.declared_ids(metadata, ID_PATTERNS)
+    declared_by_column = {
+        "Principle IDs": declared["principle IDs"],
+        "Contract IDs": declared["contract IDs"],
+        "Evidence IDs": declared["evidence"],
+        "Fitness Functions": declared["fitness functions"],
+    }
+    errors.extend(common_validator.at_least_one_errors(declared, ID_MESSAGES))
 
-    version = metadata.get("Version", "")
-    if version and not VERSION_RE.match(version):
-        errors.append(f"Version must be major.minor.patch: {version}")
-
-    status = metadata.get("Status", "").strip("`")
-    if status and status not in {"draft", "approved", "superseded"}:
-        errors.append(
-            "Status must be one of draft, approved, superseded: "
-            f"{status}"
+    arch_errors, seen_adrs, mapped_arch = common_validator.table_rows_errors(
+        text,
+        ARCH_TRACE_HEADER,
+        {
+            "Principle IDs": PRIN_RE,
+            "Contract IDs": CONT_RE,
+            "Evidence IDs": EVIDENCE_RE,
+        },
+        declared_by_column,
+        row_label="architecture traceability",
+        primary_column="Architecture Decision ID",
+        primary_pattern=ADR_RE,
+        required_columns=("Principle IDs", "Contract IDs", "Evidence IDs"),
+    )
+    errors.extend(arch_errors)
+    append_missing(
+        errors,
+        "architecture decisions",
+        declared["architecture decisions"],
+        seen_adrs or set(),
+        source="traceability table",
+    )
+    for label, column in (
+        ("principle IDs", "Principle IDs"),
+        ("contract IDs", "Contract IDs"),
+        ("evidence", "Evidence IDs"),
+    ):
+        append_missing(
+            errors,
+            label,
+            declared[label],
+            mapped_arch[column],
+            source="traceability table",
         )
 
-    declared_adrs = id_set(ADR_RE, metadata.get("Architecture Decisions", ""))
-    declared_prins = id_set(PRIN_RE, metadata.get("Principle IDs", ""))
-    declared_contracts = id_set(CONT_RE, metadata.get("Contract IDs", ""))
-    declared_fits = id_set(FIT_RE, metadata.get("Fitness Functions", ""))
-    declared_evidence = id_set(EVIDENCE_RE, metadata.get("Evidence", ""))
-
-    if not declared_adrs:
-        errors.append("Architecture Decisions must include at least one ADR-####")
-    if not declared_prins:
-        errors.append("Principle IDs must include at least one PRIN-###")
-    if not declared_contracts:
-        errors.append("Contract IDs must include at least one CONT-###")
-    if not declared_fits:
-        errors.append("Fitness Functions must include at least one FIT-###")
-    if not declared_evidence:
-        errors.append("Evidence must include at least one TEST-###/REVIEW-###/OBS-###/RUN-###")
-
-    arch_rows, arch_errors = parse_table(text, ARCH_TRACE_HEADER)
-    errors.extend(arch_errors)
-    if arch_rows:
-        seen_adrs: set[str] = set()
-        for row in arch_rows:
-            if "__column_error__" in row:
-                errors.append("architecture traceability row has the wrong number of columns")
-                continue
-            adr_id = row["Architecture Decision ID"]
-            if not ADR_RE.fullmatch(adr_id):
-                errors.append(f"Architecture Decision ID must be ADR-####: {adr_id}")
-            if adr_id in seen_adrs:
-                errors.append(f"duplicate Architecture Decision ID: {adr_id}")
-            seen_adrs.add(adr_id)
-
-            row_prins = id_set(PRIN_RE, row["Principle IDs"])
-            row_contracts = id_set(CONT_RE, row["Contract IDs"])
-            row_evidence = id_set(EVIDENCE_RE, row["Evidence IDs"])
-            append_undeclared(errors, "principle", row_prins, declared_prins, prefix="architecture traceability row")
-            append_undeclared(errors, "contract", row_contracts, declared_contracts, prefix="architecture traceability row")
-            append_undeclared(errors, "evidence", row_evidence, declared_evidence, prefix="architecture traceability row")
-            if not row_prins or not row_contracts or not row_evidence:
-                errors.append(
-                    f"architecture traceability row {adr_id}: principle, contract, and evidence columns must contain IDs"
-                )
-
-        append_missing(errors, "architecture decisions", declared_adrs, seen_adrs, source="traceability table")
-
-    fit_rows, fit_errors = parse_table(text, FIT_HEADER)
+    fit_errors, seen_fits, mapped_fit = common_validator.table_rows_errors(
+        text,
+        FIT_HEADER,
+        {
+            "Evidence IDs": EVIDENCE_RE,
+        },
+        declared_by_column,
+        row_label="fitness function",
+        primary_column="Fitness Function ID",
+        primary_pattern=FIT_RE,
+        required_columns=("Quality Attribute", "Definition", "Evidence IDs"),
+        status_column="Status",
+        statuses=common_validator.FIT_STATUSES,
+    )
     errors.extend(fit_errors)
-    if fit_rows:
-        seen_fits: set[str] = set()
-        for row in fit_rows:
-            if "__column_error__" in row:
-                errors.append("fitness function row has the wrong number of columns")
-                continue
-            fit_id = row["Fitness Function ID"]
-            if not FIT_RE.fullmatch(fit_id):
-                errors.append(f"Fitness Function ID must be FIT-###: {fit_id}")
-            if fit_id in seen_fits:
-                errors.append(f"duplicate Fitness Function ID: {fit_id}")
-            seen_fits.add(fit_id)
-            if not row["Quality Attribute"].strip():
-                errors.append(f"fitness function row {fit_id}: Quality Attribute must not be empty")
-            if not row["Definition"].strip():
-                errors.append(f"fitness function row {fit_id}: Definition must not be empty")
-            status = row["Status"].strip("`")
-            if status not in STATUSES:
-                errors.append(
-                    "fitness function Status must be one of "
-                    f"{', '.join(sorted(STATUSES))}: {row['Status']}"
-                )
-            if status == "not-applicable" and not row.get("Reason", "").strip():
-                errors.append(f"fitness function row {fit_id}: not-applicable requires a Reason")
-            row_evidence = id_set(EVIDENCE_RE, row["Evidence IDs"])
-            append_undeclared(errors, "evidence", row_evidence, declared_evidence, prefix="fitness function row")
-            if not row_evidence:
-                errors.append(f"fitness function row {fit_id}: missing TEST-###/REVIEW-###/OBS-###/RUN-###")
-
-        append_missing(errors, "fitness functions", declared_fits, seen_fits, source="fitness table")
+    append_missing(
+        errors,
+        "fitness functions",
+        declared["fitness functions"],
+        seen_fits or set(),
+        source="fitness table",
+    )
+    append_missing(
+        errors,
+        "evidence",
+        declared["evidence"],
+        mapped_fit["Evidence IDs"],
+        source="fitness table",
+    )
 
     return errors
 

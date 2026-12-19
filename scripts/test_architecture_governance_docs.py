@@ -54,7 +54,7 @@ class ArchitectureGovernanceValidatorTests(unittest.TestCase):
             "| ADR-0001 | PRIN-001, PRIN-002 | CONT-001 | REVIEW-001 |",
             "| ADR-0001 | PRIN-001, PRIN-002 | CONT-001 | REVIEW-999 |",
         )
-        self.assert_error(text, "undeclared evidence(s): REVIEW-999")
+        self.assert_error(text, "undeclared Evidence IDs(s): REVIEW-999")
 
     def test_missing_fitness_function_fails(self) -> None:
         text = self.base().replace(
@@ -69,14 +69,14 @@ class ArchitectureGovernanceValidatorTests(unittest.TestCase):
             "| FIT-001 | Maintainability | Architecture decisions are documented in ADRs with traceable requirements and evidence | pass | REVIEW-001 |",
             "| FIT-001 | Maintainability | Architecture decisions are documented in ADRs with traceable requirements and evidence | done | REVIEW-001 |",
         )
-        self.assert_error(text, "fitness function Status must be one of")
+        self.assert_error(text, "Status must be one of")
 
     def test_undeclared_fitness_evidence_fails(self) -> None:
         text = self.base().replace(
             "| FIT-001 | Maintainability | Architecture decisions are documented in ADRs with traceable requirements and evidence | pass | REVIEW-001 |",
             "| FIT-001 | Maintainability | Architecture decisions are documented in ADRs with traceable requirements and evidence | pass | REVIEW-999 |",
         )
-        self.assert_error(text, "undeclared evidence(s): REVIEW-999")
+        self.assert_error(text, "undeclared Evidence IDs(s): REVIEW-999")
 
     def test_missing_fitness_table_fails(self) -> None:
         text = self.base().replace(
