@@ -34,7 +34,13 @@ class SpecValidatorTests(unittest.TestCase):
     def test_invalid_change_date_fails(self) -> None:
         text = self.base().replace("2026-12-19", "2026/12/19")
         self.assertTrue(
-            any("change-history date must be YYYY-MM-DD" in error for error in spec_docs.validate_spec(text))
+            any("change-history date must be a real YYYY-MM-DD" in error for error in spec_docs.validate_spec(text))
+        )
+
+    def test_impossible_change_date_fails(self) -> None:
+        text = self.base().replace("2026-12-19", "2026-13-45")
+        self.assertTrue(
+            any("change-history date must be a real YYYY-MM-DD" in error for error in spec_docs.validate_spec(text))
         )
 
     def test_missing_requirement_metadata_fails(self) -> None:
@@ -109,6 +115,17 @@ class SpecValidatorTests(unittest.TestCase):
         self.assertTrue(
             any("change-history row: Reason must not be empty" in error for error in spec_docs.validate_spec(text))
         )
+
+    def test_filled_template_passes(self) -> None:
+        template = (ROOT / "docs/factory/spec-template.md").read_text(encoding="utf-8")
+        text = (
+            template.replace("<name>", "Sample Product")
+            .replace("<major.minor.patch>", "0.1.0")
+            .replace("<owner>", "Product owner")
+            .replace("<source/brief>", "BR-001")
+            .replace("<spec section>", "Login")
+        )
+        self.assertEqual(spec_docs.validate_spec(text), [])
 
 
 if __name__ == "__main__":

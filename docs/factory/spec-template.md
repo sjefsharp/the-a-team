@@ -2,7 +2,7 @@
 
 Name: <name>
 Version: <major.minor.patch>
-Status: `draft` | `approved` | `superseded`
+Status: `draft`
 Owner: <owner>
 Source/brief: <source/brief>
 Requirements: FR-001, NFR-001
