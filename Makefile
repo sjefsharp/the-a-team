@@ -68,12 +68,19 @@ install-git-hooks:
 
 git-check:
 	python3 scripts/git_workflow.py check --repo .
+	python3 scripts/branch_hygiene.py local
 
 git-check-pr:
 	python3 scripts/git_workflow.py check-pr --repo .
 
 test-git-workflow:
 	python3 -m unittest discover -s scripts -p 'test_git_workflow.py' -v
+
+test-branch-hygiene:
+	python3 -m unittest discover -s scripts -p 'test_branch_hygiene.py' -v
+
+check-merged-branches:
+	python3 scripts/branch_hygiene.py remote --all
 
 git-start:
 	@test -n "$(BRANCH)" || (echo "BRANCH is required, e.g. make git-start BRANCH=feat/git-workflow" >&2; exit 2)
