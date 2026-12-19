@@ -195,6 +195,13 @@ test-tdd:
 check-tdd: test-tdd
 	python3 scripts/tdd_docs.py
 
+test-pdd:
+	python3 -m py_compile scripts/pdd_docs.py scripts/test_pdd_docs.py
+	python3 -m unittest discover -s scripts -p 'test_pdd_docs.py' -v
+
+check-pdd: test-pdd
+	python3 scripts/pdd_docs.py
+
 capability-check:
 	python3 scripts/capability_map.py validate --repo .
 	python3 scripts/capability_map.py scan --repo . --offline --format md

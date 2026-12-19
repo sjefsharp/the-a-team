@@ -926,6 +926,46 @@
         "scripts/tdd_docs.py"
       ],
       "notes": "Valid TDD tier/test fixture used by make check-tdd."
+    },
+    {
+      "path": "docs/factory/PDD.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/PDD.md",
+        "docs/factory/pdd-example.md",
+        "scripts/pdd_docs.py",
+        "scripts/test_pdd_docs.py",
+        "docs/factory/TDD.md",
+        "docs/factory/REQUIREMENTS.md",
+        "Makefile",
+        ".github/workflows/pdd-check.yml"
+      ],
+      "sources": [
+        "docs/factory/PDD.md",
+        "docs/factory/pdd-example.md",
+        "scripts/pdd_docs.py",
+        "scripts/test_pdd_docs.py",
+        "docs/factory/TDD.md"
+      ],
+      "notes": "Proof-driven development evaluation scoping, PDD IDs, conclusions, and validation."
+    },
+    {
+      "path": "docs/factory/pdd-example.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/pdd-example.md",
+        "scripts/pdd_docs.py",
+        "Makefile"
+      ],
+      "sources": [
+        "docs/factory/pdd-example.md",
+        "scripts/pdd_docs.py"
+      ],
+      "notes": "Valid PDD evaluation-note fixture used by make check-pdd."
     }
   ]
 }

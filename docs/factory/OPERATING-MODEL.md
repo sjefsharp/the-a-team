@@ -81,6 +81,7 @@ There are no product templates/schemas in the repo yet. When introduced, apply t
 - Architecture principles, ADR/contract governance, quality attributes, and fitness functions — see `ARCHITECTURE-GOVERNANCE.md`.
 - Behavior-Driven Development scenarios and requirements-to-evidence traceability — see `BDD.md`.
 - Test-driven development loop, test tiers, and requirements-to-evidence traceability — see `TDD.md`.
+- Proof-driven development evaluation scoping, PDD IDs, and conclusions — see `PDD.md`.
 - Human principal — final authority for scope/acceptance, budget/data access, high-risk/irreversible actions, and external communication.
 
 Generated artifacts (such as `ubiquitous-language.md`, `capability-map.md`, and agent maps) are not canonical; edit sources and regenerate. Significant changes need an ADR or register update in the same change set.

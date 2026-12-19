@@ -27,6 +27,7 @@ Root/child `AGENTS.md` files define agent behavior; `docs/factory/agents-map.md`
 13. `docs/factory/ARCHITECTURE-GOVERNANCE.md` — architecture principles, ADR and technical-contract governance, quality attributes, fitness functions, and traceability.
 14. `docs/factory/BDD.md` — Behavior-Driven Development scenario format, Given/When/Then steps, requirements-to-evidence traceability, and validation.
 15. `docs/factory/TDD.md` — test-driven development loop, test tiers, requirements-to-evidence traceability, and validation.
+16. `docs/factory/PDD.md` — proof-driven development evaluation scoping, PDD IDs, conclusions, and validation.
 
 ## Current focus
 
