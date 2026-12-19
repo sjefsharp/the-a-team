@@ -154,9 +154,9 @@ No profile creation, credential, production, external, or spending work is propo
   - Evidence: template, example PR, lint/review evidence, review.
   - Dependency: 11, 12. Gate: low-risk unless PR policy is mandatory.
 
-- [ ] **14 — Agent Customization Architecture:** Establish a coherent architecture for structuring, versioning, governing, discovering, composing, and distributing agent customizations, prioritizing interoperability, progressive disclosure, context efficiency, usability, maintainability, and extensibility.
+- [x] **14 — Agent Customization Architecture:** Establish a coherent architecture for structuring, versioning, governing, discovering, composing, and distributing agent customizations, prioritizing interoperability, progressive disclosure, context efficiency, usability, maintainability, and extensibility.
   - Acceptance: architecture and versioning model defined; discovery/composition rules explicit; manifests/validators; migration path if needed; no duplicate customizations.
-  - Evidence: architecture doc, manifest/validator, migration test, review.
+  - Evidence: architecture doc, manifest/validator, migration test, review. `make check-agent-customization` 10/10; validator enforces per-row semver/status/type, duplicate IDs, duplicate (type,name), missing migration path; PR #52 CI green; `make check-pr-comments PR=52` 0 unresolved; no new profile/skill/hook/instruction/tool/workflow.
   - Dependency: 01. Gate: human review for customization architecture change.
 
 - [ ] **15 — Agent Evaluation & Continuous Improvement:** Establish continuous analysis, evaluation, benchmarking, regression testing, and evidence-based improvement of profiles, skills, hooks, instructions, tools, and workflows, including detection of gaps, redundancies, conflicts, dependencies, and configuration drift.
