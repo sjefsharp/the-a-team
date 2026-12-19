@@ -1,5 +1,7 @@
 # Requirements Template — <name>
 
+> Fill every placeholder; this template is not a valid requirements artifact until the placeholders are resolved.
+
 Status: `draft` | `approved` | `superseded`
 Owner:
 Source/brief:

@@ -32,6 +32,13 @@ class RequirementsValidatorTests(unittest.TestCase):
             [],
         )
 
+    def test_escaped_pipe_in_statement_is_valid(self) -> None:
+        errors = validate_rows(
+            "| FR-001 | functional | <statement> A \\| B | <source> | AC-001 | "
+            "TEST-001 | approved | none | yes |"
+        )
+        self.assertEqual(errors, [])
+
     def test_duplicate_id_fails(self) -> None:
         errors = validate_rows(
             "| FR-001 | functional | <statement> | <source> | AC-001 | "
