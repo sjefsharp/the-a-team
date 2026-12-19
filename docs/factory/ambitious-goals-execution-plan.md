@@ -84,9 +84,16 @@ No profile creation, credential, production, external, or spending work is propo
     - Human review/merge approval: user, 2026-12-18.
   - Dependency: 01, 02. Gate: human review for operating-model change.
 
-- [ ] **04 — Requirements Engineering:** Establish a Requirements Engineering capability based on recognized standards and methodologies, including ISO/IEC/IEEE 29148 and IREB where applicable, with standardized Markdown templates for uniquely identifiable, unambiguous, testable, and traceable functional and non-functional requirements.
+- [x] **04 — Requirements Engineering:** Establish a Requirements Engineering capability based on recognized standards and methodologies, including ISO/IEC/IEEE 29148 and IREB where applicable, with standardized Markdown templates for uniquely identifiable, unambiguous, testable, and traceable functional and non-functional requirements.
   - Acceptance: templates and trace links defined; requirements can be checked for uniqueness, ambiguity, testability, and traceability; standards use documented and scoped.
   - Evidence: templates, examples, lint/validator if adopted, review.
+    - `docs/factory/REQUIREMENTS.md` scopes ISO/IEC/IEEE 29148:2018 and IREB CPRE Foundation Level as documented references, explicitly without full-clause or certification claims, and defines lifecycle, quality rules, traceability, validation, and overhead/reuse.
+    - `docs/factory/requirements-template.md` defines the nine-column requirements table plus acceptance/traceability table and a fill-placeholders note; `docs/factory/requirements-example.md` is a valid three-row fixture.
+    - `scripts/requirements.py` + `scripts/test_requirements.py` enforce unique IDs, strict three-digit AC/evidence IDs, type/ID-prefix match, required fields, allowed statuses/ambiguity/testability, evidence patterns, and escaped Markdown pipes; 8 tests pass locally.
+    - `make test-requirements` (8 tests), `make check-requirements`, `make lint-files`, `make text-lint`, `make test-communication` (14 tests), `make check-agents`, `make check-capability`, `make check-domain`, `make test-doc-drift`, and `make check-pr-comments PR=42` pass locally.
+    - PR #42 checks are green on `38afc36`, including requirements-check (x2), SonarCloud, CodeQL (x2), security-gate, domain-check (x2), capability-check (x2), agents-md, doc-drift, git-workflow, software-policy, communication-check (x2), code-comments, and GitGuardian.
+    - Independent validation subagent `deleg_10e66cd1` returned pass on `38afc36` with no blockers; residual non-blocking nits are limited PR-body/test coverage details, documented there.
+    - Codex review thread resolved; human review/merge approval: user, 2026-12-19.
   - Dependency: 03. Gate: low-risk unless template/process changes are mandatory.
 
 - [ ] **05 — Spec-Driven Development (SDD):** Operationalize specification-before-code through versioned, authoritative specifications that drive planning, implementation, verification, acceptance, and change management.
