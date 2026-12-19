@@ -96,9 +96,16 @@ No profile creation, credential, production, external, or spending work is propo
     - Codex review thread resolved; human review/merge approval: user, 2026-12-19.
   - Dependency: 03. Gate: low-risk unless template/process changes are mandatory.
 
-- [ ] **05 — Spec-Driven Development (SDD):** Operationalize specification-before-code through versioned, authoritative specifications that drive planning, implementation, verification, acceptance, and change management.
+- [x] **05 — Spec-Driven Development (SDD):** Operationalize specification-before-code through versioned, authoritative specifications that drive planning, implementation, verification, acceptance, and change management.
   - Acceptance: authoritative spec source defined; change flow and acceptance mapping explicit; templates/examples tested; no parallel spec sources.
   - Evidence: spec template, workflow test/example, traceability check, review.
+    - `docs/factory/SPEC-DRIVEN-PROCESS.md` defines the authoritative spec source, versioned `name@version` rules, change flow, acceptance mapping, no-parallel-source rule, overhead/reuse, and validation.
+    - `docs/factory/spec-template.md` and `docs/factory/spec-example.md` provide the versioned template and valid fixture; the template is marked invalid until placeholders are filled.
+    - `scripts/spec_docs.py` + `scripts/test_spec_docs.py` validate version/status/owner/source/requirements/acceptance fields, bidirectional requirement/acceptance coverage, acceptance-mapping rows, strict real `YYYY-MM-DD` change-history dates, and non-empty change/reason fields; 15 tests pass, including a filled-template check.
+    - `make test-spec` (15 tests), `make check-spec`, `make lint-files`, `make text-lint`, `make test-communication` (14 tests), `make check-agents`, `make check-capability`, `make check-domain`, and `make check-pr-comments PR=43` (0 unresolved) pass locally.
+    - PR #43 checks are green on `70531c8`, including spec-check (x2), requirements-check, domain-check, capability-check, agents-md, doc-drift, git-workflow, software-policy, SonarCloud, CodeQL, security-gate, and GitGuardian.
+    - Independent validation subagent `deleg_1cd4adf7` returned pass on `70531c8` with no gaps; a non-blocking observation noted that a partially filled template can pass the structural validator, consistent with the existing requirements-template pattern and not an item gap.
+    - Codex review threads resolved; human review/merge approval: user, 2026-12-19.
   - Dependency: 04. Gate: human review for workflow change.
 
 - [ ] **06 — Product Engineering & Product Design:** Establish Product Engineering as a capability, including product discovery, UX design, mobile-first responsive design, accessibility, design systems, and Penpot via MCP. Determine through capability mapping whether existing profiles can cover these responsibilities or whether a specialized profile is justified. Validate the design-to-implementation workflow and traceability between requirements, designs, implementation, and acceptance evidence.
