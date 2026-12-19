@@ -228,6 +228,17 @@ Rollback / recovery: revert coverage record; no runtime impact.
 
 Completion evidence requirements: commit hash, PR number, reviewer name, scan output, merge confirmation, clean workspace.
 
+Completion record (item 04):
+- Capability coverage consistent with runtime: capability-map.md shows 9 covered, 1 actionable gap (product-engineering), 2 future (web-pilot, production-deployment); no duplicate capability IDs or assets.
+- Gaps justified with evidence and autonomy level: product-engineering covered by architect/swe/reviewer + accessibility/responsive checks (no new profile); web-pilot deferred (no real product use case yet); production-deployment deferred (high-risk, blocked).
+- `make check-capability`: passes (capability registry valid; 15 tests OK).
+- `python3 scripts/capability_map.py scan --repo . --offline --format md`: exits 0; generated map matches committed capability-map.md.
+- No new profile, infrastructure, or paid service; T0 propose-only preserved for any future profile.
+- PR #TBD; independent review: reviewer; merge: squash after all checks green and PR threads resolved.
+- Documentation only; rollback: revert coverage record, no runtime impact.
+
+Required approvals: independent review; factory-owner approval for capability-evolution record.
+
 ### 05 — Security architecture and trust-boundary risk record
 
 Objective / outcome: Record shared-credential and isolation risks that prevent Hermes profiles from being automatic independent security principals. Define compensating controls and residual risk without changing credentials or production access.
