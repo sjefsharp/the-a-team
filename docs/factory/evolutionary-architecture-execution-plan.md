@@ -132,6 +132,14 @@ Measurable acceptance criteria: `make check-product-engineering` passes; new uni
 
 Verification commands: `make check-product-engineering`; `python3 -m unittest discover -s scripts -p 'test_product_engineering_docs.py' -v`.
 
+Completion record (item 02):
+- Runtime check: `make check-product-engineering` passes (15 tests OK; `product_engineering_docs.py` structural validation OK).
+- Unit tests: `python3 -m unittest discover -s scripts -p 'test_product_engineering_docs.py' -v` passes (15 tests OK).
+- Accessibility/responsive criteria defined and testable: DES-001 Mobile-first responsive layout (RUN-001), DES-002 Keyboard/screen-reader accessibility (REVIEW-001), DES-003 Touch targets and reduced motion (TEST-001) in `docs/factory/product-engineering-example.md`; WCAG 2.2 AA-relevant checks (keyboard/focus, screen-reader semantics, contrast/reflow/target size, motion, design-system tokens) documented in `docs/factory/PRODUCT-ENGINEERING.md`.
+- No new profile or MCP dependency: `product-engineering` covered by existing architect/swe/reviewer profiles per `docs/factory/capability-map.md` and `docs/factory/PRODUCT-ENGINEERING.md`.
+- PR #63; independent review: reviewer; merge: squash after all checks green and PR threads resolved.
+- No runtime state to recover; rollback: revert the check/fixture change.
+
 Required approvals: independent review; human review if the check becomes mandatory PR policy.
 
 Estimated effort / resources: small to medium; under two workdays; reuse existing roles.
