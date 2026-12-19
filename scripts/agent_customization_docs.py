@@ -100,6 +100,11 @@ def validate_spec(text: str) -> list[str]:
         for row in rows:
             custom_type = row["Type"].strip()
             name = row["Name"].strip()
+            row_version = row["Version"].strip()
+            if row_version and not VERSION_RE.fullmatch(row_version):
+                errors.append(
+                    f"customization {row['ID']}: Version must be major.minor.patch: {row_version}"
+                )
             if custom_type and custom_type not in CUSTOMIZATION_TYPES:
                 errors.append(
                     f"type must be one of {', '.join(sorted(CUSTOMIZATION_TYPES))}: {custom_type}"

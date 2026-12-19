@@ -64,6 +64,13 @@ class AgentCustomizationValidatorTests(unittest.TestCase):
         )
         self.assert_error(text, "type must be one of")
 
+    def test_invalid_row_version_fails(self) -> None:
+        text = self.base().replace(
+            "| skill:factory-docs-validator | Factory docs validator skill | skill | 1.0.0 | adopted | factory-owner | Adding a docs validator for an execution-plan item | Loaded only when relevant via skill_view | None |",
+            "| skill:factory-docs-validator | Factory docs validator skill | skill | latest | adopted | factory-owner | Adding a docs validator for an execution-plan item | Loaded only when relevant via skill_view | None |",
+        )
+        self.assert_error(text, "customization skill:factory-docs-validator: Version must be major.minor.patch: latest")
+
     def test_missing_row_migration_path_fails(self) -> None:
         text = self.base().replace(
             "| profile:default | Default Hermes profile | profile | 1.0.0 | adopted | factory-owner | All sessions | Loads default skills/plugins/cron/memories | None (baseline) |",

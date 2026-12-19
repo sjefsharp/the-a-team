@@ -1101,7 +1101,7 @@
         "scripts/agent_customization_docs.py",
         "scripts/test_agent_customization_docs.py",
         "docs/factory/capability-map.yaml",
-        "docs/factory/PROFILE-HOOKS.md",
+        "docs/factory/profile-hooks.md",
         "Makefile",
         ".github/workflows/agent-customization-check.yml"
       ],
@@ -1111,7 +1111,7 @@
         "scripts/agent_customization_docs.py",
         "scripts/test_agent_customization_docs.py",
         "docs/factory/capability-map.yaml",
-        "docs/factory/PROFILE-HOOKS.md"
+        "docs/factory/profile-hooks.md"
       ],
       "notes": "Agent customization architecture: structuring, versioning, governing, discovering, composing, and distributing customizations."
     },

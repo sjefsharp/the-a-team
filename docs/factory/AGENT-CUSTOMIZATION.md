@@ -14,7 +14,7 @@ Use recognized plug-in/extension practices where applicable: self-describing man
 - `docs/factory/OWNERSHIP.md` — roles, decision rights, review, escalation, and change process.
 - `docs/factory/SOFTWARE-POLICY.md` — free/OSS/free-to-use policy and paid exceptions.
 - `docs/factory/capability-map.yaml` — canonical capability registry; generated Markdown is not canonical.
-- `docs/factory/PROFILE-HOOKS.md` — per-profile hook inheritance design.
+- `docs/factory/profile-hooks.md` — per-profile hook inheritance design.
 - `docs/factory/GIT-WORKFLOW.md` — trunk-based flow, PRs, worktrees, cleanup guardrails.
 - Generated Markdown and agent maps are not canonical; edit sources and regenerate.
 
