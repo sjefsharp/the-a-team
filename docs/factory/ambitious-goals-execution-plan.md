@@ -144,9 +144,9 @@ No profile creation, credential, production, external, or spending work is propo
   - Evidence: gate matrix, evidence schema, review test, CI/check evidence, review.
   - Dependency: 09, 10. Gate: human review for policy/control changes.
 
-- [ ] **12 — Pull Request Artifacts:** Evaluate and integrate native GitHub Pull Request Artifacts and existing CI capabilities to generate relevant visual evidence, architecture diagrams, screenshots, before-and-after comparisons, visual diffs, and verification results.
-  - Acceptance: artifact sources and lifecycle defined; CI generation tested; privacy/security constraints explicit; no unnecessary dependencies or speculative assets.
-  - Evidence: sample artifacts, CI/run evidence, privacy check, review.
+- [x] **12 — Pull Request Artifacts:** Evaluate and integrate native GitHub Pull Request Artifacts and existing CI capabilities to generate relevant visual evidence, architecture diagrams, screenshots, before-and-after comparisons, visual diffs, and verification results.
+  - Acceptance: artifact sources and lifecycle defined; CI generation tested; privacy/security constraints explicit; native GitHub PR Artifacts used instead of CI logs only; no screenshots/visual diffs by default.
+  - Evidence: PR #53 native artifact `item-12-verification` (number 1, commit f8cd0ce284aaf43f40ddb0a62d61e13fc9b3f982), `make check-pr-artifacts` 18 tests OK, `gh pr-artifact list/view` audit trail, privacy check, review.
   - Dependency: 11. Gate: high-risk if screenshots/artifacts expose sensitive data; explicit approval required.
 
 - [x] **13 — Visual Pull Request Descriptions:** Establish concise, accessible, visual-first PR descriptions that minimize human review effort while clearly communicating purpose, change impact, blast radius, risk, validation status, residual risks, and rollback options.
