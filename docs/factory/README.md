@@ -39,7 +39,6 @@ Initial skeleton, approved by the human principal on 2026-12-16. No product code
 23. `code-comments-trial.md` — baseline, test results, limitations, and next ratchet step.
 24. `ambitious-goals.md` and `ambitious-goals-pilot.md` — ambition contract, speed/altitude/depth/range ladder, guardrails, mechanism pilot, and quality pilot design.
 25. `ambitious-goals` skill and `ambition_hook.py` — six-line contract, ambient reminder, A-mode brief after research/framing, and 10-case mechanism pilot.
-26. `ambitious-goals-execution-plan.md` — temporary execution checklist for the capability improvement plan; removed in its final acceptance PR.
 27. `profile-hooks.md` — design for per-profile hook inheritance; implementation is a separate approved change.
 28. `REQUIREMENTS.md` — requirements engineering scope, template, quality checks, traceability, and validation.
 29. `SPEC-DRIVEN-PROCESS.md` — specification-before-code process, versioned spec template, change flow, acceptance mapping, and validation.
