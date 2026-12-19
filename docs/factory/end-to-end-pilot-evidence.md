@@ -6,7 +6,7 @@ Pilot scenario: Minimal end-to-end factory validation: intake through continuous
 ## Summary
 - Total stages: 6
 - Failed stages: 0
-- Total elapsed: 3.807s
+- Total elapsed: 4.136s
 - Evidence IDs: RUN-004, TEST-004, RUN-005, RUN-006, RUN-007, RUN-008
 
 ## Traceability
@@ -25,28 +25,25 @@ Pending final human acceptance for item 17; not production/deploy/spend.
 
 | Stage | Evidence ID | Command | Passed | Elapsed | Notes |
 |---|---|---|---|---|---|
-| Intake & acceptance criteria | RUN-004 | `git status --short` | yes | 0.003s | Working tree clean before the pilot; no uncommitted planning or migration artifacts. |
-| Requirements / specification / design | TEST-004 | `make check-capability` | yes | 1.117s | Capability registry valid; generated map fresh; remaining gaps justified in capability-map.yaml decisions. |
-| Verification / quality gates | RUN-005 | `make doc-drift` | yes | 0.091s | Read-only documentation-drift report produced; candidates are review prompts, not auto-edits. |
-| Agent evaluation gate | RUN-006 | `make check-agent-evaluation` | yes | 1.332s | Evaluation validator, capability scan, and doc drift pass; no claim of effectiveness from presence alone. |
-| Artifact handover & human acceptance | RUN-007 | `make check-agents` | yes | 1.2s | AGENTS.md hierarchy, rule count, and agent map pass; human review/merge gate applied to the pilot PR. |
-| Operations & continuous improvement | RUN-008 | `python3 scripts/text_lint.py --file docs/factory/communication.md --format md` | yes | 0.064s | Communication/language lint passes on communication.md; no high-severity findings. |
+| Intake & acceptance criteria | RUN-004 | `git status --porcelain` | yes | 0.005s | Working tree clean and git status --porcelain output empty before the pilot. |
+| Requirements / specification / design | TEST-004 | `make check-capability` | yes | 1.497s | Capability registry valid; generated map fresh; remaining gaps justified in capability-map.yaml decisions. |
+| Verification / quality gates | RUN-005 | `make doc-drift` | yes | 0.076s | Read-only documentation-drift report produced; candidates are review prompts, not auto-edits. |
+| Agent evaluation gate | RUN-006 | `make check-agent-evaluation` | yes | 1.304s | Evaluation validator, capability scan, and doc drift pass; no claim of effectiveness from presence alone. |
+| Artifact handover & human acceptance | RUN-007 | `make check-agents` | yes | 1.187s | AGENTS.md hierarchy, rule count, and agent map pass; human review/merge gate applied to the pilot PR. |
+| Operations & continuous improvement | RUN-008 | `python3 scripts/text_lint.py --file docs/factory/communication.md --format md` | yes | 0.067s | Communication/language lint passes on communication.md; no high-severity findings. |
 
 ## Details
 
 ### Intake & acceptance criteria (RUN-004)
-- Command: `git status --short`
+- Command: `git status --porcelain`
 - Passed: True (returncode 0)
-- Elapsed: 0.003s
-- Notes: Working tree clean before the pilot; no uncommitted planning or migration artifacts.
-```
- M scripts/end_to_end_pilot.py
-```
+- Elapsed: 0.005s
+- Notes: Working tree clean and git status --porcelain output empty before the pilot.
 
 ### Requirements / specification / design (TEST-004)
 - Command: `make check-capability`
 - Passed: True (returncode 0)
-- Elapsed: 1.117s
+- Elapsed: 1.497s
 - Notes: Capability registry valid; generated map fresh; remaining gaps justified in capability-map.yaml decisions.
 ```
     "proposal_id": "1946386470f0",
@@ -64,7 +61,7 @@ test_register_dry_run (test_capability_map.CapabilityMapTests.test_register_dry_
 test_valid_registry (test_capability_map.CapabilityMapTests.test_valid_registry) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 0.792s
+Ran 15 tests in 1.125s
 
 OK
 ```
@@ -72,32 +69,32 @@ OK
 ### Verification / quality gates (RUN-005)
 - Command: `make doc-drift`
 - Passed: True (returncode 0)
-- Elapsed: 0.091s
+- Elapsed: 0.076s
 - Notes: Read-only documentation-drift report produced; candidates are review prompts, not auto-edits.
 ```
-|---|---|---|---|---|---|
-| `docs/factory/END-TO-END-PILOT.md` | factory-owner | propose | high | `trigger:scripts/end_to_end_pilot.py`<br>`source:scripts/end_to_end_pilot.py` | propose update |
-| `docs/factory/end-to-end-pilot-evidence.md` | factory-owner | propose | high | `trigger:scripts/end_to_end_pilot.py`<br>`source:scripts/end_to_end_pilot.py` | propose update |
-| `scripts/end_to_end_pilot.py` | factory-owner | propose | high | `trigger:scripts/end_to_end_pilot.py`<br>`source:scripts/end_to_end_pilot.py` | propose update |
-| `scripts/test_end_to_end_pilot.py` | factory-owner | propose | high | `trigger:scripts/end_to_end_pilot.py`<br>`source:scripts/end_to_end_pilot.py` | propose update |
-| `README.md` | factory-owner | propose | medium | `trigger:scripts/**` | propose update |
+- Candidate documents: 0
+- Auto-merge: `false`
 
-Phase 1 is read-only: proposals need owner/agent review. Session-data curation is a separate privacy-gated lane.
+No changed files were detected.
+
+## Candidate documents
+
+No documentation candidates matched the changed paths.
 ```
 
 ### Agent evaluation gate (RUN-006)
 - Command: `make check-agent-evaluation`
 - Passed: True (returncode 0)
-- Elapsed: 1.332s
+- Elapsed: 1.304s
 - Notes: Evaluation validator, capability scan, and doc drift pass; no claim of effectiveness from presence alone.
 ```
-| `docs/factory/END-TO-END-PILOT.md` | factory-owner | propose | high | `trigger:scripts/end_to_end_pilot.py`<br>`source:scripts/end_to_end_pilot.py` | propose update |
-| `docs/factory/end-to-end-pilot-evidence.md` | factory-owner | propose | high | `trigger:scripts/end_to_end_pilot.py`<br>`source:scripts/end_to_end_pilot.py` | propose update |
-| `scripts/end_to_end_pilot.py` | factory-owner | propose | high | `trigger:scripts/end_to_end_pilot.py`<br>`source:scripts/end_to_end_pilot.py` | propose update |
-| `scripts/test_end_to_end_pilot.py` | factory-owner | propose | high | `trigger:scripts/end_to_end_pilot.py`<br>`source:scripts/end_to_end_pilot.py` | propose update |
-| `README.md` | factory-owner | propose | medium | `trigger:scripts/**` | propose update |
+- Auto-merge: `false`
 
-Phase 1 is read-only: proposals need owner/agent review. Session-data curation is a separate privacy-gated lane.
+No changed files were detected.
+
+## Candidate documents
+
+No documentation candidates matched the changed paths.
 make[1]: Leaving directory '/home/sjefsharp/Projects/the-a-team.worktrees/fix/end-to-end-factory-validation'
 ```
 ```stderr
@@ -106,7 +103,7 @@ test_register_dry_run (test_capability_map.CapabilityMapTests.test_register_dry_
 test_valid_registry (test_capability_map.CapabilityMapTests.test_valid_registry) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 0.768s
+Ran 15 tests in 0.774s
 
 OK
 ```
@@ -114,7 +111,7 @@ OK
 ### Artifact handover & human acceptance (RUN-007)
 - Command: `make check-agents`
 - Passed: True (returncode 0)
-- Elapsed: 1.2s
+- Elapsed: 1.187s
 - Notes: AGENTS.md hierarchy, rule count, and agent map pass; human review/merge gate applied to the pilot PR.
 ```
 python3 -m py_compile scripts/agents_budget.py scripts/validate_root_proposal.py scripts/agents_md_rules.py
@@ -132,7 +129,7 @@ test_root_only (test_repo_context.RepoContextTests.test_root_only) ... ok
 test_unrelated_sibling_not_included (test_repo_context.RepoContextTests.test_unrelated_sibling_not_included) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.232s
+Ran 4 tests in 0.230s
 
 OK
 ```
@@ -140,7 +137,7 @@ OK
 ### Operations & continuous improvement (RUN-008)
 - Command: `python3 scripts/text_lint.py --file docs/factory/communication.md --format md`
 - Passed: True (returncode 0)
-- Elapsed: 0.064s
+- Elapsed: 0.067s
 - Notes: Communication/language lint passes on communication.md; no high-severity findings.
 ```
 # Language lint
