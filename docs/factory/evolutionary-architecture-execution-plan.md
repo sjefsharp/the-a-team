@@ -182,6 +182,18 @@ Rollback / recovery: revert documentation changes; no runtime impact.
 
 Completion evidence requirements: commit hash, PR number, reviewer name, check output, merge confirmation, clean workspace.
 
+Completion record (item 03):
+- Role documentation: seven-role model recorded in `docs/factory/OPERATING-MODEL.md` ("Roles and decision rights" table: default personal assistant, cos chief of staff, factory-owner factory owner, architect system architect, swe software engineer, platform platform engineer, reviewer quality engineer); `docs/factory/capability-map.md` covers capability coverage; no `docs/factory/AGENTS.md` or `OWNERSHIP.md` exists — roles are not claimed there; no new profile created.
+- Decision rights: preserved stable technical identifiers; no profile may authorize its own creation or privilege expansion (per item 03 principles/decisions and OPERATING-MODEL.md roles section); no permission changes.
+- `make check-agents`: passes (OK: 3 AGENTS.md file(s), 22 rule(s), 3 map entr(y/ies)).
+- `make check-capability`: passes (capability registry valid; 15 tests OK).
+- `python3 scripts/capability_map.py validate --repo .`: OK: capability registry is valid.
+- No duplicate role sources introduced; independent review confirms alignment.
+- PR #64; independent review: reviewer; merge: squash after all checks green and PR threads resolved.
+- Documentation only; rollback: revert documentation changes, no runtime impact.
+
+Required approvals: independent review; factory-owner approval for capability-evolution documentation.
+
 ### 04 — Capability coverage and responsibility boundaries
 
 Objective / outcome: Confirm capability coverage against the factory lifecycle and record that no additional permanent profile is justified by current demand. Cover product engineering through architect/swe/reviewer plus accessibility/responsive checks; defer web-pilot and production-deployment.

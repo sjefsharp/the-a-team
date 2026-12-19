@@ -117,6 +117,20 @@ Use the capability steward for continuous mapping: capture demand/evidence, inve
 
 Run `make check-capability` to validate the registry, generated map, offline scan, and tests. The hook injects a mapping prompt for delegation/new-agent requests, records tool-gap candidates, and logs metadata only. No profile is created under T0.
 
+## Roles and decision rights
+
+| ID | Role | Responsibilities | Decision rights |
+|---|---|---|---|
+| default | personal assistant | Day-to-day task execution within the factory workspace | Execute assigned items; propose changes via PR |
+| cos | chief of staff | Intake, planning, allocation, integration, quality review, coaching, reporting | Coordinate the agent roster; no production deploys |
+| factory-owner | factory owner | Factory/product portfolio, priorities, acceptance, quality/security/ops risk | Approve root baseline changes; high-risk human approval |
+| architect | system architect | Decomposes goals, designs workflows, contracts, evals, and architecture decisions | Design; does not deploy |
+| swe | software engineer | Implements and tests changes in isolated worktrees; produces diffs, tests, handoff notes | Implement in worktrees; no production deploys |
+| platform | platform engineer | CI/CD, infrastructure, observability, containers, IaC, release engineering | No production credentials or direct deploys |
+| reviewer | quality engineer | Independent review; verifies work against acceptance criteria; runs checks, reviews diffs | Independent review; separate mode |
+
+No profile may authorize its own creation or privilege expansion. Profile creation follows the T0/T1/T2 policy and requires explicit human approval for T2 and high-risk creation.
+
 ## Metrics
 
 Cycle time from spec to validated release; first-pass acceptance; rework/handoff defects; cost per verified outcome; change failure/rollback rate; security/privacy findings; factory/template upgrade effort; human touch rate by risk; capability gap count, reuse rate, profile creations, and cost per capability. Use these to improve the factory, not to optimize a single number.
