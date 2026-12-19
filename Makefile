@@ -174,6 +174,13 @@ test-product-engineering:
 check-product-engineering: test-product-engineering
 	python3 scripts/product_engineering_docs.py
 
+test-architecture-governance:
+	python3 -m py_compile scripts/architecture_governance_docs.py scripts/test_architecture_governance_docs.py
+	python3 -m unittest discover -s scripts -p 'test_architecture_governance_docs.py' -v
+
+check-architecture-governance: test-architecture-governance
+	python3 scripts/architecture_governance_docs.py
+
 capability-check:
 	python3 scripts/capability_map.py validate --repo .
 	python3 scripts/capability_map.py scan --repo . --offline --format md

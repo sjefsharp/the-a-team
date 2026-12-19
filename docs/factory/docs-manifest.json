@@ -804,6 +804,47 @@
         "scripts/product_engineering_docs.py"
       ],
       "notes": "Valid product engineering design/implementation/acceptance fixture used by make check-product-engineering."
+    },
+    {
+      "path": "docs/factory/ARCHITECTURE-GOVERNANCE.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/ARCHITECTURE-GOVERNANCE.md",
+        "docs/factory/architecture-governance-example.md",
+        "scripts/architecture_governance_docs.py",
+        "scripts/test_architecture_governance_docs.py",
+        "docs/factory/adr/0001-monorepo-factory.md",
+        "docs/factory/OPERATING-MODEL.md",
+        "docs/factory/capability-map.yaml",
+        "Makefile",
+        ".github/workflows/architecture-governance-check.yml"
+      ],
+      "sources": [
+        "docs/factory/ARCHITECTURE-GOVERNANCE.md",
+        "docs/factory/architecture-governance-example.md",
+        "scripts/architecture_governance_docs.py",
+        "scripts/test_architecture_governance_docs.py",
+        "docs/factory/OPERATING-MODEL.md"
+      ],
+      "notes": "Architecture principles, ADR and technical-contract governance, quality attributes, fitness functions, and traceability."
+    },
+    {
+      "path": "docs/factory/architecture-governance-example.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/architecture-governance-example.md",
+        "scripts/architecture_governance_docs.py",
+        "Makefile"
+      ],
+      "sources": [
+        "docs/factory/architecture-governance-example.md",
+        "scripts/architecture_governance_docs.py"
+      ],
+      "notes": "Valid architecture decision/fitness-function fixture used by make check-architecture-governance."
     }
   ]
 }
