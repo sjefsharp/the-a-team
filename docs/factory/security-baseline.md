@@ -1,30 +1,32 @@
 # Security baseline
 
-Repository: `sjefsharp/the-a-team` (public). Date: 2026-12-18.
+Repository: `sjefsharp/the-a-team` (public). Date: 2026-12-19 (updated).
 
 ## Current status
 
-`gh secure status` reports all six features enabled:
+`gh secure status` reports 5/6 features enabled:
 
-- Branch protection
 - Private vulnerability reporting
 - Secret scanning push protection
 - Dependabot alerts
 - Dependabot security updates
 - Code Scanning / CodeQL
 
+Branch protection is **not enabled**. One active repository ruleset, `main-protection`, enforces the required checks on `main`; it supersedes branch protection. The two secret-scanning sub-features (validity checks and non-provider patterns) remain disabled.
+
 ## What changed
 
 - The repository was made public on 2026-12-18. Before the change, a manual history and HEAD scan for common secret patterns found no obvious credentials; no third-party scanner was installed.
 - `gh-secure` was applied. Its secret-scanning apply did not enable the base secret-scanning setting, so an explicit API patch enabled both `secret_scanning` and `secret_scanning_push_protection`.
-- Branch protection on `main` requires a pull request, dismisses stale reviews, requires conversation resolution, and blocks force-push and branch deletion. It allows 0 approving reviews so solo PRs can self-merge after green checks. Required status checks: `agents-md`, `capability-check`, `communication-check`, `domain-check`, `git-workflow`, `doc-drift`, `Analyze (actions)`, `Analyze (python)`, `CodeQL`, `GitGuardian Security Checks`, `software-policy`, and `security-gate`. Required checks are not strict; branches do not need to be up to date before merging.
+- Branch protection is not enabled. A repository ruleset, `main-protection`, is active and enforces 14 required checks on `main`.
 - Private vulnerability reporting is enabled on this public repository.
 - CodeQL default setup is configured, and the setup run completed successfully.
 - Dependabot alerts and security updates are enabled.
+- `make security-audit` currently reports 0 open code scanning alerts.
 
 ## Code scanning gate
 
-- The four current open CodeQL alerts are `actions/missing-workflow-permissions` in `capability-check`, `communication-check`, `doc-drift`, and `domain`. Those workflows now declare `permissions: contents: read`.
+- The current `make security-audit` reports 0 open code scanning alerts. An earlier baseline had four open `actions/missing-workflow-permissions` alerts; those workflows now declare `permissions: contents: read`.
 - `make security-audit` reports open alerts read-only. `make check-security-alerts` fails on any open alert for `main` or a PR ref.
 - `security-gate-check.yml` runs the gate on PRs and pushes to `main`. It waits for CodeQL/Analyze check runs to finish, so an incomplete analysis cannot pass as clean.
 - The required `security-gate` check runs on PRs and after merge. The PR template records the audit result. Dismissals require reason, owner, and expiry; fixable permission issues should be fixed, not dismissed.
@@ -33,8 +35,8 @@ Repository: `sjefsharp/the-a-team` (public). Date: 2026-12-18.
 
 - Public exposure includes the full git history. The manual scan is not a substitute for a dedicated scanner; if a secret is found later, rotate it and treat the exposure as public.
 - Secret scanning validity checks and non-provider patterns remain disabled. They can be enabled later if the plan supports them.
-- `delete_branch_on_merge` is false; the workflow deletes branches explicitly after merge.
-- Branch protection currently requires a pull request but no status checks. Add required checks when the CI check names are stable.
+- `delete_branch_on_merge` is true. The merged-branch workflow also deletes merged PR head branches explicitly after merge.
+- Branch protection is not enabled. Confirm that the `main-protection` ruleset remains active and still carries the required checks after any repository settings change.
 
 ## Earlier attempts (superseded)
 
@@ -49,7 +51,7 @@ No settings were changed by those earlier attempts.
 ## Manual next steps
 
 1. Re-run `gh secure status --repo sjefsharp/the-a-team` after any plan/visibility change.
-2. Add required status checks to branch protection when CI check names are stable.
+2. Confirm the `main-protection` ruleset remains active and carries the required checks on `main`.
 3. Enable secret scanning validity checks and non-provider patterns if the plan supports them.
 4. Review public alerts and dependabot updates regularly.
 5. Keep `SECURITY.md`/private vulnerability reporting current.

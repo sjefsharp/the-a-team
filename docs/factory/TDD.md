@@ -47,7 +47,7 @@ Use explicit links:
 
 `BR-001 -> AC-001 -> TEST-001 -> REVIEW-001 -> RUN-001`
 
-Every test tier that covers behavior or quality should map to requirements/acceptance and evidence. Every acceptance criterion that is testable should have at least one test and evidence ID where applicable. A missing or broken link is a review/CI finding.
+Every test tier that covers behavior or quality should map to requirements/acceptance and evidence. Every acceptance criterion that is testable should have at least one test and evidence ID where applicable. The metadata `Requirements`/`Acceptance` and the tier table's `Requirement IDs`/`Acceptance IDs` columns must agree: undeclared IDs and unmapped declared IDs are CI findings.
 
 Statuses: `pass`, `fail`, `not-applicable` (only with a reason). Evidence IDs use `TEST-###`, `REVIEW-###`, `OBS-###`, or `RUN-###`.
 
@@ -70,4 +70,4 @@ Run:
 make check-tdd
 ```
 
-This validates `docs/factory/tdd-example.md` with `scripts/tdd_docs.py` and runs the example unit tests. It checks metadata, test tiers, test/evidence IDs, statuses, and traceability. It is a structural check; human/reviewer review still checks necessity, completeness, ambiguity, and trace quality.
+This validates `docs/factory/tdd-example.md` with `scripts/tdd_docs.py` and runs the example unit tests. It checks metadata, test tiers, requirement/acceptance mapping, test/evidence IDs, statuses, and traceability. It is a structural check; human/reviewer review still checks necessity, completeness, ambiguity, and trace quality.

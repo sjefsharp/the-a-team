@@ -26,7 +26,8 @@ METADATA_KEYS = (
 
 VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
 EVIDENCE_RE = re.compile(r"\b(?:TEST|REVIEW|OBS|RUN)-\d{3}\b")
-STATUSES = {"pass", "fail", "not-applicable", "resolved", "success", "draft"}
+DOC_STATUSES = {"draft", "approved", "superseded"}
+EVIDENCE_STATUSES = {"pass", "fail", "not-applicable", "resolved", "success"}
 
 GATE_HEADER = [
     "Gate",
@@ -72,13 +73,6 @@ def validate_spec(text: str) -> list[str]:
         if not metadata.get(field, "").strip():
             errors.append(f"{field} must not be empty")
 
-    status = metadata.get("Status", "").strip("`")
-    if status and status not in STATUSES:
-        errors.append(
-            "Status must be one of "
-            f"{', '.join(sorted(STATUSES))}: {status}"
-        )
-
     gate_errors, seen_gates = parse_table_and_duplicates(
         text, GATE_HEADER, REQUIRED_COLUMNS, "Gate"
     )
@@ -97,10 +91,10 @@ def validate_spec(text: str) -> list[str]:
         if len(rows) > 1:
             errors.append(f"duplicate evidence ID: {evidence_id}")
         for row in rows:
-            if row["Status"].strip("`") not in STATUSES:
+            if row["Status"].strip("`") not in EVIDENCE_STATUSES:
                 errors.append(
                     f"evidence Status must be one of "
-                    f"{', '.join(sorted(STATUSES))}: {row['Status']}"
+                    f"{', '.join(sorted(EVIDENCE_STATUSES))}: {row['Status']}"
                 )
 
     return errors

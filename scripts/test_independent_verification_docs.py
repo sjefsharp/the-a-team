@@ -42,6 +42,21 @@ class IndependentVerificationValidatorTests(unittest.TestCase):
         text = self.base().replace("Status: draft", "Status: final")
         self.assert_error(text, "Status must be one of")
 
+    def test_approved_document_status_passes(self) -> None:
+        text = self.base().replace("Status: draft", "Status: approved")
+        self.assertEqual(independent_verification_docs.validate_spec(text), [])
+
+    def test_superseded_document_status_passes(self) -> None:
+        text = self.base().replace("Status: draft", "Status: superseded")
+        self.assertEqual(independent_verification_docs.validate_spec(text), [])
+
+    def test_evidence_draft_status_fails(self) -> None:
+        text = self.base().replace(
+            "| TEST-001 | unit test | scripts/test_spec_docs.py | spec acceptance | pass | unittest |",
+            "| TEST-001 | unit test | scripts/test_spec_docs.py | spec acceptance | draft | unittest |",
+        )
+        self.assert_error(text, "evidence Status must be one of")
+
     def test_missing_quality_gates_fails(self) -> None:
         text = self.base().replace("Quality Gates: build, unit/validation tests, lint, communication, security, agents, doc drift", "Quality Gates:")
         self.assert_error(text, "Quality Gates must not be empty")

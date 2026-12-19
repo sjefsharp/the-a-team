@@ -77,4 +77,4 @@ Run:
 make check-independent-verification
 ```
 
-This validates `docs/factory/independent-verification-example.md` with `scripts/independent_verification_docs.py` and runs the example unit tests. It checks gate matrix columns/required fields, evidence ID format/status/source, and no overclaimed conclusions. It is a structural check; human/architect/reviewer review still checks necessity, completeness, ambiguity, and trace quality.
+This validates `docs/factory/independent-verification-example.md` with `scripts/independent_verification_docs.py` and runs the example unit tests. It checks gate matrix columns/required fields, document lifecycle status, evidence ID format, evidence status/source, and no overclaimed conclusions. It is a structural check; human/architect/reviewer review still checks necessity, completeness, ambiguity, and trace quality.

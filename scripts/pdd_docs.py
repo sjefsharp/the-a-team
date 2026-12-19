@@ -27,16 +27,17 @@ METADATA_KEYS = (
 )
 
 PDD_RE = re.compile(r"\bPDD-\d{3}\b")
-TEST_ID_RE = re.compile(r"\bTEST-\d{3}\b")
 EVIDENCE_RE = re.compile(r"\b(?:TEST|REVIEW|OBS|RUN)-\d{3}\b")
 STATUSES = {"draft", "evaluated", "adopted", "rejected", "superseded"}
+PROVEN_RE = re.compile(r"\bproven\b", re.I)
+NEGATION_RE = re.compile(r"\b(?:not|no|without)\b", re.I)
 
 
 def validate_spec(text: str) -> list[str]:
     errors: list[str] = []
     metadata = parse_metadata(text)
     errors.extend(common_validator.metadata_errors(metadata, METADATA_KEYS))
-    errors.extend(common_validator.version_status_errors(metadata))
+    errors.extend(common_validator.version_status_errors(metadata, STATUSES))
 
     pdd_id = metadata.get("PDD ID", "").strip()
     if pdd_id and not PDD_RE.fullmatch(pdd_id):
@@ -56,13 +57,22 @@ def validate_spec(text: str) -> list[str]:
         )
 
     conclusion = metadata.get("Conclusion", "")
-    if re.search(r"\bproven\b", conclusion, re.I):
-        errors.append("conclusion must not claim 'proven' without qualification")
+    for match in PROVEN_RE.finditer(conclusion):
+        start = max(0, match.start() - 40)
+        segment = conclusion[start:match.start()]
+        boundary = max(segment.rfind("."), segment.rfind(";"), segment.rfind("!"), segment.rfind("?"))
+        relevant = segment[boundary + 1:] if boundary != -1 else segment
+        if not NEGATION_RE.search(relevant):
+            errors.append("conclusion must not claim 'proven' without qualification")
+            break
 
-    test_ids = set(TEST_ID_RE.findall(metadata.get("Proof/Test IDs", "")))
+    test_ids = set(EVIDENCE_RE.findall(metadata.get("Proof/Test IDs", "")))
     evidence_ids = set(EVIDENCE_RE.findall(metadata.get("Evidence", "")))
     if not test_ids:
-        errors.append("Proof/Test IDs must include at least one TEST-###")
+        errors.append(
+            "Proof/Test IDs must include at least one "
+            "TEST-###/REVIEW-###/OBS-###/RUN-###"
+        )
     if not evidence_ids:
         errors.append("Evidence must include at least one TEST-###/REVIEW-###/OBS-###/RUN-###")
 

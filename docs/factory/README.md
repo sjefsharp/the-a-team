@@ -113,13 +113,13 @@ make check-software-policy
 make test-software-policy
 ```
 
-CI runs the same check as the `software-policy` job. After merge, add `software-policy` to the required status checks on `main`.
+CI runs the same check as the `software-policy` job. The active `main-protection` ruleset includes `software-policy` as a required check on `main`.
 
 ## Git workflow and security baseline
 
 The factory uses trunk-based development with short-lived branches, `gh-stack` for stacked PRs, squash merges, chronological merges, and clean start/end worktrees. Task worktrees live at `../the-a-team.worktrees/<branch>`. The workflow skill and `docs/factory/git-workflow.md` define the rules; `scripts/git_workflow.py check` enforces the primary clean state, `main` checkout, branch names, and expected worktree paths. Repo hooks and CI guard commits, pushes, and PR checkouts.
 
-Repository is public. `gh secure status` reports all six features enabled: branch protection, private vulnerability reporting, secret scanning push protection, Dependabot alerts, Dependabot security updates, and Code Scanning/CodeQL. Secret scanning base plus push protection were enabled via API after `gh-secure` left the base disabled. Branch protection allows 0 approving reviews so solo PRs can self-merge after green checks. See `docs/factory/security-baseline.md` for the exact result and next steps.
+Repository is public. `gh secure status` reports 5/6 security features enabled: private vulnerability reporting, secret scanning push protection, Dependabot alerts, Dependabot security updates, and Code Scanning/CodeQL. Branch protection is not enabled; one active ruleset, `main-protection`, enforces 14 required checks on `main`. Secret scanning base plus push protection were enabled via API after `gh-secure` left the base disabled. Secret scanning validity checks and non-provider patterns remain disabled. See `docs/factory/security-baseline.md` for the exact result and next steps.
 
 Run:
 
