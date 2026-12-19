@@ -159,9 +159,9 @@ No profile creation, credential, production, external, or spending work is propo
   - Evidence: architecture doc, manifest/validator, migration test, review. `make check-agent-customization` 10/10; validator enforces per-row semver/status/type, duplicate IDs, duplicate (type,name), missing migration path; PR #52 CI green; `make check-pr-comments PR=52` 0 unresolved; no new profile/skill/hook/instruction/tool/workflow.
   - Dependency: 01. Gate: human review for customization architecture change.
 
-- [ ] **15 — Agent Evaluation & Continuous Improvement:** Establish continuous analysis, evaluation, benchmarking, regression testing, and evidence-based improvement of profiles, skills, hooks, instructions, tools, and workflows, including detection of gaps, redundancies, conflicts, dependencies, and configuration drift.
+- [x] **15 — Agent Evaluation & Continuous Improvement:** Establish continuous analysis, evaluation, benchmarking, regression testing, and evidence-based improvement of profiles, skills, hooks, instructions, tools, and workflows, including detection of gaps, redundancies, conflicts, dependencies, and configuration drift.
   - Acceptance: evaluation/regression plan and metrics defined; drift/conflict detection tested; evidence retained; no claim of effectiveness from presence alone.
-  - Evidence: eval/regression suite, drift/conflict tests, sample report, review.
+  - Evidence: `make check-agent-evaluation` (8 tests), `make check-capability`, `make doc-drift`, sample report, review. Validator enforces metadata/version/status, required non-empty sections, sample report existence; no new profile/skill/hook/instruction/tool/workflow.
   - Dependency: 14. Gate: human review for evaluation scope or runtime changes.
 
 - [ ] **16 — Capability Mapping & Consolidation:** Reassess the complete capability registry against the resulting architecture and actual runtime configuration, verify demonstrable coverage, eliminate unnecessary duplication, and identify justified remaining capability gaps.
