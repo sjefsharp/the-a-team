@@ -41,7 +41,7 @@ TRACE_HEADER = [
     "Acceptance IDs",
     "Evidence IDs",
 ]
-CHECK_HEADER = ["Check ID", "Area", "Status", "Evidence IDs"]
+CHECK_HEADER = ["Check ID", "Area", "Status", "Evidence IDs", "Reason"]
 
 
 def append_undeclared(
@@ -163,10 +163,15 @@ def validate_spec(text: str) -> list[str]:
             if check_id in seen_checks:
                 errors.append(f"duplicate checklist check ID: {check_id}")
             seen_checks.add(check_id)
-            if row["Status"].strip("`") not in STATUSES:
+            status = row["Status"].strip("`")
+            if status not in STATUSES:
                 errors.append(
                     "checklist Status must be one of "
                     f"{', '.join(sorted(STATUSES))}: {row['Status']}"
+                )
+            if status == "not-applicable" and not row["Reason"].strip():
+                errors.append(
+                    f"checklist row {check_id}: not-applicable requires a Reason"
                 )
             row_evidence = id_set(EVIDENCE_RE, row["Evidence IDs"])
             checklist_evidence.update(row_evidence)

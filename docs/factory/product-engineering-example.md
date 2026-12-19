@@ -21,8 +21,8 @@ This fixture is valid for `make check-product-engineering`; replace it with a re
 
 ## Accessibility/responsive checks
 
-| Check ID | Area | Status | Evidence IDs |
-|---|---|---|---|
-| DES-001 | Mobile-first responsive layout | pass | RUN-001 |
-| DES-002 | Keyboard/screen-reader accessibility | pass | REVIEW-001 |
-| DES-003 | Touch targets and reduced motion | pass | TEST-001 |
+| Check ID | Area | Status | Evidence IDs | Reason |
+|---|---|---|---|---|
+| DES-001 | Mobile-first responsive layout | pass | RUN-001 |  |
+| DES-002 | Keyboard/screen-reader accessibility | pass | REVIEW-001 |  |
+| DES-003 | Touch targets and reduced motion | pass | TEST-001 |  |

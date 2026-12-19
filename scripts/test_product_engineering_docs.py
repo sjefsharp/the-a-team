@@ -98,15 +98,22 @@ class ProductEngineeringValidatorTests(unittest.TestCase):
 
     def test_wrong_checklist_column_count_fails(self) -> None:
         text = self.base().replace(
-            "| DES-001 | Mobile-first responsive layout | pass | RUN-001 |",
-            "| DES-001 | Mobile-first responsive layout | pass | RUN-001 | extra |",
+            "| DES-001 | Mobile-first responsive layout | pass | RUN-001 |  |",
+            "| DES-001 | Mobile-first responsive layout | pass | RUN-001 |  | extra |",
         )
         self.assert_error(text, "checklist row has the wrong number of columns")
 
+    def test_not_applicable_requires_reason_fails(self) -> None:
+        text = self.base().replace(
+            "| DES-001 | Mobile-first responsive layout | pass | RUN-001 |  |",
+            "| DES-001 | Mobile-first responsive layout | not-applicable | RUN-001 |  |",
+        )
+        self.assert_error(text, "not-applicable requires a Reason")
+
     def test_undeclared_evidence_fails(self) -> None:
         text = self.base().replace(
-            "| DES-001 | Mobile-first responsive layout | pass | RUN-001 |",
-            "| DES-001 | Mobile-first responsive layout | pass | RUN-004 |",
+            "| DES-001 | Mobile-first responsive layout | pass | RUN-001 |  |",
+            "| DES-001 | Mobile-first responsive layout | pass | RUN-004 |  |",
         )
         self.assert_error(text, "undeclared evidence(s): RUN-004")
 

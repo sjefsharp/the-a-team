@@ -62,4 +62,4 @@ Run:
 make check-product-engineering
 ```
 
-This validates `docs/factory/product-engineering-example.md` with `scripts/product_engineering_docs.py` and runs the example unit tests. It checks metadata, strict real dates, bidirectional traceability, and accessibility/responsive checklist rows. It is a structural check; human/architect/reviewer review still checks necessity, completeness, ambiguity, and trace quality.
+This validates `docs/factory/product-engineering-example.md` with `scripts/product_engineering_docs.py` and runs the example unit tests. It checks metadata, strict real dates, bidirectional traceability, and accessibility/responsive checklist rows, including `not-applicable` requiring a Reason. It is a structural check; human/architect/reviewer review still checks necessity, completeness, ambiguity, and trace quality.
