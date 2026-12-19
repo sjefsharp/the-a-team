@@ -223,7 +223,7 @@ test-pr-artifact-publish:
 check-pr-artifact-publish: test-pr-artifact-publish
 
 publish-pr-artifact:
-	gh extension list | grep -q '^gh-pr-artifact	' || { echo "Install: gh extension install github/gh-pr-artifact" >&2; exit 1; }
+	gh extension list | grep -q '^gh pr-artifact	' || { echo "Install: gh extension install github/gh-pr-artifact" >&2; exit 1; }
 	gh pr-artifact publish "$(PR_URL)" --name "$(ARTIFACT_NAME)" --body-file "$(BODY_FILE)" $(ATTACH_ARGS) $(COMMIT_ARGS)
 
 test-pr-descriptions:
