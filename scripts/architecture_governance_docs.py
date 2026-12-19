@@ -45,6 +45,7 @@ FIT_HEADER = [
     "Definition",
     "Status",
     "Evidence IDs",
+    "Reason",
 ]
 
 ID_PATTERNS = {
@@ -126,6 +127,7 @@ def validate_spec(text: str) -> list[str]:
         required_columns=("Quality Attribute", "Definition", "Evidence IDs"),
         status_column="Status",
         statuses=common_validator.FIT_STATUSES,
+        not_applicable_reason_column="Reason",
     )
     errors.extend(fit_errors)
     append_missing(
@@ -142,6 +144,19 @@ def validate_spec(text: str) -> list[str]:
         mapped_fit["Evidence IDs"],
         source="fitness table",
     )
+
+    undeclared_adrs = sorted((seen_adrs or set()) - declared["architecture decisions"])
+    if undeclared_adrs:
+        errors.append(
+            "traceability table: undeclared architecture decision(s): "
+            + ", ".join(undeclared_adrs)
+        )
+    undeclared_fits = sorted((seen_fits or set()) - declared["fitness functions"])
+    if undeclared_fits:
+        errors.append(
+            "fitness table: undeclared fitness function(s): "
+            + ", ".join(undeclared_fits)
+        )
 
     return errors
 

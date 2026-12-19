@@ -32,8 +32,8 @@ This fixture is valid for `make check-architecture-governance`; replace it with 
 
 ## Quality attributes and fitness functions
 
-| Fitness Function ID | Quality Attribute | Definition | Status | Evidence IDs |
-|---|---|---|---|---|
-| FIT-001 | Maintainability | Architecture decisions are documented in ADRs with traceable requirements and evidence | pass | REVIEW-001 |
-| FIT-002 | Security | Architecture decisions record security choices and review findings | pass | RUN-001 |
-| FIT-003 | Accessibility | Accessibility/responsive decisions are linked to product engineering checks | pass | TEST-001 |
+| Fitness Function ID | Quality Attribute | Definition | Status | Evidence IDs | Reason |
+|---|---|---|---|---|---|
+| FIT-001 | Maintainability | Architecture decisions are documented in ADRs with traceable requirements and evidence | pass | REVIEW-001 |  |
+| FIT-002 | Security | Architecture decisions record security choices and review findings | pass | RUN-001 |  |
+| FIT-003 | Accessibility | Accessibility/responsive decisions are linked to product engineering checks | pass | TEST-001 |  |

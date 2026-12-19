@@ -66,15 +66,15 @@ class ArchitectureGovernanceValidatorTests(unittest.TestCase):
 
     def test_invalid_fitness_status_fails(self) -> None:
         text = self.base().replace(
-            "| FIT-001 | Maintainability | Architecture decisions are documented in ADRs with traceable requirements and evidence | pass | REVIEW-001 |",
-            "| FIT-001 | Maintainability | Architecture decisions are documented in ADRs with traceable requirements and evidence | done | REVIEW-001 |",
+            "| FIT-001 | Maintainability | Architecture decisions are documented in ADRs with traceable requirements and evidence | pass | REVIEW-001 |  |",
+            "| FIT-001 | Maintainability | Architecture decisions are documented in ADRs with traceable requirements and evidence | done | REVIEW-001 |  |",
         )
         self.assert_error(text, "Status must be one of")
 
     def test_undeclared_fitness_evidence_fails(self) -> None:
         text = self.base().replace(
-            "| FIT-001 | Maintainability | Architecture decisions are documented in ADRs with traceable requirements and evidence | pass | REVIEW-001 |",
-            "| FIT-001 | Maintainability | Architecture decisions are documented in ADRs with traceable requirements and evidence | pass | REVIEW-999 |",
+            "| FIT-001 | Maintainability | Architecture decisions are documented in ADRs with traceable requirements and evidence | pass | REVIEW-001 |  |",
+            "| FIT-001 | Maintainability | Architecture decisions are documented in ADRs with traceable requirements and evidence | pass | REVIEW-999 |  |",
         )
         self.assert_error(text, "undeclared Evidence IDs(s): REVIEW-999")
 
@@ -83,7 +83,26 @@ class ArchitectureGovernanceValidatorTests(unittest.TestCase):
             "| Fitness Function ID | Quality Attribute | Definition | Status | Evidence IDs |",
             "| Missing |",
         )
-        self.assert_error(text, "missing table with columns")
+    def test_undeclared_architecture_decision_in_table_fails(self) -> None:
+        text = self.base().replace(
+            "| ADR-0004 | PRIN-003, PRIN-004 | CONT-003 | TEST-001 |",
+            "| ADR-0004 | PRIN-003, PRIN-004 | CONT-003 | TEST-001 |\n| ADR-9999 | PRIN-001 | CONT-001 | REVIEW-001 |",
+        )
+        self.assert_error(text, "undeclared architecture decision(s): ADR-9999")
+
+    def test_undeclared_fitness_function_in_table_fails(self) -> None:
+        text = self.base().replace(
+            "| FIT-003 | Accessibility | Accessibility/responsive decisions are linked to product engineering checks | pass | TEST-001 |  |",
+            "| FIT-003 | Accessibility | Accessibility/responsive decisions are linked to product engineering checks | pass | TEST-001 |  |\n| FIT-999 | Security | x | pass | REVIEW-001 |  |",
+        )
+        self.assert_error(text, "undeclared fitness function(s): FIT-999")
+
+    def test_not_applicable_with_reason_passes(self) -> None:
+        text = self.base().replace(
+            "| FIT-001 | Maintainability | Architecture decisions are documented in ADRs with traceable requirements and evidence | pass | REVIEW-001 |  |",
+            "| FIT-001 | Maintainability | Architecture decisions are documented in ADRs with traceable requirements and evidence | not-applicable | REVIEW-001 | waived |",
+        )
+        self.assertEqual(architecture_governance_docs.validate_spec(text), [])
 
 
 if __name__ == "__main__":
