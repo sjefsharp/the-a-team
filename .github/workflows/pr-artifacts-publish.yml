@@ -16,8 +16,8 @@ on:
       commit:
         description: "Full commit OID to associate (defaults to PR head)"
         required: false
-      attach_args:
-        description: "Extra --attach arguments, space separated"
+      attachments:
+        description: "Comma-separated attachment paths"
         required: false
 
 permissions:
@@ -33,6 +33,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install gh-pr-artifact extension
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh extension install github/gh-pr-artifact
       - name: Publish PR artifact
         env:
@@ -41,11 +43,13 @@ jobs:
           ARTIFACT_NAME: ${{ inputs.artifact_name }}
           BODY_FILE: ${{ inputs.body_file }}
           COMMIT: ${{ inputs.commit }}
-          ATTACH_ARGS: ${{ inputs.attach_args }}
+          ATTACHMENTS: ${{ inputs.attachments }}
         run: |
-          python3 scripts/pr_artifact_publish.py \
-            --pr-url "$PR_URL" \
-            --name "$ARTIFACT_NAME" \
-            --body-file "$BODY_FILE" \
-            ${COMMIT:+--commit "$COMMIT"} \
-            ${ATTACH_ARGS:+--attach $ATTACH_ARGS}
+          attach_flags=()
+          IFS=',' read -ra attach_paths <<< "${ATTACHMENTS}"
+          for path in "${attach_paths[@]}"; do
+            [ -n "$path" ] && attach_flags+=("--attach" "$path")
+          done
+          commit_flags=()
+          [ -n "$COMMIT" ] && commit_flags+=("--commit" "$COMMIT")
+          gh pr-artifact publish "$PR_URL" --name "$ARTIFACT_NAME" --body-file "$BODY_FILE" "${attach_flags[@]}" "${commit_flags[@]}"
