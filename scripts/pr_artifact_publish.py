@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Publish a native GitHub pull-request artifact with the gh-pr-artifact extension.
+"""Build and print the native GitHub PR Artifact publish command.
 
-This is a thin wrapper around `gh pr-artifact publish`. It validates arguments
-and emits the exact command it runs; `--dry-run` verifies arguments without
-calling GitHub.
+This is a command builder/validator for `gh pr-artifact publish`. It validates
+arguments and prints the exact command; actual publishing is done by
+`make publish-pr-artifact` or `gh pr-artifact publish` directly, so this module
+never shells out to user-supplied arguments.
 """
 
 from __future__ import annotations
@@ -11,20 +12,16 @@ from __future__ import annotations
 import argparse
 import re
 import shlex
-import subprocess
 import sys
 from pathlib import Path
 
-PR_URL_RE = re.compile(
-    r"^https://github\.com/[^/]+/[^/]+/pull/\d+$"
-)
-GH_PR_ARTIFACT = "gh-pr-artifact"
+PR_URL_RE = re.compile(r"^https://github\.com/[^/]+/[^/]+/pull/\d+$")
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         prog="pr_artifact_publish.py",
-        description="Publish a native GitHub PR artifact.",
+        description="Build the gh pr-artifact publish command.",
     )
     parser.add_argument("--pr-url", required=True, help="GitHub pull request URL")
     parser.add_argument("--name", required=True, help="Artifact name to create/update")
@@ -43,7 +40,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Print the command without running gh",
+        help="Accepted for compatibility; this module only prints the command",
     )
     return parser.parse_args(argv)
 
@@ -73,41 +70,10 @@ def build_publish_command(args: argparse.Namespace) -> list[str]:
     return command
 
 
-def extension_installed() -> bool:
-    try:
-        result = subprocess.run(
-            ["gh", "extension", "list"],
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-    except (subprocess.CalledProcessError, FileNotFoundError) as exc:
-        raise RuntimeError(f"cannot run `gh extension list`: {exc}") from exc
-    return any(GH_PR_ARTIFACT in line for line in result.stdout.splitlines())
-
-
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     command = build_publish_command(args)
-    quoted = " ".join(shlex.quote(part) for part in command)
-    if args.dry_run:
-        print(quoted)
-        return 0
-    if not extension_installed():
-        print(
-            f"gh extension {GH_PR_ARTIFACT} is not installed. "
-            f"Run: gh extension install github/gh-pr-artifact",
-            file=sys.stderr,
-        )
-        return 1
-    try:
-        subprocess.run(command, check=True)
-    except subprocess.CalledProcessError as exc:
-        print(f"`gh pr-artifact publish` failed: {exc}", file=sys.stderr)
-        return exc.returncode
-    except FileNotFoundError as exc:
-        print(f"gh CLI not found: {exc}", file=sys.stderr)
-        return 1
+    print(" ".join(shlex.quote(part) for part in command))
     return 0
 
 

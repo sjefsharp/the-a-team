@@ -223,7 +223,8 @@ test-pr-artifact-publish:
 check-pr-artifact-publish: test-pr-artifact-publish
 
 publish-pr-artifact:
-	python3 scripts/pr_artifact_publish.py --pr-url "$(PR_URL)" --name "$(ARTIFACT_NAME)" --body-file "$(BODY_FILE)" $(ATTACH_ARGS) $(COMMIT_ARGS)
+	gh extension list | grep -q '^gh-pr-artifact	' || { echo "Install: gh extension install github/gh-pr-artifact" >&2; exit 1; }
+	gh pr-artifact publish "$(PR_URL)" --name "$(ARTIFACT_NAME)" --body-file "$(BODY_FILE)" $(ATTACH_ARGS) $(COMMIT_ARGS)
 
 test-pr-descriptions:
 	python3 -m py_compile scripts/pr_descriptions_docs.py scripts/test_pr_descriptions_docs.py
