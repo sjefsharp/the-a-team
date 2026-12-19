@@ -240,6 +240,15 @@ test-agent-customization:
 check-agent-customization: test-agent-customization
 	python3 scripts/agent_customization_docs.py
 
+test-agent-evaluation:
+	python3 -m py_compile scripts/agent_evaluation_docs.py scripts/test_agent_evaluation_docs.py
+	python3 -m unittest discover -s scripts -p 'test_agent_evaluation_docs.py' -v
+
+check-agent-evaluation: test-agent-evaluation
+	python3 scripts/agent_evaluation_docs.py
+	make check-capability
+	make doc-drift
+
 capability-check:
 	python3 scripts/capability_map.py validate --repo .
 	python3 scripts/capability_map.py scan --repo . --offline --format md

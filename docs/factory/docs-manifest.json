@@ -1153,6 +1153,49 @@
         "scripts/agent_customization_docs.py"
       ],
       "notes": "Valid agent customization manifest fixture used by make check-agent-customization."
+    },
+    {
+      "path": "docs/factory/AGENT-EVALUATION.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/AGENT-EVALUATION.md",
+        "docs/factory/agent-evaluation-example.md",
+        "docs/factory/agent-evaluation-report.md",
+        "scripts/agent_evaluation_docs.py",
+        "scripts/test_agent_evaluation_docs.py",
+        "docs/factory/capability-map.yaml",
+        "docs/factory/docs-manifest.json",
+        "Makefile",
+        ".github/workflows/agent-evaluation-check.yml"
+      ],
+      "sources": [
+        "docs/factory/AGENT-EVALUATION.md",
+        "docs/factory/agent-evaluation-example.md",
+        "docs/factory/agent-evaluation-report.md",
+        "scripts/agent_evaluation_docs.py",
+        "scripts/test_agent_evaluation_docs.py",
+        "docs/factory/capability-map.yaml",
+        "docs/factory/docs-manifest.json"
+      ],
+      "notes": "Agent evaluation and continuous improvement: evaluation plan, metrics, drift/conflict detection, evidence retention, and review gate."
+    },
+    {
+      "path": "docs/factory/agent-evaluation-example.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/agent-evaluation-example.md",
+        "scripts/agent_evaluation_docs.py",
+        "Makefile"
+      ],
+      "sources": [
+        "docs/factory/agent-evaluation-example.md",
+        "scripts/agent_evaluation_docs.py"
+      ],
+      "notes": "Valid agent evaluation example fixture used by make check-agent-evaluation."
     }
   ]
 }

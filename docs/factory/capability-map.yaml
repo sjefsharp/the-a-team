@@ -137,6 +137,18 @@ capabilities:
     minimal_fix: none
     owner: factory-owner
     notes: Factory governance uses the factory-owner profile and the AGENTS stewardship skill.
+  - id: agent-evaluation
+    name: Agent evaluation and continuous improvement
+    status: covered
+    demand: [evaluation plan, regression checks, drift/conflict detection, evidence retention]
+    assets:
+      - skill:doc-drift-steward
+      - hook:doc_drift_hook.py
+      - process:agent-evaluation
+    gap_type: none
+    minimal_fix: none
+    owner: factory-owner
+    notes: Evaluation skeleton reuses doc drift, capability map, hooks doctor, and Make/CI checks; effectiveness to be validated in item 17 pilot, not claimed from presence alone.
   - id: communication
     name: Clear communication and AI-slop review
     status: covered
