@@ -234,7 +234,7 @@ Completion record (item 04):
 - `make check-capability`: passes (capability registry valid; 15 tests OK).
 - `python3 scripts/capability_map.py scan --repo . --offline --format md`: exits 0; generated map matches committed capability-map.md.
 - No new profile, infrastructure, or paid service; T0 propose-only preserved for any future profile.
-- PR #TBD; independent review: reviewer; merge: squash after all checks green and PR threads resolved.
+- PR #65; independent review: reviewer; merge: squash after all checks green and PR threads resolved.
 - Documentation only; rollback: revert coverage record, no runtime impact.
 
 Required approvals: independent review; factory-owner approval for capability-evolution record.
