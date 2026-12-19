@@ -51,6 +51,7 @@ Initial skeleton, approved by the human principal on 2026-12-16. No product code
 35. `INDEPENDENT-VERIFICATION.md` — independent review route, self-merge limits, risk-based quality gates, and auditable acceptance evidence.
 36. `PR-ARTIFACTS.md` — pull request artifact sources and lifecycle, privacy constraints, and evidence schema.
 37. `PR-DESCRIPTIONS.md` — concise accessible visual-first PR description template with impact, risk, validation, residual risk, rollback, and compliance-checklist guidance.
+38. `AGENT-CUSTOMIZATION.md` — agent customization architecture for structuring, versioning, governing, discovering, composing, and distributing customizations.
 
 Do not treat generated docs as canonical; edit the source and regenerate.
 

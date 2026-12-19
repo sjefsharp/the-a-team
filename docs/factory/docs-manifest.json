@@ -1089,6 +1089,47 @@
         "scripts/pr_descriptions_docs.py"
       ],
       "notes": "Valid visual-first PR description fixture used by make check-pr-descriptions."
+    },
+    {
+      "path": "docs/factory/AGENT-CUSTOMIZATION.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/AGENT-CUSTOMIZATION.md",
+        "docs/factory/agent-customization-example.md",
+        "scripts/agent_customization_docs.py",
+        "scripts/test_agent_customization_docs.py",
+        "docs/factory/capability-map.yaml",
+        "docs/factory/PROFILE-HOOKS.md",
+        "Makefile",
+        ".github/workflows/agent-customization-check.yml"
+      ],
+      "sources": [
+        "docs/factory/AGENT-CUSTOMIZATION.md",
+        "docs/factory/agent-customization-example.md",
+        "scripts/agent_customization_docs.py",
+        "scripts/test_agent_customization_docs.py",
+        "docs/factory/capability-map.yaml",
+        "docs/factory/PROFILE-HOOKS.md"
+      ],
+      "notes": "Agent customization architecture: structuring, versioning, governing, discovering, composing, and distributing customizations."
+    },
+    {
+      "path": "docs/factory/agent-customization-example.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/agent-customization-example.md",
+        "scripts/agent_customization_docs.py",
+        "Makefile"
+      ],
+      "sources": [
+        "docs/factory/agent-customization-example.md",
+        "scripts/agent_customization_docs.py"
+      ],
+      "notes": "Valid agent customization manifest fixture used by make check-agent-customization."
     }
   ]
 }

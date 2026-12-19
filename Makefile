@@ -223,6 +223,13 @@ test-pr-descriptions:
 check-pr-descriptions: test-pr-descriptions
 	python3 scripts/pr_descriptions_docs.py
 
+test-agent-customization:
+	python3 -m py_compile scripts/agent_customization_docs.py scripts/test_agent_customization_docs.py
+	python3 -m unittest discover -s scripts -p 'test_agent_customization_docs.py' -v
+
+check-agent-customization: test-agent-customization
+	python3 scripts/agent_customization_docs.py
+
 capability-check:
 	python3 scripts/capability_map.py validate --repo .
 	python3 scripts/capability_map.py scan --repo . --offline --format md
