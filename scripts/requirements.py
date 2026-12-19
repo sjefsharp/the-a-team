@@ -7,7 +7,6 @@ This is a structural check: it does not prove semantic necessity or completeness
 
 from __future__ import annotations
 
-import argparse
 import re
 import sys
 from pathlib import Path
@@ -87,11 +86,8 @@ def parse_requirements_table(text: str) -> tuple[list[dict[str, str]], list[str]
     return rows, []
 
 
-def validate_file(path: str | Path) -> list[str]:
-    file = Path(path)
-    if not file.exists():
-        return [f"missing file: {file}"]
-    rows, errors = parse_requirements_table(file.read_text(encoding="utf-8"))
+def validate_text(text: str) -> list[str]:
+    rows, errors = parse_requirements_table(text)
     if errors:
         return errors
 
@@ -148,17 +144,20 @@ def validate_file(path: str | Path) -> list[str]:
     return errors
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Validate Markdown requirements tables.")
-    parser.add_argument("--file", required=True, help="requirements Markdown file")
-    args = parser.parse_args(argv)
+def validate_example(repo: str | Path = ".") -> list[str]:
+    file = Path(repo) / "docs/factory/requirements-example.md"
+    if not file.exists():
+        return [f"missing file: {file}"]
+    return validate_text(file.read_text(encoding="utf-8"))
 
-    errors = validate_file(args.file)
+
+def main() -> int:
+    errors = validate_example(".")
     if errors:
         for error in errors:
             print(f"- {error}", file=sys.stderr)
         return 1
-    print(f"OK: {args.file} is valid")
+    print("OK: docs/factory/requirements-example.md is valid")
     return 0
 
 

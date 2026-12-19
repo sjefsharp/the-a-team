@@ -158,7 +158,7 @@ test-requirements:
 	python3 -m unittest discover -s scripts -p 'test_requirements.py' -v
 
 check-requirements: test-requirements
-	python3 scripts/requirements.py --file docs/factory/requirements-example.md
+	python3 scripts/requirements.py
 
 capability-check:
 	python3 scripts/capability_map.py validate --repo .
