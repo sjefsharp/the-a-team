@@ -70,8 +70,11 @@ def validate_spec(text: str) -> list[str]:
     for heading in (
         "## Summary",
         "## Purpose",
+        "## Change Impact",
+        "## Blast Radius",
         "## Risk",
         "## Validation Status",
+        "## Residual Risks",
         "## Rollback Options",
         "## Visual Impact",
         "## Accessibility/Readability",

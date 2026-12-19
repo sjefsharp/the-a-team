@@ -53,6 +53,13 @@ class PRDescriptionsValidatorTests(unittest.TestCase):
         )
         self.assert_error(text, "## Summary must not be empty")
 
+    def test_empty_change_impact_fails(self) -> None:
+        text = self.base().replace(
+            "## Change Impact\nAdds `docs/factory/PR-DESCRIPTIONS.md`, an example, validator, tests, Make target, CI check, manifest/drift entries, and README/OPERATING-MODEL pointers.",
+            "## Change Impact\n",
+        )
+        self.assert_error(text, "## Change Impact must not be empty")
+
     def test_missing_rollback_fails(self) -> None:
         text = self.base().replace("## Rollback Options\nRevert this PR;", "## Rollback Options Removed\nRevert this PR;")
         self.assert_error(text, "missing section: ## Rollback Options")
