@@ -364,6 +364,20 @@ Rollback / recovery: remove gate template and frozen asset references; no produc
 
 Completion evidence requirements: commit hash, PR number, reviewer name, gate output, acceptance record, merge confirmation, clean workspace.
 
+Completion record (item 07):
+- Goal gate template documented in `docs/factory/independent-verification-example.md`: deterministic checks plus independent review; executing agent cannot self-approve; review route implementer != reviewer; high-risk changes need factory-owner/human approval; self-merge limit requires all checks green + unresolved threads resolved + squash merge + independent review sign-off.
+- Frozen assets (validation change dry run): execution plan record and software policy listed as frozen; hash pending; excludes caches/symlinks/repo roots; pass discarded if a frozen path changes; CI and rulesets remain authoritative.
+- Acceptance evidence (dry run): TEST-001 unit test pass, RUN-001 CI check run success, REVIEW-001 independent review resolved.
+- Dry run performed on a non-production change: no production state changed, no secret material included, no self-approval.
+- `make check-independent-verification`: OK (14 tests pass; independent_verification_docs.py valid).
+- `make check-agents`: OK.
+- `make security-audit`: OK (0 open code scanning alerts).
+- No production change, no secret material, no self-approval; no new profiles/credentials/paid services; T0 propose-only preserved.
+- PR #68; independent review: factory-owner; merge: squash after all checks green and PR threads resolved.
+- Policy/template only; rollback: remove gate template and frozen asset references, no production state.
+
+Required approvals: independent review; human acceptance for gate use on high-risk changes.
+
 ### 08 — Observability and architectural fitness baseline
 
 Objective / outcome: Establish a small baseline of outcome metrics and a few executable architectural fitness checks reusing existing validators, CI, hooks, and Make targets. No general-purpose policy engine.

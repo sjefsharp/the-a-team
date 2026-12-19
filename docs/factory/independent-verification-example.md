@@ -28,3 +28,16 @@ This fixture is valid for `make check-independent-verification`; replace it with
 | TEST-001 | unit test | scripts/test_spec_docs.py | spec acceptance | pass | unittest |
 | REVIEW-001 | independent review | PR #43 thread resolution | spec change | resolved | reviewer |
 | RUN-001 | CI check run | spec-check workflow | PR #43 | success | CI |
+
+## Frozen assets (validation change dry run)
+
+| Asset | Path | Frozen | Hash | Change scope | Notes |
+|---|---|---|---|---|---|
+| Execution plan record | docs/factory/evolutionary-architecture-execution-plan.md | yes | pending | item 07 completion record | validated dry run |
+| Software policy | docs/factory/software-policy.md | yes | pending | item 06 supply-chain section | validated dry run |
+
+Frozen assets exclude caches, symlinks, and repo roots. A frozen path that changes invalidates the gate pass; CI and rulesets remain authoritative.
+
+## Rollback / recovery
+
+Remove gate template and frozen asset references; no production state affected.
