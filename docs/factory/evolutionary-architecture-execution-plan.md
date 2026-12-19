@@ -273,6 +273,17 @@ Rollback / recovery: revert record; no runtime impact.
 
 Completion evidence requirements: commit hash, PR number, reviewer name, audit output, acceptance record, merge confirmation, clean workspace.
 
+Completion record (item 05):
+- Trust-boundary risk record added to `docs/factory/security-baseline.md` ("Trust-boundary risk record (Hermes profiles)"): 4 risks (TBR-001..004) for shared Git/GitHub, SSH/CLI cloud, shared OS/user, and profile-as-principal assumptions; compensating controls (least privilege, separation of duties, scoped credentials, fail-closed, supply-chain gating, code scanning gate); limitations and residual risk documented; no credential rotation, production access, or infrastructure changes.
+- `make security-audit`: OK (0 open code scanning alerts).
+- `make check-security-alerts`: security-gate OK (0 open code scanning alerts; 3 tests OK).
+- No secrets in commit; approval gates remain; MCP/skill supply-chain gated by item 06 (unchanged).
+- Residual risk accepted by human review at completion; no unresolved high-risk finding without recorded compensating control or explicit human acceptance.
+- PR #66; independent review: reviewer; merge: squash after all checks green and PR threads resolved.
+- Documentation only; rollback: revert record, no runtime impact.
+
+Required approvals: independent review; human acceptance of residual risk where technical enforcement is unavailable.
+
 ### 06 — Skill, hook, and MCP supply-chain integrity
 
 Objective / outcome: Record the policy that no MCP server, external skill, or plugin is installed or configured without explicit approval and supply-chain review. Penpot MCP remains absent unless a real product needs visual design.

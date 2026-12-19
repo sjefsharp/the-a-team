@@ -48,6 +48,36 @@ Before the repository was public, these attempts failed or were unconfirmed:
 
 No settings were changed by those earlier attempts.
 
+## Trust-boundary risk record (Hermes profiles)
+
+Risk assessment date: 2026-12-19. Baseline: Hermes profiles are logical isolation boundaries, not automatic security principals. Shared credentials and shared OS/user access are residual risks for independent assurance.
+
+### Risks
+
+| ID | Risk | Impact | Likelihood | Residual risk |
+|---|---|---|---|---|
+| TBR-001 | Shared Git/GitHub credentials across profiles | A compromised profile inherits shared repo access | Medium | Record; compensating controls below |
+| TBR-002 | Shared SSH/CLI cloud credentials across profiles | Scope blast radius if one profile is compromised | Medium | Record; scoped credentials where feasible |
+| TBR-003 | Shared OS/user access across profiles | Profiles share host/user privileges; no automatic independent assurance | High | Record; OS-level isolation is the boundary |
+| TBR-004 | Profiles treated as security principals by assumption | Misleading assurance; incident response gaps | Medium | Document limitation; human acceptance recorded |
+
+### Compensating controls
+
+- Least privilege: grant minimum capability per profile; no wildcard permissions.
+- Separation of duties: independent review by a different role for acceptance; high-risk actions require explicit human approval (T0 propose-only preserved).
+- Scoped credentials: use short-lived/scoped tokens where the platform supports it; prefer per-operation scoping over long-lived shared secrets.
+- Fail-closed: unauthorized security-sensitive actions are blocked by approval gates; no unattended production/external writes.
+- Supply-chain gating: MCP/skill installs gated by item 06; no unpinned servers or wildcard allow-lists.
+- Code scanning gate: `make check-security-alerts` blocks merge on open alerts (0 open today).
+
+### Limitations and residual risk
+
+- Technical enforcement for profile-level credential isolation is not available in the current Hermes/OS setup; profiles share the host/user boundary. Residual risk remains for shared credentials and shared OS access.
+- Where technical enforcement is unavailable, this record documents the limitation, the compensating controls above, and the residual risk. No credential rotation, production access, or infrastructure changes are made under this item.
+- Residual-risk acceptance: recorded by human review at item completion; any unresolved high-risk finding must have an explicit compensating control or explicit human acceptance before merge.
+
+Security controls: no secrets in commits; approval gates remain; MCP/skill supply-chain gated by item 06.
+
 ## Manual next steps
 
 1. Re-run `gh secure status --repo sjefsharp/the-a-team` after any plan/visibility change.
