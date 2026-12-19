@@ -42,6 +42,7 @@ Initial skeleton, approved by the human principal on 2026-12-16. No product code
 26. `ambitious-goals-execution-plan.md` — temporary execution checklist for the capability improvement plan; removed in its final acceptance PR.
 27. `profile-hooks.md` — design for per-profile hook inheritance; implementation is a separate approved change.
 28. `REQUIREMENTS.md` — requirements engineering scope, template, quality checks, traceability, and validation.
+29. `SPEC-DRIVEN-PROCESS.md` — specification-before-code process, versioned spec template, change flow, acceptance mapping, and validation.
 
 Do not treat generated docs as canonical; edit the source and regenerate.
 

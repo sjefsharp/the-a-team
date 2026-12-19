@@ -710,6 +710,61 @@
         "scripts/requirements.py"
       ],
       "notes": "Valid requirements table fixture used by make check-requirements."
+    },
+    {
+      "path": "docs/factory/SPEC-DRIVEN-PROCESS.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/SPEC-DRIVEN-PROCESS.md",
+        "docs/factory/spec-template.md",
+        "docs/factory/spec-example.md",
+        "scripts/spec_docs.py",
+        "scripts/test_spec_docs.py",
+        "Makefile",
+        ".github/workflows/spec-check.yml"
+      ],
+      "sources": [
+        "docs/factory/SPEC-DRIVEN-PROCESS.md",
+        "docs/factory/spec-template.md",
+        "docs/factory/spec-example.md",
+        "scripts/spec_docs.py",
+        "scripts/test_spec_docs.py"
+      ],
+      "notes": "Specification-before-code process, versioned spec template, change flow, acceptance mapping, and validation."
+    },
+    {
+      "path": "docs/factory/spec-template.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/spec-template.md",
+        "docs/factory/SPEC-DRIVEN-PROCESS.md",
+        "docs/factory/spec-example.md"
+      ],
+      "sources": [
+        "docs/factory/spec-template.md",
+        "docs/factory/SPEC-DRIVEN-PROCESS.md"
+      ],
+      "notes": "Versioned Markdown specification template with metadata and acceptance/change tables."
+    },
+    {
+      "path": "docs/factory/spec-example.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/spec-example.md",
+        "scripts/spec_docs.py",
+        "Makefile"
+      ],
+      "sources": [
+        "docs/factory/spec-example.md",
+        "scripts/spec_docs.py"
+      ],
+      "notes": "Valid specification fixture used by make check-spec."
     }
   ]
 }
