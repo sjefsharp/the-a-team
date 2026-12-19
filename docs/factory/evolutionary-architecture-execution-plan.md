@@ -412,6 +412,17 @@ Rollback / recovery: revert metric/fitness additions; no runtime impact.
 
 Completion evidence requirements: commit hash, PR number, reviewer name, check output, baseline record, merge confirmation, clean workspace.
 
+Completion record (item 08):
+- Metric baseline record documented in `docs/factory/OPERATING-MODEL.md` ("Metric baseline (item 08)"): open code scanning alerts 0; AGENTS.md rule count 22 rules across 3 AGENTS.md files; capability coverage 9 covered / 1 gap / 2 future; inventory items 6 (all oss/free-to-use, cost free, status approved); PR review threads unresolved 0; merged PRs items 01–07 (#62–#68).
+- Architectural fitness checks documented (item 08): AGENTS.md rule validity, capability registry validity, security alert gate, git workflow guardrails, software policy, independent verification docs — each with tool/check, pass threshold, CI cadence; checks are mechanical validators, not design guarantees; baselines precede targets; targets set only when a real product use case exists.
+- Verification commands all pass: `make check-agents` (OK), `make check-capability` (OK), `make check-security-alerts` (security-gate OK, 0 open alerts), `make git-check` (ok: true), unit test suite (OK).
+- No new dashboard/service/infrastructure; no agent self-optimization for scores; read-only metrics; no secrets; T0 propose-only preserved; no new profiles/credentials/paid services.
+- `make check-agents` OK (3 AGENTS.md, 22 rules, 3 map entries); `make check-capability` OK (registry valid, 15 tests OK); `make check-security-alerts` OK (0 open code scanning alerts); `make git-check` OK; unit test suite OK.
+- PR #69; independent review: reviewer; merge: squash after all checks green and PR threads resolved.
+- Metric/fitness additions only; rollback: revert metric/fitness additions, no runtime impact.
+
+Required approvals: independent review; factory-owner approval for metric baseline.
+
 ### 09 — Light artifact, handoff, and delegation patterns
 
 Objective / outcome: Adopt a lightweight artifact frontmatter, handoff contract, and delegation template only when a real product handoff exists. Strip historical SAFe and Azure Boards coupling; reuse task-first task-artifact-deploy-close sequencing.
