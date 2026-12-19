@@ -39,6 +39,14 @@ class RequirementsValidatorTests(unittest.TestCase):
         )
         self.assertEqual(errors, [])
 
+    def test_short_or_four_digit_ids_fail(self) -> None:
+        errors = validate_rows(
+            "| FR-001 | functional | <statement> | <source> | AC-1 | "
+            "TEST-1 | approved | none | yes |"
+        )
+        self.assertTrue(any("Acceptance criteria" in error for error in errors))
+        self.assertTrue(any("Evidence IDs" in error for error in errors))
+
     def test_duplicate_id_fails(self) -> None:
         errors = validate_rows(
             "| FR-001 | functional | <statement> | <source> | AC-001 | "

@@ -24,8 +24,8 @@ REQUIRED_COLUMNS = (
 )
 
 ID_RE = re.compile(r"^(FR|NFR)-\d{3}$")
-AC_RE = re.compile(r"\bAC-\d+\b")
-EVIDENCE_RE = re.compile(r"\b(?:TEST|REVIEW|OBS|RUN)-\d+\b")
+AC_RE = re.compile(r"\bAC-\d{3}\b")
+EVIDENCE_RE = re.compile(r"\b(?:TEST|REVIEW|OBS|RUN)-\d{3}\b")
 STATUSES = {"draft", "approved", "superseded"}
 AMBIGUITIES = {"none", "low", "medium"}
 TESTABILITY = {"yes", "partial"}
