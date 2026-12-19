@@ -48,6 +48,7 @@ Initial skeleton, approved by the human principal on 2026-12-16. No product code
 32. `BDD.md` — Behavior-Driven Development scenario format, Given/When/Then steps, requirements-to-evidence traceability, and validation.
 33. `TDD.md` — test-driven development loop, test tiers, requirements-to-evidence traceability, and validation.
 34. `PDD.md` — proof-driven development evaluation scoping, PDD IDs, conclusions, and validation.
+35. `INDEPENDENT-VERIFICATION.md` — independent review route, self-merge limits, risk-based quality gates, and auditable acceptance evidence.
 
 Do not treat generated docs as canonical; edit the source and regenerate.
 

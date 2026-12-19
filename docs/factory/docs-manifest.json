@@ -966,6 +966,49 @@
         "scripts/pdd_docs.py"
       ],
       "notes": "Valid PDD evaluation-note fixture used by make check-pdd."
+    },
+    {
+      "path": "docs/factory/INDEPENDENT-VERIFICATION.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/INDEPENDENT-VERIFICATION.md",
+        "docs/factory/independent-verification-example.md",
+        "scripts/independent_verification_docs.py",
+        "scripts/test_independent_verification_docs.py",
+        "docs/factory/TDD.md",
+        "docs/factory/PDD.md",
+        "docs/factory/SECURITY-BASELINE.md",
+        "docs/factory/SOFTWARE-POLICY.md",
+        "Makefile",
+        ".github/workflows/independent-verification-check.yml"
+      ],
+      "sources": [
+        "docs/factory/INDEPENDENT-VERIFICATION.md",
+        "docs/factory/independent-verification-example.md",
+        "scripts/independent_verification_docs.py",
+        "scripts/test_independent_verification_docs.py",
+        "docs/factory/TDD.md",
+        "docs/factory/PDD.md"
+      ],
+      "notes": "Independent verification route, self-merge limits, risk-based quality gates, and auditable acceptance evidence."
+    },
+    {
+      "path": "docs/factory/independent-verification-example.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/independent-verification-example.md",
+        "scripts/independent_verification_docs.py",
+        "Makefile"
+      ],
+      "sources": [
+        "docs/factory/independent-verification-example.md",
+        "scripts/independent_verification_docs.py"
+      ],
+      "notes": "Valid quality-gate and evidence-schema fixture used by make check-independent-verification."
     }
   ]
 }

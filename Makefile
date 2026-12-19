@@ -202,6 +202,13 @@ test-pdd:
 check-pdd: test-pdd
 	python3 scripts/pdd_docs.py
 
+test-independent-verification:
+	python3 -m py_compile scripts/independent_verification_docs.py scripts/test_independent_verification_docs.py
+	python3 -m unittest discover -s scripts -p 'test_independent_verification_docs.py' -v
+
+check-independent-verification: test-independent-verification
+	python3 scripts/independent_verification_docs.py
+
 capability-check:
 	python3 scripts/capability_map.py validate --repo .
 	python3 scripts/capability_map.py scan --repo . --offline --format md
