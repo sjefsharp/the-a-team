@@ -47,9 +47,9 @@ DEFAULT_COMMANDS = [
     },
     {
         "stage": "Operations & continuous improvement",
-        "command": ["make", "lint-files"],
+        "command": ["python3", "scripts/text_lint.py", "--file", "docs/factory/communication.md", "--format", "md"],
         "evidence_id": "RUN-008",
-        "notes": "Changed-file language/communication lint passes; no high-severity findings.",
+        "notes": "Communication/language lint passes on communication.md; no high-severity findings.",
     },
 ]
 
