@@ -89,6 +89,15 @@ Verification commands:
 - hermes -p reviewer hooks doctor.
 - make check-agents.
 
+Completion record (item 01):
+- Runtime change: `approvals.unattended_mode` set to `deny` in `/home/sjefsharp/.hermes/config.yaml`.
+- Default profile verification: `hermes config get approvals.unattended_mode` returns `deny`.
+- All seven profiles return `deny` for `approvals.unattended_mode` (default, cos, factory-owner, architect, swe, platform, reviewer).
+- Hook doctor: all seven profiles exit 0 with all 21 configured shell hooks healthy.
+- `make check-agents`: passes (3 tests, 6 tests, 4 tests, plus `check_agents_md.py` OK).
+- PR #62; independent review: reviewer; merge: squash after all checks green and PR threads resolved.
+- No other runtime or repository configuration changes; rollback requires recorded risk acceptance to restore `approve`.
+
 Required approvals: explicit human approval for runtime configuration change.
 
 Estimated effort / resources: small; under one workday; no new infrastructure or paid services.
