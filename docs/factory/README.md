@@ -45,6 +45,7 @@ Initial skeleton, approved by the human principal on 2026-12-16. No product code
 29. `SPEC-DRIVEN-PROCESS.md` — specification-before-code process, versioned spec template, change flow, acceptance mapping, and validation.
 30. `PRODUCT-ENGINEERING.md` — product engineering capability decision, design/implementation workflow, accessibility/responsive checks, and traceability.
 31. `ARCHITECTURE-GOVERNANCE.md` — architecture principles, ADR and technical-contract governance, quality attributes, fitness functions, and traceability.
+32. `BDD.md` — Behavior-Driven Development scenario format, Given/When/Then steps, requirements-to-evidence traceability, and validation.
 
 Do not treat generated docs as canonical; edit the source and regenerate.
 

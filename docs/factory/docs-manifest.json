@@ -845,6 +845,46 @@
         "scripts/architecture_governance_docs.py"
       ],
       "notes": "Valid architecture decision/fitness-function fixture used by make check-architecture-governance."
+    },
+    {
+      "path": "docs/factory/BDD.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/BDD.md",
+        "docs/factory/bdd-example.md",
+        "scripts/bdd_docs.py",
+        "scripts/test_bdd_docs.py",
+        "docs/factory/REQUIREMENTS.md",
+        "docs/factory/SPEC-DRIVEN-PROCESS.md",
+        "Makefile",
+        ".github/workflows/bdd-check.yml"
+      ],
+      "sources": [
+        "docs/factory/BDD.md",
+        "docs/factory/bdd-example.md",
+        "scripts/bdd_docs.py",
+        "scripts/test_bdd_docs.py",
+        "docs/factory/REQUIREMENTS.md"
+      ],
+      "notes": "Behavior-Driven Development scenario format, Given/When/Then steps, requirements-to-evidence traceability, and validation."
+    },
+    {
+      "path": "docs/factory/bdd-example.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/bdd-example.md",
+        "scripts/bdd_docs.py",
+        "Makefile"
+      ],
+      "sources": [
+        "docs/factory/bdd-example.md",
+        "scripts/bdd_docs.py"
+      ],
+      "notes": "Valid BDD scenario fixture used by make check-bdd."
     }
   ]
 }
