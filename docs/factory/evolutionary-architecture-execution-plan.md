@@ -318,6 +318,18 @@ Rollback / recovery: revert policy note; no runtime impact.
 
 Completion evidence requirements: commit hash, PR number, reviewer name, policy output, merge confirmation, clean workspace.
 
+Completion record (item 06):
+- Supply-chain integrity note added to `docs/factory/software-policy.md` ("Supply-chain integrity for MCP/skill additions"): no MCP server, external skill, or plugin installed/configured by default; every addition requires recorded human approval and supply-chain review; servers pinned; no unpinned servers/empty allow-lists/wildcard allow-lists; paid providers/unapproved models require per-named-agent exception with approval, cost cap, review date; MCP/skill inventory unchanged (zero installed); no secrets in commits; human approval before any MCP/skill/provider change.
+- `make check-software-policy`: OK (6 inventory items).
+- `make test-software-policy`: OK (7 tests).
+- `python3 scripts/check_software_policy.py`: software-policy OK.
+- No MCP installation, no skill installation, no provider change; no new profiles, credentials, or paid services; T0 propose-only preserved.
+- Penpot MCP remains absent unless a real product needs visual design.
+- PR #67; independent review: reviewer; merge: squash after all checks green and PR threads resolved.
+- Policy only; rollback: revert policy note, no runtime impact.
+
+Required approvals: independent review; explicit human approval before any MCP or skill installation.
+
 ### 07 — Independent verification and protected acceptance assets readiness
 
 Objective / outcome: Define a Hermes goal gate and frozen-asset template for high-risk acceptance, verified on a non-production change. Independent reviewer or human must sign off; the executing agent cannot self-approve.
