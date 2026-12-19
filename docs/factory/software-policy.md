@@ -67,6 +67,18 @@ This gate validates the inventory and ledger. It is not a full dependency-licens
 
 Review the inventory when a plan changes, a free limit is reached, a provider changes, or a new agent/provider is added. Keep review dates current.
 
+## Supply-chain integrity for MCP/skill additions
+
+The A-Team does not install or configure any MCP server, external skill, or plugin without explicit approval and supply-chain review. Hermes supports MCP natively but it is unconfigured for the A-Team; Penpot MCP remains absent unless a real product needs visual design.
+
+Rules:
+
+- No MCP server, external skill, or plugin is added by default. Every addition requires a recorded human approval and supply-chain review.
+- Servers must be pinned; no unpinned servers, empty allow-lists, or wildcard (`*`) MCP allow-lists.
+- Paid providers or unapproved models require a per-named-agent exception recorded in `docs/factory/software-inventory.yaml` and `docs/factory/agent-provider-exceptions.yaml`, with approval, cost cap, and review date (see Agent provider ledger).
+- The MCP/skill inventory is unchanged by this item: zero MCP servers, zero external skills, zero plugins installed.
+- No secrets in commits; human approval required before any MCP, skill, or provider change.
+
 ## Rollback
 
 Revert this PR to restore the previous policy. The ledger can be removed without deleting credentials.
