@@ -34,7 +34,13 @@ class SpecValidatorTests(unittest.TestCase):
     def test_invalid_change_date_fails(self) -> None:
         text = self.base().replace("2026-12-19", "2026/12/19")
         self.assertTrue(
-            any("change-history date must be a real YYYY-MM-DD" in error for error in spec_docs.validate_spec(text))
+            any("change-history date must be YYYY-MM-DD" in error for error in spec_docs.validate_spec(text))
+        )
+
+    def test_basic_change_date_fails(self) -> None:
+        text = self.base().replace("2026-12-19", "20261219")
+        self.assertTrue(
+            any("change-history date must be YYYY-MM-DD" in error for error in spec_docs.validate_spec(text))
         )
 
     def test_impossible_change_date_fails(self) -> None:

@@ -22,6 +22,7 @@ METADATA_KEYS = (
 )
 
 VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
+DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 ID_RE = re.compile(r"\b(?:FR|NFR)-\d{3}\b")
 AC_RE = re.compile(r"\bAC-\d{3}\b")
 EVIDENCE_RE = re.compile(r"\b(?:TEST|REVIEW|OBS|RUN)-\d{3}\b")
@@ -190,12 +191,15 @@ def validate_spec(text: str) -> list[str]:
                 continue
             if not VERSION_RE.match(row["Version"]):
                 errors.append(f"change-history version must be major.minor.patch: {row['Version']}")
-            try:
-                date.fromisoformat(row["Date"])
-            except ValueError:
-                errors.append(
-                    f"change-history date must be a real YYYY-MM-DD: {row['Date']}"
-                )
+            if not DATE_RE.fullmatch(row["Date"]):
+                errors.append(f"change-history date must be YYYY-MM-DD: {row['Date']}")
+            else:
+                try:
+                    date.fromisoformat(row["Date"])
+                except ValueError:
+                    errors.append(
+                        f"change-history date must be a real YYYY-MM-DD: {row['Date']}"
+                    )
             if not row["Change"].strip():
                 errors.append("change-history row: Change must not be empty")
             if not row["Reason"].strip():
