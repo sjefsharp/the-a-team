@@ -76,7 +76,7 @@ There are no product templates/schemas in the repo yet. When introduced, apply t
 - ADRs — architecture, ontology, capability-mapping, and other significant decisions.
 - `docs/domain/glossary.yaml` — canonical domain/ubiquitous-language terms; generated Markdown is not canonical.
 - `docs/factory/capability-map.yaml` — canonical capability registry; generated map is not canonical.
-- Product spec in the product workspace — authoritative for that product’s scope/acceptance, within the factory/charter/operating model.
+- Product spec in the product workspace — authoritative for that product’s scope/acceptance, within the factory/charter/operating model; see `SPEC-DRIVEN-PROCESS.md` for versioning, change flow, and acceptance mapping.
 - Human principal — final authority for scope/acceptance, budget/data access, high-risk/irreversible actions, and external communication.
 
 Generated artifacts (such as `ubiquitous-language.md`, `capability-map.md`, and agent maps) are not canonical; edit sources and regenerate. Significant changes need an ADR or register update in the same change set.
