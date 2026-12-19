@@ -29,7 +29,7 @@ class PRArtifactsValidatorTests(unittest.TestCase):
 
     def test_missing_artifact_policy_fails(self) -> None:
         text = self.base().replace(
-            "Artifact Policy: CI workflow logs and validator outputs are artifacts; no screenshots or visual diffs by default",
+            "Artifact Policy: GitHub PR Artifacts (public preview) via `gh-pr-artifact`; CI workflow logs and validator outputs remain supporting artifacts; no screenshots or visual diffs by default",
             "Artifact Policy:",
         )
         self.assert_error(text, "Artifact Policy must not be empty")

@@ -1018,20 +1018,43 @@
       "triggers": [
         "docs/factory/PR-ARTIFACTS.md",
         "docs/factory/pr-artifacts-example.md",
+        "docs/factory/pr-artifacts-report.md",
         "scripts/pr_artifacts_docs.py",
         "scripts/test_pr_artifacts_docs.py",
+        "scripts/pr_artifact_publish.py",
+        "scripts/test_pr_artifact_publish.py",
         "docs/factory/INDEPENDENT-VERIFICATION.md",
         "Makefile",
-        ".github/workflows/pr-artifacts-check.yml"
+        ".github/workflows/pr-artifacts-check.yml",
+        ".github/workflows/pr-artifacts-publish.yml"
       ],
       "sources": [
         "docs/factory/PR-ARTIFACTS.md",
         "docs/factory/pr-artifacts-example.md",
+        "docs/factory/pr-artifacts-report.md",
         "scripts/pr_artifacts_docs.py",
         "scripts/test_pr_artifacts_docs.py",
+        "scripts/pr_artifact_publish.py",
+        "scripts/test_pr_artifact_publish.py",
         "docs/factory/INDEPENDENT-VERIFICATION.md"
       ],
-      "notes": "Pull request artifact sources and lifecycle, privacy constraints, and evidence schema."
+      "notes": "Pull request artifact sources and lifecycle, privacy constraints, evidence schema, and native GitHub PR Artifacts publication."
+    },
+    {
+      "path": "docs/factory/pr-artifacts-report.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/pr-artifacts-report.md",
+        "scripts/pr_artifact_publish.py",
+        "Makefile"
+      ],
+      "sources": [
+        "docs/factory/pr-artifacts-report.md",
+        "scripts/pr_artifact_publish.py"
+      ],
+      "notes": "Sample native PR artifact report for item 12 verification."
     },
     {
       "path": "docs/factory/pr-artifacts-example.md",

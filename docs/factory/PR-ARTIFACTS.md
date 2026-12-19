@@ -11,7 +11,35 @@ This file defines artifact sources and lifecycle for pull request verification e
 - `docs/factory/SECURITY-BASELINE.md` — applied security features and limits.
 - `docs/factory/SOFTWARE-POLICY.md` — free/OSS/free-to-use policy.
 - `docs/factory/REQUIREMENTS.md`, `docs/factory/SPEC-DRIVEN-PROCESS.md`, `docs/factory/BDD.md`, `docs/factory/TDD.md` — requirements and acceptance traceability.
+- GitHub Docs, “Adding artifacts to a pull request” (preview): `https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/adding-artifacts-to-a-pull-request`.
+- GitHub Docs, “Pull request artifacts” reference (preview): `https://docs.github.com/en/pull-requests/reference/pull-request-artifacts`.
 - Generated Markdown is not canonical; edit sources and regenerate.
+
+## Native GitHub PR Artifacts (preview)
+
+Pull request artifacts are the primary review-evidence surface for this change. They keep supporting evidence together in a PR’s **Artifacts** tab instead of spreading it across comments. The feature is in public preview and subject to change; publishing a named artifact updates that name rather than creating a duplicate.
+
+Account setup was enabled for the requesting account. The `gh-pr-artifact` extension is installed in this workspace (`github/gh-pr-artifact` v0.5.1). Publish with:
+
+```sh
+gh pr-artifact publish PULL-REQUEST-URL \
+     --name verification-report \
+     --body-file report.md
+```
+
+Attach files referenced by the report (for example screenshots or videos):
+
+```sh
+gh pr-artifact publish PULL-REQUEST-URL \
+     --name ui-walkthrough \
+     --body-file report.md \
+     --attach ./screenshots/before.png \
+     --attach ./screenshots/after.png
+```
+
+Publish an HTML report with an HTML file as the positional argument, or associate with a specific full commit instead of the PR head with `--commit COMMIT-OID`. Each version is associated with the PR head by default; use `--commit` to name the exact revision the evidence describes. Check the artifact’s commit and content before relying on its conclusions. `gh pr-artifact list` and `gh pr-artifact view` provide the audit trail; the preview does not automatically create reports.
+
+Artifacts are not GitHub Actions artifacts. Do not use `gh run download` for PR artifacts.
 
 ## Artifact sources and lifecycle
 
@@ -25,6 +53,7 @@ CI workflows already produce verifiable artifacts on push and pull request:
 | Domain/ontology report | `scripts/domain_docs.py` via `domain-check` | workflow artifact/log | no secrets | TEST-003 |
 | Requirements report | `scripts/requirements.py` via `requirements-check` | workflow artifact/log | no secrets | TEST-004 |
 | Product engineering report | `scripts/product_engineering_docs.py` via `product-engineering-check` | workflow artifact/log | no secrets | TEST-005 |
+| Item 12 verification report | `gh pr-artifact publish` to the PR Artifacts tab | PR Artifacts tab; versioned by commit; update by same name | no secrets | RUN-002 |
 
 ## Privacy/security constraints
 
@@ -56,4 +85,25 @@ Run:
 make check-pr-artifacts
 ```
 
-This validates `docs/factory/pr-artifacts-example.md` with `scripts/pr_artifacts_docs.py` and runs the example unit tests. It checks artifact index columns/required fields, evidence ID format, evidence-reference consistency, privacy labels, and no overclaimed validation scope. It is a structural check; human/architect/reviewer review still checks necessity, completeness, ambiguity, and trace quality.
+This validates `docs/factory/pr-artifacts-example.md` with `scripts/pr_artifacts_docs.py` and runs the example unit tests. It checks artifact index columns/required fields, evidence ID format, evidence-reference consistency, privacy labels, and no overclaimed validation scope. `make test-pr-artifact-publish` covers the `scripts/pr_artifact_publish.py` command builder: PR-URL validation, default head-commit association, explicit `--commit`, missing body file/attachment failures, and `--dry-run` (no `gh` call).
+
+Publish a real artifact:
+
+```sh
+make publish-pr-artifact PR_URL=... ARTIFACT_NAME=... BODY_FILE=docs/factory/pr-artifacts-report.md
+```
+
+or with attachments/commit:
+
+```sh
+make publish-pr-artifact PR_URL=... ARTIFACT_NAME=item-12-verification BODY_FILE=docs/factory/pr-artifacts-report.md ATTACH_ARGS="--attach ./screenshots/before.png --attach ./screenshots/after.png" COMMIT_ARGS="--commit <full-commit-oid>"
+```
+
+Review evidence with:
+
+```sh
+gh pr-artifact list PULL-REQUEST-URL
+gh pr-artifact view PULL-REQUEST-URL ARTIFACT-NUMBER
+```
+
+It is a structural check plus a real publication step; human/architect/reviewer review still checks necessity, completeness, ambiguity, trace quality, and secret absence.
