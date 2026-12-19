@@ -164,3 +164,67 @@ Checks are mechanical (syntactic/semantic validators), not guarantees of design 
 ## First pilot
 
 The web use case is intentionally later. Maintain the factory skeleton and DDD-lite foundation until a real use case is chosen. Then choose one product archetype and one real use case. Create a product spec, select a template/version, define acceptance and risk gates, run the path end-to-end in a non-production environment, review, and document what the factory should change next. Do not build all archetypes at once.
+
+## Acceptance record (final human acceptance)
+
+Status: accepted by human principal. Final baseline commit: `7674ee9` (item 10 merge, plan removed). Plan authority: commit `695f2f6` (temporary plan, removed by item 10).
+
+| Category | Status | Summary |
+|----------|--------|---------|
+| Execution items | Implemented | Items 01–10 complete (#62–#71), one PR per item, gitmoji commits, squash-merged |
+| Independent review | Independently accepted | Items 01–02 manual verification; items 03–10 independent reviewer; item 10 reviewer + human principal |
+| Automated checks | Operationally verified | check-agents, check-capability, check-security-alerts, security-audit, git-check, check-clean, check-merged-branches all OK; 0 open code scanning alerts; all PR threads resolved |
+| Role architecture | Implemented | Seven roles in OPERATING-MODEL.md; T0 propose-only preserved; no profile self-authorization |
+| Capability architecture | Implemented | capability-map.yaml valid; 9 covered / 1 gap / 2 future; zero MCP/skill/plugin installed |
+| Runtime configuration | Operationally verified | `approvals.unattended_mode = deny` across all 7 profiles; hook doctor clean; no new profiles/credentials/paid services |
+| Security & governance | Implemented & verified | TBR-001–TBR-004 risks in security-baseline.md; compensating controls + residual risk accepted; code scanning gate blocks open alerts |
+| Supply-chain governance | Implemented | software-policy.md: no MCP/skill/plugin without recorded human approval; zero installed; paid exceptions per-named-agent only |
+| Independent verification | Implemented | Goal gate template + frozen assets + dry-run evidence in independent-verification-example.md; implementer ≠ reviewer |
+| Observability baseline | Implemented | Metric baseline + architectural fitness checks in OPERATING-MODEL.md; baselines precede targets |
+
+### Accepted repository commit references
+| Item | PR | Commit | Scope |
+|------|-----|--------|-------|
+| 01 | #62 | `1b28f04` | Runtime approval guardrail (`deny`) |
+| 02 | #63 | `4d6c229` | Product-engineering accessibility/responsive checks |
+| 03 | #64 | `347a818` | Role & decision-rights model documentation |
+| 04 | #65 | `138933e` | Capability coverage & responsibility boundaries |
+| 05 | #66 | `f1b0bc2` | Security trust-boundary risk record |
+| 06 | #67 | `5559f71` | Skill/hook/MCP supply-chain integrity |
+| 07 | #68 | `a0c531b` | Independent verification gate readiness |
+| 08 | #69 | `dda204d` | Observability & architectural fitness baseline |
+| 09 | #70 | `83b49fb` | Deferred/not-applicable (no product handoff) |
+| 10 | #71 | `7674ee9` | Integrated assurance, cleanup, plan removal |
+
+### Remaining limitations
+- `docs/factory/independent-verification-example.md:36` references the deleted plan as a frozen asset (pre-existing doc text; doc-drift CI passed; non-blocking)
+- product-engineering capability gap remains (no real product use case)
+- production-deployment deferred (high-risk, blocked)
+- Web use case intentionally later; no product archetype selected
+
+### Accepted risks & exceptions
+- Shared Git/GitHub, SSH/CLI cloud credentials, shared OS/user access, profile-as-principal assumption (TBR-001–TBR-004): compensating controls recorded; residual risk accepted by human review
+- No unrecorded paid providers; ChatGPT not global default; pending setup in `docs/factory/todo-chatgpt-providers.md`
+
+### Resource consumption
+- Zero new infrastructure, paid services, or spending; all 6 inventory items OSS/free-to-use, cost free
+
+### Lessons learned
+- Role documentation must exist before claiming completion (item 03 corrected after independent review)
+- PR numbers must be accurate in records (placeholders replaced with actual PR numbers)
+- Independent review enforces ROOT-QALITY-001 (acceptance claims require evidence)
+
+### Material design alternatives rejected
+- No new profiles for one-off tasks (T0 propose-only preserved)
+- No Penpot MCP (no real product needs visual design)
+- No production deployment (no production access/credentials)
+- No paid exceptions (ChatGPT not global default)
+- No item 09 templates implemented prematurely (no product handoff exists)
+
+### Historical assets
+- Reused: existing roles, validators (`make check-*`), capability steward, independent reviewer role
+- Adapted: item 03 completion record corrected per independent review
+- Superseded: temporary execution plan (commit `695f2f6`) removed by item 10
+- Rejected: PR #TBD placeholders replaced with actual PR numbers (#62–#71)
+
+This acceptance record is the canonical record of the completed evolutionary architecture execution plan. No parallel documentation hierarchy was created.
