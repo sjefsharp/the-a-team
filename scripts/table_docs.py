@@ -91,3 +91,51 @@ def append_missing(
     missing = sorted(expected - actual)
     if missing:
         errors.append(f"{label} missing from {source}: " + ", ".join(missing))
+
+
+def validate_table(
+    text: str,
+    header: list[str],
+    required_columns: tuple[str, ...],
+    id_column: str | None = None,
+    id_pattern: re.Pattern[str] | None = None,
+    statuses: set[str] | None = None,
+    status_column: str | None = None,
+) -> tuple[list[str], dict[str, list[dict[str, str]]]]:
+    """Validate table structure, required cells, duplicate IDs, and ID/status formats."""
+    errors: list[str] = []
+    rows, table_errors = parse_table(text, header)
+    errors.extend(table_errors)
+    seen: dict[str, list[dict[str, str]]] = {}
+    for row in rows:
+        if "__column_error__" in row:
+            errors.append("row has the wrong number of columns")
+            continue
+        if id_column:
+            id_value = row[id_column].strip()
+            if id_value:
+                seen.setdefault(id_value, []).append(row)
+                if id_pattern and not id_pattern.fullmatch(id_value):
+                    errors.append(
+                        f"{id_column} must match pattern: {id_value}"
+                    )
+        if status_column and statuses is not None:
+            status = row[status_column].strip("`")
+            if status and status not in statuses:
+                errors.append(
+                    f"{status_column} must be one of "
+                    f"{', '.join(sorted(statuses))}: {status}"
+                )
+        for column in required_columns:
+            if column not in header:
+                continue
+            if not row.get(column, "").strip():
+                errors.append(f"row: {column} must not be empty")
+    if id_column:
+        duplicates = [ident for ident, rows in seen.items() if len(rows) > 1]
+        if duplicates:
+            errors.append(
+                f"duplicate {id_column.lower()}(s): "
+                + ", ".join(sorted(duplicates))
+            )
+    return errors, seen
