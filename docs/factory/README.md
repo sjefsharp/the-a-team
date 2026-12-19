@@ -41,6 +41,7 @@ Initial skeleton, approved by the human principal on 2026-12-16. No product code
 25. `ambitious-goals` skill and `ambition_hook.py` — six-line contract, ambient reminder, A-mode brief after research/framing, and 10-case mechanism pilot.
 26. `ambitious-goals-execution-plan.md` — temporary execution checklist for the capability improvement plan; removed in its final acceptance PR.
 27. `profile-hooks.md` — design for per-profile hook inheritance; implementation is a separate approved change.
+28. `REQUIREMENTS.md` — requirements engineering scope, template, quality checks, traceability, and validation.
 
 Do not treat generated docs as canonical; edit the source and regenerate.
 

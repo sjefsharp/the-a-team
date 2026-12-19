@@ -25,6 +25,7 @@
         "docs/factory/README.md",
         "docs/factory/CHARTER.md",
         "docs/factory/OPERATING-MODEL.md",
+        "docs/factory/REQUIREMENTS.md",
         "docs/products/README.md",
         "docs/products/BRIEF-TEMPLATE.md"
       ],
@@ -654,6 +655,61 @@
         "docs/factory/docs-manifest.json"
       ],
       "notes": "Machine-readable source/trigger manifest for the detector."
+    },
+    {
+      "path": "docs/factory/REQUIREMENTS.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/REQUIREMENTS.md",
+        "docs/factory/requirements-template.md",
+        "docs/factory/requirements-example.md",
+        "scripts/requirements.py",
+        "scripts/test_requirements.py",
+        "Makefile",
+        ".github/workflows/requirements-check.yml"
+      ],
+      "sources": [
+        "docs/factory/REQUIREMENTS.md",
+        "docs/factory/requirements-template.md",
+        "docs/factory/requirements-example.md",
+        "scripts/requirements.py",
+        "scripts/test_requirements.py"
+      ],
+      "notes": "Requirements engineering scope, template, quality checks, traceability, and validation."
+    },
+    {
+      "path": "docs/factory/requirements-template.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/requirements-template.md",
+        "docs/factory/REQUIREMENTS.md",
+        "docs/products/BRIEF-TEMPLATE.md"
+      ],
+      "sources": [
+        "docs/factory/requirements-template.md",
+        "docs/factory/REQUIREMENTS.md"
+      ],
+      "notes": "Standard Markdown requirements template with acceptance/traceability IDs."
+    },
+    {
+      "path": "docs/factory/requirements-example.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/requirements-example.md",
+        "scripts/requirements.py",
+        "Makefile"
+      ],
+      "sources": [
+        "docs/factory/requirements-example.md",
+        "scripts/requirements.py"
+      ],
+      "notes": "Valid requirements table fixture used by make check-requirements."
     }
   ]
 }
