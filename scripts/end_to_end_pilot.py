@@ -107,6 +107,11 @@ def build_evidence(
                 "stderr_tail": result["stderr_tail"],
             }
         )
+        print(
+            f"pilot stage: {step['stage']} ({step.get('evidence_id','')}) "
+            f"{'PASS' if result['passed'] else 'FAIL'} "
+            f"{result['elapsed_seconds']}s rc={result['returncode']}"
+        )
     return {
         "status": "illustrative sample; replace with results from each pilot run",
         "pilot_scenario": "Minimal end-to-end factory validation: intake through continuous improvement for a documentation/capability change.",
