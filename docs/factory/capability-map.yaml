@@ -1,7 +1,7 @@
 version: 1
 autonomy: T0
 owner: factory-owner
-last_scan: "2026-12-18"
+last_scan: "2026-12-19"
 next_review: "2026-12-24"
 
 profiles:
@@ -92,6 +92,19 @@ capabilities:
     minimal_fix: none
     owner: architect
     notes: Architecture and domain design reuse the architect profile and existing skills.
+  - id: product-engineering
+    name: Product engineering and product design
+    status: gap
+    demand: [product discovery, UX/design, responsive/accessibility, design systems, Penpot via MCP, design-to-implementation workflow]
+    assets:
+      - profile:architect
+      - profile:swe
+      - profile:reviewer
+      - skill:ddd-modeling
+    gap_type: tooling
+    minimal_fix: Penpot MCP integration/design asset only if a real product needs visual design; reuse architect/swe/reviewer and add accessibility/responsive checks
+    owner: architect
+    notes: Design/implementation/review reuse existing profiles; no new profile. Penpot via MCP is not installed/configured.
   - id: independent-review
     name: Independent review
     status: covered
@@ -186,6 +199,14 @@ gaps:
     autonomy: T0
     approval: human
     owner: factory-owner
+  - id: product-engineering
+    capability: product-engineering
+    status: gap
+    evidence: Penpot via MCP is not installed/configured; no real product design pilot yet
+    minimal_fix: Penpot MCP integration/design asset only if a real product needs visual design; reuse architect/swe/reviewer and add accessibility/responsive checks
+    autonomy: T0
+    approval: human
+    owner: architect
   - id: production-deployment
     capability: production-deployment
     status: blocked-high-risk

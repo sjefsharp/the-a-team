@@ -765,6 +765,45 @@
         "scripts/spec_docs.py"
       ],
       "notes": "Valid specification fixture used by make check-spec."
+    },
+    {
+      "path": "docs/factory/PRODUCT-ENGINEERING.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/PRODUCT-ENGINEERING.md",
+        "docs/factory/product-engineering-example.md",
+        "scripts/product_engineering_docs.py",
+        "scripts/test_product_engineering_docs.py",
+        "docs/factory/capability-map.yaml",
+        "Makefile",
+        ".github/workflows/product-engineering-check.yml"
+      ],
+      "sources": [
+        "docs/factory/PRODUCT-ENGINEERING.md",
+        "docs/factory/product-engineering-example.md",
+        "scripts/product_engineering_docs.py",
+        "scripts/test_product_engineering_docs.py",
+        "docs/factory/capability-map.yaml"
+      ],
+      "notes": "Product engineering capability decision, design/implementation workflow, accessibility/responsive checks, and traceability."
+    },
+    {
+      "path": "docs/factory/product-engineering-example.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/product-engineering-example.md",
+        "scripts/product_engineering_docs.py",
+        "Makefile"
+      ],
+      "sources": [
+        "docs/factory/product-engineering-example.md",
+        "scripts/product_engineering_docs.py"
+      ],
+      "notes": "Valid product engineering design/implementation/acceptance fixture used by make check-product-engineering."
     }
   ]
 }

@@ -23,6 +23,7 @@ Root/child `AGENTS.md` files define agent behavior; `docs/factory/agents-map.md`
 9. `docs/products/README.md`
 10. `docs/factory/SPEC-DRIVEN-PROCESS.md` and `docs/factory/spec-template.md` — specification-before-code process, versioned spec template, change flow, and acceptance mapping.
 11. `docs/factory/REQUIREMENTS.md` and `docs/factory/requirements-template.md` — requirements quality, templates, traceability, and validation.
+12. `docs/factory/PRODUCT-ENGINEERING.md` and `docs/factory/product-engineering-example.md` — product engineering capability decision, design/implementation workflow, accessibility/responsive checks, and traceability.
 
 ## Current focus
 
