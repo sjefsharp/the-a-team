@@ -164,9 +164,9 @@ No profile creation, credential, production, external, or spending work is propo
   - Evidence: `make check-agent-evaluation` (8 tests), `make check-capability`, `make doc-drift`, sample report, review. Validator enforces metadata/version/status, required non-empty sections, sample report existence; no new profile/skill/hook/instruction/tool/workflow.
   - Dependency: 14. Gate: human review for evaluation scope or runtime changes.
 
-- [ ] **16 — Capability Mapping & Consolidation:** Reassess the complete capability registry against the resulting architecture and actual runtime configuration, verify demonstrable coverage, eliminate unnecessary duplication, and identify justified remaining capability gaps.
+- [x] **16 — Capability Mapping & Consolidation:** Reassess the complete capability registry against the resulting architecture and actual runtime configuration, verify demonstrable coverage, eliminate unnecessary duplication, and identify justified remaining capability gaps.
   - Acceptance: registry/runtime reconciliation complete; generated map fresh; duplicates removed only with evidence; remaining gaps justified; no profile creation outside T0/T1/T2 policy.
-  - Evidence: scan/validate output, decision records, map diff, review.
+  - Evidence: `make check-capability` valid; `docs/factory/capability-map.md` regenerated from `capability_map.py scan`; `capability-map.yaml` decisions justify agent-evaluation coverage, product-engineering gap, web-pilot future gap, and production-deployment blocked-high-risk; no duplicate customizations; no profile created.
   - Dependency: 14, 15. Gate: human review for consolidation/creation.
 
 - [ ] **17 — End-to-End Factory Validation:** Validate the complete software factory through a representative, minimal end-to-end pilot covering intake, requirements, specifications, design, implementation, verification, artifact handovers, release, operations, human acceptance, and continuous improvement.

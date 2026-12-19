@@ -228,4 +228,32 @@ gaps:
     approval: human
     owner: platform
 
-decisions: []
+decisions:
+  - id: capability-coverage-agent-evaluation
+    capability: agent-evaluation
+    decision: adopt as reuse skeleton
+    justification: Agent evaluation reuses doc drift, capability map, hooks doctor, Make/CI checks, unittest, and review tooling; no new profile/skill/hook/instruction/tool/workflow. Demonstrated effectiveness to be validated in item 17 pilot, not claimed from presence alone.
+    autonomy: T0
+    approval: human
+    owner: factory-owner
+  - id: capability-gap-product-engineering
+    capability: product-engineering
+    decision: retain gap
+    justification: Penpot MCP is not installed/configured and there is no real product design pilot; reuse architect/swe/reviewer and add accessibility/responsive checks only if a real product needs visual design.
+    autonomy: T0
+    approval: human
+    owner: architect
+  - id: capability-gap-web-pilot
+    capability: web-pilot
+    decision: retain future gap
+    justification: The web use case is intentionally deferred; no product terms, product profile, or web tooling are created yet.
+    autonomy: T0
+    approval: human
+    owner: factory-owner
+  - id: capability-risk-production-deployment
+    capability: production-deployment
+    decision: retain blocked-high-risk
+    justification: Production release, credentials, external access, and rollback require explicit human approval; least-privilege access, runbook, rollback test, and audit record are preconditions.
+    autonomy: T2
+    approval: human
+    owner: platform
