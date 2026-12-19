@@ -67,3 +67,27 @@ def parse_metadata(text: str) -> dict[str, str]:
 
 def id_set(pattern: re.Pattern[str], text: str) -> set[str]:
     return set(pattern.findall(text))
+
+
+def append_undeclared(
+    errors: list[str],
+    label: str,
+    actual: set[str],
+    declared: set[str],
+    prefix: str = "row",
+) -> None:
+    extra = sorted(actual - declared)
+    if extra:
+        errors.append(f"{prefix}: undeclared {label}(s): " + ", ".join(extra))
+
+
+def append_missing(
+    errors: list[str],
+    label: str,
+    expected: set[str],
+    actual: set[str],
+    source: str = "table",
+) -> None:
+    missing = sorted(expected - actual)
+    if missing:
+        errors.append(f"{label} missing from {source}: " + ", ".join(missing))
