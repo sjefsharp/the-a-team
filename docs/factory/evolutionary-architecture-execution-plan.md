@@ -459,6 +459,14 @@ Completion evidence requirements: commit hash, PR number, reviewer name, doc-dri
 
 Deferred outcome: if no real product handoff exists before item 10, item 09 may be recorded as deferred/not-applicable in item 10's acceptance record, with the reason and supporting evidence recorded alongside the item 09 PR or PR comment. This satisfies the item 09 dependency without implementing template changes prematurely.
 
+Deferred outcome (recorded, item 09):
+- Status: deferred/not-applicable. No real A-Team product handoff or product work exists yet; adopting templates now would add overhead without demonstrated demand (plan justification).
+- Reason recorded: item 09 scope/exclusions require a real product handoff before adoption; no product work exists, so template implementation would violate "no implementation until real product work."
+- Supporting evidence: `git log main` — items 01–08 merged (#62–#69), all documentation/verification/factory records; no product implementation, service, or real handoff artifacts exist in the repo; `make check-agents`, `make check-capability`, doc-drift all green but no product handoff context.
+- Dependency satisfaction: item 09's deferred status satisfies the 03/04/08 dependency without premature implementation; item 10's acceptance record will reference this deferral.
+- PR #70; independent review: reviewer; merge: squash after all checks green and PR threads resolved (deferral record only).
+- Deferral only; rollback: N/A (no template changes introduced); no runtime impact.
+
 ### 10 — Integrated assurance, final cleanup, and plan removal
 
 Objective / outcome: Run end-to-end organisational validation, negative-path and adversarial review, independent architecture/security/quality review, remediate findings, obtain human acceptance, and remove this temporary plan through its dedicated final commit and PR.
