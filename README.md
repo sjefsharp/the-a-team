@@ -29,6 +29,7 @@ Root/child `AGENTS.md` files define agent behavior; `docs/factory/agents-map.md`
 15. `docs/factory/TDD.md` — test-driven development loop, test tiers, requirements-to-evidence traceability, and validation.
 16. `docs/factory/PDD.md` — proof-driven development evaluation scoping, PDD IDs, conclusions, and validation.
 17. `docs/factory/INDEPENDENT-VERIFICATION.md` — independent review route, self-merge limits, risk-based quality gates, and auditable acceptance evidence.
+18. `docs/factory/PR-ARTIFACTS.md` — pull request artifact sources and lifecycle, privacy constraints, and evidence schema.
 
 ## Current focus
 

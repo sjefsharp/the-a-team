@@ -1009,6 +1009,45 @@
         "scripts/independent_verification_docs.py"
       ],
       "notes": "Valid quality-gate and evidence-schema fixture used by make check-independent-verification."
+    },
+    {
+      "path": "docs/factory/PR-ARTIFACTS.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/PR-ARTIFACTS.md",
+        "docs/factory/pr-artifacts-example.md",
+        "scripts/pr_artifacts_docs.py",
+        "scripts/test_pr_artifacts_docs.py",
+        "docs/factory/INDEPENDENT-VERIFICATION.md",
+        "Makefile",
+        ".github/workflows/pr-artifacts-check.yml"
+      ],
+      "sources": [
+        "docs/factory/PR-ARTIFACTS.md",
+        "docs/factory/pr-artifacts-example.md",
+        "scripts/pr_artifacts_docs.py",
+        "scripts/test_pr_artifacts_docs.py",
+        "docs/factory/INDEPENDENT-VERIFICATION.md"
+      ],
+      "notes": "Pull request artifact sources and lifecycle, privacy constraints, and evidence schema."
+    },
+    {
+      "path": "docs/factory/pr-artifacts-example.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/pr-artifacts-example.md",
+        "scripts/pr_artifacts_docs.py",
+        "Makefile"
+      ],
+      "sources": [
+        "docs/factory/pr-artifacts-example.md",
+        "scripts/pr_artifacts_docs.py"
+      ],
+      "notes": "Valid PR artifact index and evidence schema fixture used by make check-pr-artifacts."
     }
   ]
 }

@@ -209,6 +209,13 @@ test-independent-verification:
 check-independent-verification: test-independent-verification
 	python3 scripts/independent_verification_docs.py
 
+test-pr-artifacts:
+	python3 -m py_compile scripts/pr_artifacts_docs.py scripts/test_pr_artifacts_docs.py
+	python3 -m unittest discover -s scripts -p 'test_pr_artifacts_docs.py' -v
+
+check-pr-artifacts: test-pr-artifacts
+	python3 scripts/pr_artifacts_docs.py
+
 capability-check:
 	python3 scripts/capability_map.py validate --repo .
 	python3 scripts/capability_map.py scan --repo . --offline --format md
