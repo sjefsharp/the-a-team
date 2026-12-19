@@ -135,6 +135,32 @@ No profile may authorize its own creation or privilege expansion. Profile creati
 
 Cycle time from spec to validated release; first-pass acceptance; rework/handoff defects; cost per verified outcome; change failure/rollback rate; security/privacy findings; factory/template upgrade effort; human touch rate by risk; capability gap count, reuse rate, profile creations, and cost per capability. Use these to improve the factory, not to optimize a single number.
 
+### Metric baseline (item 08)
+
+Baseline measured 2026-12-19 against `main`; all checks read-only, no new dashboard/service/infrastructure.
+
+| Metric | Baseline value | Source / check | Cadence |
+|---|---|---|---|
+| Open code scanning alerts | 0 | `make security-audit` / `make check-security-alerts` | per PR + main push |
+| AGENTS.md rule count | 22 rules across 3 AGENTS.md files | `make check-agents` | per change |
+| Capability coverage | 9 covered / 1 gap / 2 future | `make check-capability` + `capability_map.py scan` | per capability change |
+| Inventory items | 6 (all oss/free-to-use, cost free, status approved) | `make check-software-policy` | per inventory change |
+| PR review threads unresolved | 0 | `make check-pr-comments PR=<n>` | per PR |
+| Merged PRs (this plan) | items 01–07 merged (#62–#68) | PR history | per item |
+
+### Architectural fitness checks
+
+| Fitness check | Scope | Tool/Check | Pass threshold | Runs in CI |
+|---|---|---|---|---|
+| AGENTS.md rule validity | agent instructions | `make check-agents` | exit 0 | yes |
+| Capability registry validity | capability map | `make check-capability` | exit 0 | yes |
+| Security alert gate | repository scanning | `make check-security-alerts` | 0 open alerts | yes |
+| Git workflow guardrails | branches/worktrees | `make git-check` | ok: true | yes |
+| Software policy | inventory + ledger | `make check-software-policy` | OK | yes |
+| Independent verification docs | acceptance assets | `make check-independent-verification` | exit 0 | yes |
+
+Checks are mechanical (syntactic/semantic validators), not guarantees of design quality; independent review confirms they remain targeted and minimal. Baselines must precede targets; targets are set only when a real product use case exists.
+
 ## First pilot
 
 The web use case is intentionally later. Maintain the factory skeleton and DDD-lite foundation until a real use case is chosen. Then choose one product archetype and one real use case. Create a product spec, select a template/version, define acceptance and risk gates, run the path end-to-end in a non-production environment, review, and document what the factory should change next. Do not build all archetypes at once.
