@@ -56,4 +56,4 @@ Run:
 make check-pdd
 ```
 
-This validates `docs/factory/pdd-example.md` with `scripts/pdd_docs.py` and runs the example unit tests. It checks PDD IDs, trigger/scope/method/conclusion fields, test/evidence IDs, statuses, and no overclaimed conclusions. It is a structural check; human/architect/reviewer review still checks necessity, completeness, ambiguity, and trace quality.
+This validates `docs/factory/pdd-example.md` with `scripts/pdd_docs.py` and runs the example unit tests. It checks PDD IDs, trigger/scope/method/conclusion fields, PDD lifecycle statuses, TEST/REVIEW/OBS/RUN evidence IDs, and no overclaimed conclusions. It is a structural check; human/architect/reviewer review still checks necessity, completeness, ambiguity, and trace quality.

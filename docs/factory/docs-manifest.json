@@ -979,8 +979,8 @@
         "scripts/test_independent_verification_docs.py",
         "docs/factory/TDD.md",
         "docs/factory/PDD.md",
-        "docs/factory/SECURITY-BASELINE.md",
-        "docs/factory/SOFTWARE-POLICY.md",
+        "docs/factory/security-baseline.md",
+        "docs/factory/software-policy.md",
         "Makefile",
         ".github/workflows/independent-verification-check.yml"
       ],

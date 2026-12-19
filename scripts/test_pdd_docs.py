@@ -43,6 +43,26 @@ class PDDValidatorTests(unittest.TestCase):
         text = self.base().replace("Status: draft", "Status: final")
         self.assert_error(text, "Status must be one of")
 
+    def test_evaluated_status_passes(self) -> None:
+        text = self.base().replace("Status: draft", "Status: evaluated")
+        self.assertEqual(pdd_docs.validate_spec(text), [])
+
+    def test_adopted_status_passes(self) -> None:
+        text = self.base().replace("Status: draft", "Status: adopted")
+        self.assertEqual(pdd_docs.validate_spec(text), [])
+
+    def test_rejected_status_passes(self) -> None:
+        text = self.base().replace("Status: draft", "Status: rejected")
+        self.assertEqual(pdd_docs.validate_spec(text), [])
+
+    def test_review_evidence_in_proof_ids_passes(self) -> None:
+        text = self.base().replace("Proof/Test IDs: TEST-003", "Proof/Test IDs: REVIEW-004")
+        self.assertEqual(pdd_docs.validate_spec(text), [])
+
+    def test_run_evidence_in_proof_ids_passes(self) -> None:
+        text = self.base().replace("Proof/Test IDs: TEST-003", "Proof/Test IDs: RUN-005")
+        self.assertEqual(pdd_docs.validate_spec(text), [])
+
     def test_missing_trigger_fails(self) -> None:
         text = self.base().replace("Trigger: acceptance-chain ordering invariant must hold under retries", "Trigger:")
         self.assert_error(text, "Trigger must not be empty")
@@ -54,9 +74,30 @@ class PDDValidatorTests(unittest.TestCase):
         )
         self.assert_error(text, "conclusion must not claim 'proven'")
 
+    def test_mixed_proven_conclusion_fails(self) -> None:
+        text = self.base().replace(
+            "Conclusion: property test passes for generated inputs; it does not prove deployment or UI behavior.",
+            "Conclusion: UI behavior is not proven; the entire system is proven correct.",
+        )
+        self.assert_error(text, "conclusion must not claim 'proven'")
+
+    def test_disclaimer_before_proven_passes(self) -> None:
+        text = self.base().replace(
+            "Conclusion: property test passes for generated inputs; it does not prove deployment or UI behavior.",
+            "Conclusion: general correctness is not proven; only generated inputs were checked.",
+        )
+        self.assertEqual(pdd_docs.validate_spec(text), [])
+
+    def test_disclaimed_proven_conclusion_passes(self) -> None:
+        text = self.base().replace(
+            "Conclusion: property test passes for generated inputs; it does not prove deployment or UI behavior.",
+            "Conclusion: general correctness is not proven; only generated inputs were checked.",
+        )
+        self.assertEqual(pdd_docs.validate_spec(text), [])
+
     def test_missing_test_ids_fails(self) -> None:
         text = self.base().replace("Proof/Test IDs: TEST-003", "Proof/Test IDs:")
-        self.assert_error(text, "Proof/Test IDs must include at least one TEST-###")
+        self.assert_error(text, "Proof/Test IDs must include at least one")
 
     def test_missing_evidence_fails(self) -> None:
         text = self.base().replace("Evidence: TEST-003, REVIEW-004", "Evidence:")

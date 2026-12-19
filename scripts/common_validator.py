@@ -25,16 +25,19 @@ def metadata_errors(metadata: dict[str, str], required_keys: tuple[str, ...]) ->
     return errors
 
 
-def version_status_errors(metadata: dict[str, str]) -> list[str]:
+def version_status_errors(
+    metadata: dict[str, str],
+    statuses: set[str] | None = None,
+) -> list[str]:
+    allowed = statuses or DEFAULT_STATUSES
     errors: list[str] = []
     version = metadata.get("Version", "")
     if version and not VERSION_RE.match(version):
         errors.append(f"Version must be major.minor.patch: {version}")
     status = metadata.get("Status", "").strip("`")
-    if status and status not in DEFAULT_STATUSES:
+    if status and status not in allowed:
         errors.append(
-            "Status must be one of draft, approved, superseded: "
-            f"{status}"
+            f"Status must be one of {', '.join(sorted(allowed))}: {status}"
         )
     return errors
 

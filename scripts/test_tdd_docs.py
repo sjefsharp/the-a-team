@@ -31,6 +31,14 @@ class TDDValidatorTests(unittest.TestCase):
         text = self.base().replace("Test Tiers: unit, integration, contract, system, end-to-end, regression", "Test Tiers:")
         self.assert_error(text, "missing metadata: Test Tiers")
 
+    def test_missing_requirements_metadata_fails(self) -> None:
+        text = self.base().replace("Requirements: FR-001", "Requirements:")
+        self.assert_error(text, "missing metadata: Requirements")
+
+    def test_missing_acceptance_metadata_fails(self) -> None:
+        text = self.base().replace("Acceptance: AC-001", "Acceptance:")
+        self.assert_error(text, "missing metadata: Acceptance")
+
     def test_invalid_version_fails(self) -> None:
         text = self.base().replace("Version: 0.1.0", "Version: latest")
         self.assert_error(text, "Version must be major.minor.patch")
@@ -41,8 +49,8 @@ class TDDValidatorTests(unittest.TestCase):
 
     def test_duplicate_tier_fails(self) -> None:
         text = self.base().replace(
-            "| Integration | verify modules/workflows together | validator + table helper tests | TEST-002 | REVIEW-001 | pass |  |",
-            "| Unit | verify modules/workflows together | validator + table helper tests | TEST-002 | REVIEW-001 | pass |  |",
+            "| Integration | verify modules/workflows together | validator + table helper tests | FR-001 | AC-001 | TEST-002 | REVIEW-001 | pass |  |",
+            "| Unit | verify modules/workflows together | validator + table helper tests | FR-001 | AC-001 | TEST-002 | REVIEW-001 | pass |  |",
         )
         self.assert_error(text, "duplicate Tier: Unit")
 
@@ -55,28 +63,50 @@ class TDDValidatorTests(unittest.TestCase):
 
     def test_undeclared_test_id_fails(self) -> None:
         text = self.base().replace(
-            "| Unit | verify a single function or module in isolation | scripts/test_spec_docs.py | TEST-001 | TEST-001 | pass |  |",
-            "| Unit | verify a single function or module in isolation | scripts/test_spec_docs.py | TEST-999 | TEST-001 | pass |  |",
+            "| Unit | verify a single function or module in isolation | scripts/test_spec_docs.py | FR-001 | AC-001 | TEST-001 | TEST-001 | pass |  |",
+            "| Unit | verify a single function or module in isolation | scripts/test_spec_docs.py | FR-001 | AC-001 | TEST-999 | TEST-001 | pass |  |",
         )
         self.assert_error(text, "tier row: undeclared Test IDs(s): TEST-999")
 
+    def test_undeclared_requirement_id_fails(self) -> None:
+        text = self.base().replace(
+            "| Unit | verify a single function or module in isolation | scripts/test_spec_docs.py | FR-001 | AC-001 | TEST-001 | TEST-001 | pass |  |",
+            "| Unit | verify a single function or module in isolation | scripts/test_spec_docs.py | FR-999 | AC-001 | TEST-001 | TEST-001 | pass |  |",
+        )
+        self.assert_error(text, "tier row: undeclared Requirement IDs(s): FR-999")
+
+    def test_undeclared_acceptance_id_fails(self) -> None:
+        text = self.base().replace(
+            "| Unit | verify a single function or module in isolation | scripts/test_spec_docs.py | FR-001 | AC-001 | TEST-001 | TEST-001 | pass |  |",
+            "| Unit | verify a single function or module in isolation | scripts/test_spec_docs.py | FR-001 | AC-999 | TEST-001 | TEST-001 | pass |  |",
+        )
+        self.assert_error(text, "tier row: undeclared Acceptance IDs(s): AC-999")
+
+    def test_unmapped_requirement_id_fails(self) -> None:
+        text = self.base().replace("Requirements: FR-001", "Requirements: FR-001, FR-002")
+        self.assert_error(text, "requirements missing from test tier table: FR-002")
+
+    def test_unmapped_acceptance_id_fails(self) -> None:
+        text = self.base().replace("Acceptance: AC-001", "Acceptance: AC-001, AC-002")
+        self.assert_error(text, "acceptance missing from test tier table: AC-002")
+
     def test_tier_missing_purpose_fails(self) -> None:
         text = self.base().replace(
-            "| Unit | verify a single function or module in isolation | scripts/test_spec_docs.py | TEST-001 | TEST-001 | pass |  |",
-            "| Unit |  | scripts/test_spec_docs.py | TEST-001 | TEST-001 | pass |  |",
+            "| Unit | verify a single function or module in isolation | scripts/test_spec_docs.py | FR-001 | AC-001 | TEST-001 | TEST-001 | pass |  |",
+            "| Unit |  | scripts/test_spec_docs.py | FR-001 | AC-001 | TEST-001 | TEST-001 | pass |  |",
         )
         self.assert_error(text, "tier row: Purpose must not be empty")
 
     def test_invalid_tier_status_fails(self) -> None:
         text = self.base().replace(
-            "| Unit | verify a single function or module in isolation | scripts/test_spec_docs.py | TEST-001 | TEST-001 | pass |  |",
-            "| Unit | verify a single function or module in isolation | scripts/test_spec_docs.py | TEST-001 | TEST-001 | done |  |",
+            "| Unit | verify a single function or module in isolation | scripts/test_spec_docs.py | FR-001 | AC-001 | TEST-001 | TEST-001 | pass |  |",
+            "| Unit | verify a single function or module in isolation | scripts/test_spec_docs.py | FR-001 | AC-001 | TEST-001 | TEST-001 | done |  |",
         )
         self.assert_error(text, "Status must be one of")
 
     def test_missing_tier_table_fails(self) -> None:
         text = self.base().replace(
-            "| Tier | Purpose | Example | Test IDs | Evidence IDs | Status | Reason |",
+            "| Tier | Purpose | Example | Requirement IDs | Acceptance IDs | Test IDs | Evidence IDs | Status | Reason |",
             "| Missing |",
         )
         self.assert_error(text, "missing table with columns")

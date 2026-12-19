@@ -20,6 +20,7 @@ METADATA_KEYS = (
     "Owner",
     "Source/brief",
     "Requirements",
+    "Acceptance",
     "Test Tiers",
     "Test IDs",
     "Evidence",
@@ -36,6 +37,8 @@ TIER_NAMES = {
 }
 TIER_RE = re.compile(r"unit|integration|contract|system|end-to-end|regression", re.I)
 TEST_ID_RE = re.compile(r"\bTEST-\d{3}\b")
+REQ_RE = re.compile(r"\b(?:FR|NFR)-\d{3}\b")
+AC_RE = re.compile(r"\bAC-\d{3}\b")
 EVIDENCE_RE = re.compile(r"\b(?:TEST|REVIEW|OBS|RUN)-\d{3}\b")
 TEST_STATUSES = {"pass", "fail", "not-applicable"}
 
@@ -43,6 +46,8 @@ TDD_HEADER = [
     "Tier",
     "Purpose",
     "Example",
+    "Requirement IDs",
+    "Acceptance IDs",
     "Test IDs",
     "Evidence IDs",
     "Status",
@@ -52,10 +57,14 @@ TDD_HEADER = [
 ID_PATTERNS = {
     "test IDs": (TEST_ID_RE, "Test IDs"),
     "evidence": (EVIDENCE_RE, "Evidence"),
+    "requirements": (REQ_RE, "Requirements"),
+    "acceptance": (AC_RE, "Acceptance"),
 }
 ID_MESSAGES = {
     "test IDs": "Test IDs must include at least one TEST-###",
     "evidence": "Evidence must include at least one TEST-###/REVIEW-###/OBS-###/RUN-###",
+    "requirements": "Requirements must include at least one FR-### or NFR-###",
+    "acceptance": "Acceptance must include at least one AC-###",
 }
 
 
@@ -82,12 +91,16 @@ def validate_spec(text: str) -> list[str]:
     declared_by_column = {
         "Test IDs": declared["test IDs"],
         "Evidence IDs": declared["evidence"],
+        "Requirement IDs": declared["requirements"],
+        "Acceptance IDs": declared["acceptance"],
     }
 
     tier_errors, seen_tiers, mapped = common_validator.table_rows_errors(
         text,
         TDD_HEADER,
         {
+            "Requirement IDs": REQ_RE,
+            "Acceptance IDs": AC_RE,
             "Test IDs": TEST_ID_RE,
             "Evidence IDs": EVIDENCE_RE,
         },
@@ -99,6 +112,8 @@ def validate_spec(text: str) -> list[str]:
             "Tier",
             "Purpose",
             "Example",
+            "Requirement IDs",
+            "Acceptance IDs",
             "Test IDs",
             "Evidence IDs",
             "Status",
@@ -124,6 +139,8 @@ def validate_spec(text: str) -> list[str]:
     for label, column in (
         ("test IDs", "Test IDs"),
         ("evidence", "Evidence IDs"),
+        ("requirements", "Requirement IDs"),
+        ("acceptance", "Acceptance IDs"),
     ):
         append_missing(
             errors,
