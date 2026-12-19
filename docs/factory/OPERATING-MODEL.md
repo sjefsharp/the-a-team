@@ -128,6 +128,10 @@ Run `make check-capability` to validate the registry, generated map, offline sca
 | swe | software engineer | Implements and tests changes in isolated worktrees; produces diffs, tests, handoff notes | Implement in worktrees; no production deploys |
 | platform | platform engineer | CI/CD, infrastructure, observability, containers, IaC, release engineering | No production credentials or direct deploys |
 | reviewer | quality engineer | Independent review; verifies work against acceptance criteria; runs checks, reviews diffs | Independent review; separate mode |
+| product-designer | product designer | Designs user journeys, interaction states, accessible and responsive experiences, and prototypes | Design; hands traceable design decisions to engineering |
+| requirements-engineer | requirements engineer | Elicits and refines requirements, drafts testable acceptance criteria, maintains traceability | Requirements spec and acceptance criteria; scope/acceptance with owner |
+| quality-engineer | quality engineer | Owns cross-cutting test strategy, shared fixtures, acceptance and regression automation, test reliability | Test strategy and reliability; builders own tests with their changes |
+| security-engineer | security engineer | Owns defensive threat modeling, security requirements and controls, alert triage, remediation evidence | Defensive controls; production/credentials/access rights changes require human approval |
 
 No profile may authorize its own creation or privilege expansion. Profile creation follows the T0/T1/T2 policy and requires explicit human approval for T2 and high-risk creation.
 

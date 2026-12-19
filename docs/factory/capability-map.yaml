@@ -26,6 +26,18 @@ profiles:
   - name: factory-owner
     role: factory/portfolio direction
     status: present
+  - name: requirements-engineer
+    role: requirements/acceptance criteria/traceability
+    status: present
+  - name: quality-engineer
+    role: test strategy/shared fixtures/regression automation
+    status: present
+  - name: security-engineer
+    role: defensive security/controls/alert triage/remediation
+    status: present
+  - name: product-designer
+    role: user-experience design/prototypes (pilot)
+    status: proposed
 
 skills:
   - name: agents-md-steward
@@ -100,11 +112,12 @@ capabilities:
       - profile:architect
       - profile:swe
       - profile:reviewer
+      - profile:product-designer
       - skill:ddd-modeling
     gap_type: tooling
-    minimal_fix: Penpot MCP integration/design asset only if a real product needs visual design; reuse architect/swe/reviewer and add accessibility/responsive checks
+    minimal_fix: Penpot MCP integration/design asset only if a real product needs visual design; reuse architect/swe/reviewer/product-designer and add accessibility/responsive checks
     owner: architect
-    notes: Design/implementation/review reuse existing profiles; no new profile. Penpot via MCP is not installed/configured.
+    notes: Design/implementation/review reuse existing profiles; product-designer pilot covers UX/design; Penpot via MCP is not installed/configured.
   - id: independent-review
     name: Independent review
     status: covered
@@ -115,6 +128,36 @@ capabilities:
     minimal_fix: none
     owner: reviewer
     notes: Independent review uses the reviewer profile.
+  - id: requirements-engineering
+    name: Requirements engineering and acceptance criteria
+    status: covered
+    demand: [requirements elicitation, acceptance criteria, traceability]
+    assets:
+      - profile:requirements-engineer
+    gap_type: none
+    minimal_fix: none
+    owner: requirements-engineer
+    notes: Requirements engineering uses the requirements-engineer profile.
+  - id: quality-assurance
+    name: Quality assurance and test automation
+    status: covered
+    demand: [test strategy, shared fixtures, acceptance/regression automation, test reliability]
+    assets:
+      - profile:quality-engineer
+    gap_type: none
+    minimal_fix: none
+    owner: quality-engineer
+    notes: Quality assurance uses the quality-engineer profile.
+  - id: security-engineering
+    name: Defensive security engineering
+    status: covered
+    demand: [defensive threat modeling, security requirements, controls, alert triage, remediation]
+    assets:
+      - profile:security-engineer
+    gap_type: none
+    minimal_fix: none
+    owner: security-engineer
+    notes: Security engineering uses the security-engineer profile.
   - id: platform-cicd
     name: Platform, CI, and operations
     status: covered

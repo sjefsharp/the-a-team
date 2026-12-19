@@ -3,13 +3,53 @@ version: 1
 # Add one entry when you set ChatGPT (or another paid provider) for an agent.
 # Do not put credentials here. Use the Hermes vault/environment for secrets.
 #
-# Example:
-# agents:
-#   - agent: my-agent
-#     provider: chatgpt
-#     inventory_ref: chatgpt-provider
-#     approved_by: user
-#     approved_on: 2026-12-18
-#     cost_cap: "documented monthly cap"
-#     review_by: 2027-12-18
-agents: []
+agents:
+  - agent: cos
+    provider: openai-codex
+    inventory_ref: openai-codex-provider
+    approved_by: user
+    approved_on: "2026-12-19"
+    cost_cap: "$50/month"
+    review_by: "2027-12-19"
+  - agent: architect
+    provider: openai-codex
+    inventory_ref: openai-codex-provider
+    approved_by: user
+    approved_on: "2026-12-19"
+    cost_cap: "$50/month"
+    review_by: "2027-12-19"
+  - agent: swe
+    provider: openai-codex
+    inventory_ref: openai-codex-provider
+    approved_by: user
+    approved_on: "2026-12-19"
+    cost_cap: "$50/month"
+    review_by: "2027-12-19"
+  - agent: factory-owner
+    provider: openai-codex
+    inventory_ref: openai-codex-provider
+    approved_by: user
+    approved_on: "2026-12-19"
+    cost_cap: "$50/month"
+    review_by: "2027-12-19"
+  - agent: requirements-engineer
+    provider: openai-codex
+    inventory_ref: openai-codex-provider
+    approved_by: user
+    approved_on: "2026-12-19"
+    cost_cap: "$50/month"
+    review_by: "2027-12-19"
+  - agent: quality-engineer
+    provider: openai-codex
+    inventory_ref: openai-codex-provider
+    approved_by: user
+    approved_on: "2026-12-19"
+    cost_cap: "$50/month"
+    review_by: "2027-12-19"
+  - agent: security-engineer
+    provider: openai-codex
+    inventory_ref: openai-codex-provider
+    approved_by: user
+    approved_on: "2026-12-19"
+    cost_cap: "$50/month"
+    review_by: "2027-12-19"
