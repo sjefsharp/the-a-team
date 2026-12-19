@@ -885,6 +885,47 @@
         "scripts/bdd_docs.py"
       ],
       "notes": "Valid BDD scenario fixture used by make check-bdd."
+    },
+    {
+      "path": "docs/factory/TDD.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/TDD.md",
+        "docs/factory/tdd-example.md",
+        "scripts/tdd_docs.py",
+        "scripts/test_tdd_docs.py",
+        "docs/factory/REQUIREMENTS.md",
+        "docs/factory/SPEC-DRIVEN-PROCESS.md",
+        "docs/factory/BDD.md",
+        "Makefile",
+        ".github/workflows/tdd-check.yml"
+      ],
+      "sources": [
+        "docs/factory/TDD.md",
+        "docs/factory/tdd-example.md",
+        "scripts/tdd_docs.py",
+        "scripts/test_tdd_docs.py",
+        "docs/factory/REQUIREMENTS.md"
+      ],
+      "notes": "Test-Driven Development loop, test tiers, requirements-to-evidence traceability, and validation."
+    },
+    {
+      "path": "docs/factory/tdd-example.md",
+      "owner": "factory-owner",
+      "mode": "propose",
+      "freshness": "on change",
+      "triggers": [
+        "docs/factory/tdd-example.md",
+        "scripts/tdd_docs.py",
+        "Makefile"
+      ],
+      "sources": [
+        "docs/factory/tdd-example.md",
+        "scripts/tdd_docs.py"
+      ],
+      "notes": "Valid TDD tier/test fixture used by make check-tdd."
     }
   ]
 }
