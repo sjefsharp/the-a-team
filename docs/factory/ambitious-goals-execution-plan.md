@@ -169,9 +169,9 @@ No profile creation, credential, production, external, or spending work is propo
   - Evidence: `make check-capability` valid; `docs/factory/capability-map.md` regenerated from `capability_map.py scan`; `capability-map.yaml` decisions justify agent-evaluation coverage, product-engineering gap, web-pilot future gap, and production-deployment blocked-high-risk; no duplicate customizations; no profile created.
   - Dependency: 14, 15. Gate: human review for consolidation/creation.
 
-- [ ] **17 — End-to-End Factory Validation:** Validate the complete software factory through a representative, minimal end-to-end pilot covering intake, requirements, specifications, design, implementation, verification, artifact handovers, release, operations, human acceptance, and continuous improvement.
+- [x] **17 — End-to-End Factory Validation:** Validate the complete software factory through a representative, minimal end-to-end pilot covering intake, requirements, specifications, design, implementation, verification, artifact handovers, release, operations, human acceptance, and continuous improvement.
   - Acceptance: one minimal pilot scenario; each stage has acceptance evidence; traceability complete; cost/elapsed time measured; gaps and regressions documented; independent review; no production/external/deploy/spend actions without approval.
-  - Evidence: pilot protocol/results, evidence bundle, cost/time record, independent review, review.
+  - Evidence: pilot protocol/results, evidence bundle, cost/time record, independent subagent validation PASS on PR #56 head f73d02e; CI green; review threads resolved.
   - Dependency: 03–16. Gate: explicit approval for any production, external, deploy, spend, or deletion action.
 
 - [ ] **18 — Final Acceptance & Cleanup:** Independently verify completion of the entire execution plan, reconcile all evidence, validate architectural consistency, confirm that no unresolved gaps or regressions remain, and obtain final human acceptance.
