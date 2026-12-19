@@ -96,6 +96,10 @@ def parse_metadata(text: str) -> dict[str, str]:
     return metadata
 
 
+def id_set(pattern: re.Pattern[str], text: str) -> set[str]:
+    return set(pattern.findall(text))
+
+
 def validate_spec(text: str) -> list[str]:
     errors: list[str] = []
     metadata = parse_metadata(text)
@@ -114,14 +118,18 @@ def validate_spec(text: str) -> list[str]:
 
     requirements = metadata.get("Requirements", "")
     acceptance = metadata.get("Acceptance", "")
-    if not ID_RE.search(requirements):
+    declared_req_ids = id_set(ID_RE, requirements)
+    declared_ac_ids = id_set(AC_RE, acceptance)
+    if not declared_req_ids:
         errors.append("Requirements must include at least one FR-### or NFR-###")
-    if not AC_RE.search(acceptance):
+    if not declared_ac_ids:
         errors.append("Acceptance must include at least one AC-###")
 
     acceptance_rows, acceptance_errors = parse_table(text, ACCEPTANCE_HEADER)
     errors.extend(acceptance_errors)
     if acceptance_rows:
+        mapped_req_ids: set[str] = set()
+        mapped_ac_ids: set[str] = set()
         for row in acceptance_rows:
             if "__column_error__" in row:
                 errors.append("acceptance-mapping row has the wrong number of columns")
@@ -129,20 +137,49 @@ def validate_spec(text: str) -> list[str]:
             requirement_ids = row["Requirement IDs"]
             acceptance_ids = row["Acceptance IDs"]
             evidence_ids = row["Evidence IDs"]
+            row_req_ids = id_set(ID_RE, requirement_ids)
+            row_ac_ids = id_set(AC_RE, acceptance_ids)
+            mapped_req_ids.update(row_req_ids)
+            mapped_ac_ids.update(row_ac_ids)
             if row["Status"].strip("`") not in STATUSES:
                 errors.append(
                     f"acceptance-mapping status must be one of "
                     f"{', '.join(sorted(STATUSES))}: {row['Status']}"
                 )
-            if not ID_RE.search(requirement_ids):
-                errors.append(f"acceptance-mapping row: missing FR-###/NFR-###")
-            if not AC_RE.search(acceptance_ids):
-                errors.append(f"acceptance-mapping row: missing AC-###")
+            if not row_req_ids:
+                errors.append("acceptance-mapping row: missing FR-###/NFR-###")
+            if not row_ac_ids:
+                errors.append("acceptance-mapping row: missing AC-###")
+            unknown_req = sorted(row_req_ids - declared_req_ids)
+            if unknown_req:
+                errors.append(
+                    "acceptance-mapping row: undeclared requirement(s): "
+                    + ", ".join(unknown_req)
+                )
+            unknown_ac = sorted(row_ac_ids - declared_ac_ids)
+            if unknown_ac:
+                errors.append(
+                    "acceptance-mapping row: undeclared acceptance(s): "
+                    + ", ".join(unknown_ac)
+                )
             if not EVIDENCE_RE.search(evidence_ids):
                 errors.append(
                     f"acceptance-mapping row: missing TEST-###/REVIEW-###/"
                     f"OBS-###/RUN-###"
                 )
+
+        missing_req = sorted(declared_req_ids - mapped_req_ids)
+        if missing_req:
+            errors.append(
+                "requirements missing from acceptance mapping: "
+                + ", ".join(missing_req)
+            )
+        missing_ac = sorted(declared_ac_ids - mapped_ac_ids)
+        if missing_ac:
+            errors.append(
+                "acceptance criteria missing from mapping: "
+                + ", ".join(missing_ac)
+            )
 
     change_rows, change_errors = parse_table(text, CHANGE_HEADER)
     errors.extend(change_errors)
@@ -155,6 +192,10 @@ def validate_spec(text: str) -> list[str]:
                 errors.append(f"change-history version must be major.minor.patch: {row['Version']}")
             if not DATE_RE.match(row["Date"]):
                 errors.append(f"change-history date must be YYYY-MM-DD: {row['Date']}")
+            if not row["Change"].strip():
+                errors.append("change-history row: Change must not be empty")
+            if not row["Reason"].strip():
+                errors.append("change-history row: Reason must not be empty")
             if not EVIDENCE_RE.search(row["Evidence"]):
                 errors.append(
                     f"change-history row: missing TEST-###/REVIEW-###/"

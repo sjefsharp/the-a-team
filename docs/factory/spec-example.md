@@ -5,7 +5,7 @@ Version: 0.1.0
 Status: draft
 Owner: Product owner
 Source/brief: BR-001
-Requirements: FR-001, NFR-001
+Requirements: FR-001, FR-002, NFR-001
 Acceptance: AC-001, AC-002, AC-003, AC-004
 
 ## Scope and non-goals

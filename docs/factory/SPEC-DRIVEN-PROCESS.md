@@ -60,4 +60,4 @@ Run:
 make check-spec
 ```
 
-This validates `docs/factory/spec-example.md` with `scripts/spec_docs.py` and runs the spec unit tests. The validator checks version/status/scope fields, requirement and acceptance links, acceptance-mapping rows, and change-history rows. It is a structural check; human/architect/reviewer review still checks necessity, completeness, ambiguity, and trace quality.
+This validates `docs/factory/spec-example.md` with `scripts/spec_docs.py` and runs the spec unit tests. The validator checks version/status/metadata fields, requirement and acceptance links, acceptance-mapping rows, and change-history rows. It is a structural check; human/architect/reviewer review still checks necessity, completeness, ambiguity, and trace quality.
