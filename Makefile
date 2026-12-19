@@ -1,4 +1,4 @@
-.PHONY: check-agents test-agents-md new-context budget check-root-proposal test-agents-budget test-repo-context repo-context check-profile-hooks check-pr-comments test-pr-comments install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication test-research-gate test-ambitious-goals test-comment-policy lint-files check-comment-policy domain-docs domain-check test-domain-docs test-ontology check-domain test-requirements check-requirements test-spec check-spec capability-check test-capability check-capability software-policy test-software-policy git-check git-check-pr git-start test-git-workflow clean-worktrees check-clean secure-audit security-audit test-security-alerts check-security-alerts
+.PHONY: check-agents test-agents-md new-context budget check-root-proposal test-agents-budget test-repo-context repo-context check-profile-hooks check-pr-comments test-pr-comments install-agents-hooks install-git-hooks doc-drift doc-drift-json test-doc-drift text-lint test-text-lint test-plain-language-hook test-communication test-research-gate test-ambitious-goals test-comment-policy lint-files check-comment-policy domain-docs domain-check test-domain-docs test-ontology check-domain test-requirements check-requirements test-spec check-spec test-product-engineering check-product-engineering capability-check test-capability check-capability software-policy test-software-policy git-check git-check-pr git-start test-git-workflow clean-worktrees check-clean secure-audit security-audit test-security-alerts check-security-alerts
 
 OWNER ?= factory-owner
 REPO ?= sjefsharp/the-a-team
@@ -166,6 +166,13 @@ test-spec:
 
 check-spec: test-spec
 	python3 scripts/spec_docs.py
+
+test-product-engineering:
+	python3 -m py_compile scripts/product_engineering_docs.py scripts/test_product_engineering_docs.py
+	python3 -m unittest discover -s scripts -p 'test_product_engineering_docs.py' -v
+
+check-product-engineering: test-product-engineering
+	python3 scripts/product_engineering_docs.py
 
 capability-check:
 	python3 scripts/capability_map.py validate --repo .
