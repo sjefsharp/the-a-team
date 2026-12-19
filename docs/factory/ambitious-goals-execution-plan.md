@@ -119,29 +119,29 @@ No profile creation, credential, production, external, or spending work is propo
     - Independent validation subagent `deleg_d5ba3ceb` returned conditional with G1/G2/G3; all were fixed at `d2b969e` and revalidated locally. Codex threads resolved with fix links; human review/merge approval: user, 2026-12-19.
   - Dependency: 04, 05. Gate: T0 propose-only; no profile creation without approval.
 
-- [ ] **07 — Architecture & Design Governance:** Establish systematic derivation, maintenance, traceability, and verification of architectural principles, ADRs, domain models, technical contracts, quality attributes, and architectural fitness functions.
+- [x] **07 — Architecture & Design Governance:** Establish systematic derivation, maintenance, traceability, and verification of architectural principles, ADRs, domain models, technical contracts, quality attributes, and architectural fitness functions.
   - Acceptance: derivation and traceability rules defined; ADR/domain/contract templates; fitness functions and verification checks; no redundant architecture sources.
-  - Evidence: templates, examples, fitness-function test, review.
+  - Evidence: PR #45 merged at `8c796aa05976f80771a9659421134f773991aadf`; architecture governance doc, ADR/contract templates, fitness functions, bidirectional traceability/undeclared-ID checks; 10 tests; CI green; review/merge approval recorded.
   - Dependency: 02, 03, 05. Gate: human review for architecture changes.
 
-- [ ] **08 — Behavior-Driven Development (BDD):** Integrate BDD through executable behavioral specifications and acceptance scenarios traceable to approved requirements.
+- [x] **08 — Behavior-Driven Development (BDD):** Integrate BDD through executable behavioral specifications and acceptance scenarios traceable to approved requirements.
   - Acceptance: scenario format and executable linkage defined; scenarios traceable to requirements; examples/tests pass; no speculative tooling.
-  - Evidence: scenario examples, executable acceptance test, traceability check, review.
+  - Evidence: PR #46 merged at `bfadef2fd7d7c7feffe1795f53423e66bd191ea3`; `docs/factory/BDD.md`, `docs/factory/bdd-example.md`, `scripts/bdd_docs.py` + `scripts/test_bdd_docs.py` (9 tests), `bdd-check` workflow; CI green; 0 unresolved review threads.
   - Dependency: 04, 05. Gate: low-risk unless existing test tooling is replaced.
 
-- [ ] **09 — Test-Driven Development (TDD):** Integrate TDD and establish an appropriate automated testing strategy covering unit, integration, contract, system, end-to-end, and regression testing.
+- [x] **09 — Test-Driven Development (TDD):** Integrate TDD and establish an appropriate automated testing strategy covering unit, integration, contract, system, end-to-end, and regression testing.
   - Acceptance: TDD loop and test tiers defined; CI strategy covers unit/integration/contract/system/e2e/regression; flaky/performance risks addressed; no unnecessary infrastructure.
-  - Evidence: test plan, CI/test-run evidence, examples, review.
+  - Evidence: PR #47 merged at `e8eb01ffa5ea8f12267d405513adeb9955b6790d`; TDD loop/test-tier docs, CI/test-run evidence, examples; 10 tests; `TIER_RE` case-sensitivity fix; CI green; review/merge approval recorded.
   - Dependency: 03, 05, 08. Gate: platform/infrastructure changes need explicit approval.
 
-- [ ] **10 — Proof-Driven Development (PDD):** Evaluate and integrate formal specifications, formal verification, and machine-verifiable correctness proofs where they provide demonstrable value alongside SDD, BDD, and TDD.
+- [x] **10 — Proof-Driven Development (PDD):** Evaluate and integrate formal specifications, formal verification, and machine-verifiable correctness proofs where they provide demonstrable value alongside SDD, BDD, and TDD.
   - Acceptance: PDD value/trigger criteria defined; formal methods scoped to tractable problems; counterexamples/proofs machine-verifiable; no unproven claims.
-  - Evidence: evaluation note, proof/property test where applicable, review.
+  - Evidence: PR #48 merged at `d03f875cd5135635c702b01b0cc62024cd20f36a`; PDD evaluation scoping/trigger criteria, proof/property test where applicable, review; 9 tests; CI green; review/merge approval recorded.
   - Dependency: 09. Gate: human review if formal tooling or proof obligations are added.
 
-- [ ] **11 — Independent Verification & Quality Gates:** Establish independent verification, separation of implementation and acceptance responsibilities, risk-based quality gates, security, accessibility, performance, and auditable acceptance evidence.
+- [x] **11 — Independent Verification & Quality Gates:** Establish independent verification, separation of implementation and acceptance responsibilities, risk-based quality gates, security, accessibility, performance, and auditable acceptance evidence.
   - Acceptance: independent review route defined; self-merge limits explicit; quality gates risk-based; acceptance evidence machine-verifiable/auditable; security/accessibility/performance checks defined.
-  - Evidence: gate matrix, evidence schema, review test, CI/check evidence, review.
+  - Evidence: PR #49 merged at `4c0d82d0f65f0aa2e7646cbd1967204d1b05ae53`; gate matrix, evidence schema, review test, CI/check evidence; 11 tests; independent verification route and self-merge limits; CI green; review/merge approval recorded.
   - Dependency: 09, 10. Gate: human review for policy/control changes.
 
 - [x] **12 — Pull Request Artifacts:** Evaluate and integrate native GitHub Pull Request Artifacts and existing CI capabilities to generate relevant visual evidence, architecture diagrams, screenshots, before-and-after comparisons, visual diffs, and verification results.
