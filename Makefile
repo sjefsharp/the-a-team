@@ -213,8 +213,17 @@ test-pr-artifacts:
 	python3 -m py_compile scripts/pr_artifacts_docs.py scripts/test_pr_artifacts_docs.py
 	python3 -m unittest discover -s scripts -p 'test_pr_artifacts_docs.py' -v
 
-check-pr-artifacts: test-pr-artifacts
+check-pr-artifacts: test-pr-artifacts test-pr-artifact-publish
 	python3 scripts/pr_artifacts_docs.py
+
+test-pr-artifact-publish:
+	python3 -m py_compile scripts/pr_artifact_publish.py scripts/test_pr_artifact_publish.py
+	python3 -m unittest discover -s scripts -p 'test_pr_artifact_publish.py' -v
+
+check-pr-artifact-publish: test-pr-artifact-publish
+
+publish-pr-artifact:
+	python3 scripts/pr_artifact_publish.py --pr-url "$(PR_URL)" --name "$(ARTIFACT_NAME)" --body-file "$(BODY_FILE)" $(ATTACH_ARGS) $(COMMIT_ARGS)
 
 test-pr-descriptions:
 	python3 -m py_compile scripts/pr_descriptions_docs.py scripts/test_pr_descriptions_docs.py

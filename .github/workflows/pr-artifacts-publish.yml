@@ -1,0 +1,51 @@
+name: pr-artifacts-publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr_url:
+        description: "GitHub pull request URL"
+        required: true
+      artifact_name:
+        description: "Artifact name to create or update"
+        required: true
+      body_file:
+        description: "Markdown/HTML file to publish"
+        required: true
+        default: "docs/factory/pr-artifacts-report.md"
+      commit:
+        description: "Full commit OID to associate (defaults to PR head)"
+        required: false
+      attach_args:
+        description: "Extra --attach arguments, space separated"
+        required: false
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install gh-pr-artifact extension
+        run: gh extension install github/gh-pr-artifact
+      - name: Publish PR artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ inputs.pr_url }}
+          ARTIFACT_NAME: ${{ inputs.artifact_name }}
+          BODY_FILE: ${{ inputs.body_file }}
+          COMMIT: ${{ inputs.commit }}
+          ATTACH_ARGS: ${{ inputs.attach_args }}
+        run: |
+          python3 scripts/pr_artifact_publish.py \
+            --pr-url "$PR_URL" \
+            --name "$ARTIFACT_NAME" \
+            --body-file "$BODY_FILE" \
+            ${COMMIT:+--commit "$COMMIT"} \
+            ${ATTACH_ARGS:+--attach $ATTACH_ARGS}
