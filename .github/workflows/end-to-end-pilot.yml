@@ -1,0 +1,29 @@
+name: end-to-end-pilot-check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  end-to-end-pilot-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML
+        run: "python3 -m pip install --disable-pip-version-check --only-binary :all: 'pyyaml==6.0.2'"
+      - name: Run end-to-end factory validation pilot
+        run: python3 scripts/end_to_end_pilot.py
+      - name: Upload pilot evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: end-to-end-pilot-evidence
+          path: docs/factory/end-to-end-pilot-evidence.md

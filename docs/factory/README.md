@@ -53,6 +53,7 @@ Initial skeleton, approved by the human principal on 2026-12-16. No product code
 37. `PR-DESCRIPTIONS.md` — concise accessible visual-first PR description template with impact, risk, validation, residual risk, rollback, and compliance-checklist guidance.
 38. `AGENT-CUSTOMIZATION.md` — agent customization architecture for structuring, versioning, governing, discovering, composing, and distributing customizations.
 39. `AGENT-EVALUATION.md` — agent evaluation and continuous improvement: evaluation plan, metrics, drift/conflict detection, evidence retention, and review gate.
+40. `END-TO-END-PILOT.md` — minimal end-to-end factory validation pilot protocol, evidence bundle, cost/time record, and review gate.
 
 Do not treat generated docs as canonical; edit the source and regenerate.
 
